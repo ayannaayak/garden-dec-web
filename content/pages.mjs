@@ -1,0 +1,107 @@
+import { plants, lightWord } from './plants.mjs';
+import fs from 'node:fs';
+const cfg = JSON.parse(fs.readFileSync('site.config.json', 'utf8'));
+const S = { ifasSalt: 'https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/simple-list-salt-tolerant-plants/', nhc: 'https://www.nhc.noaa.gov/aboutgloss.shtml' };
+const a = (u, t) => `<a href="${u}" rel="noopener">${t}</a>`, CTA = 'Get my garden plan';
+const pic = (n, alt, { w = 2560, h = 1707, sizes = '100vw' } = {}) => `<img src="{{s:img/${n}-1600.webp}}" srcset="{{s:img/${n}-800.webp}} 800w, {{s:img/${n}-1600.webp}} 1600w" sizes="${sizes}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`;
+// A picture that turns into a silent video. data-play: loop, or once (plays when scrolled to, then offers a replay). data-wide: skip on phones.
+const film = (still, src, { mode = 'once', wide = false, label }) => `<div class="film" data-play="${mode}"${wide ? ' data-wide' : ''}>${still}<video data-src="{{s:video/${src}}}" muted playsinline${mode === 'loop' ? ' loop' : ''} preload="none" tabindex="-1" aria-hidden="true"></video><button type="button" hidden aria-label="Play ${label}" data-label="${label}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/><path class="i-again" d="M12 5V1.8L7 6.3l5 4.5V7.4a5.6 5.6 0 1 1-5.6 5.6H4A8 8 0 1 0 12 5z"/></svg></button></div>`;
+
+// The patio that builds itself while you scroll: every item and its shadow is its own see-through picture (made by renders/photo/web_layers.py)
+const layers = JSON.parse(fs.readFileSync('content/layers.json', 'utf8')), cut = JSON.parse(fs.readFileSync('content/cutouts.json', 'utf8'));
+const layer = (name, b, cls, extra = '') => `<img class="${cls}" src="{{s:img/patio/${name}-1280.webp}}" srcset="{{s:img/patio/${name}-1280.webp}} ${Math.round(b.pw / 2)}w, {{s:img/patio/${name}-2560.webp}} ${b.pw}w" sizes="(max-width:760px) ${Math.ceil(b.w * 1.62)}vw, ${Math.ceil(b.w * 1.05)}vw" width="${b.pw}" height="${b.ph}" style="left:${b.l}%;top:${b.t}%;width:${b.w}%${extra}" alt="" loading="lazy" decoding="async">`;
+const base = `<img class="base" src="{{s:img/bare-1600.webp}}" srcset="{{s:img/bare-800.webp}} 800w, {{s:img/bare-1600.webp}} 1600w, {{s:img/bare-2560.webp}} 2560w" sizes="(max-width:760px) 162vw, 105vw" width="2560" height="1440" alt="" loading="lazy" decoding="async">`;
+const items = layers.filter(l => l.shade), sketch = layers.find(l => l.name === 'sketch');
+const pots = (g, label) => `<div class="pots ${g}" role="img" aria-label="${label}" style="aspect-ratio:${cut[g].ratio}">${cut[g].parts.map((c, i) => `<img src="{{s:img/cut/${g}${i}.webp}}" width="${c.pw}" height="${c.ph}" style="left:${c.l}%;bottom:${c.b}%;width:${c.w}%;--d:${i}" alt="" loading="lazy" decoding="async">`).join('')}</div>`;
+
+// Objects on the front layer: they stand on cards, hang from edges or reach in from the side of the screen (made by renders/photo/front.py)
+const near = JSON.parse(fs.readFileSync('content/front.json', 'utf8'));
+const front = (n, cls = '') => `<img class="front ${n}${cls && ' ' + cls}" src="{{s:img/front/${n}.webp}}" width="${near[n].w}" height="${near[n].h}" alt="" loading="lazy" decoding="async">`;
+
+const icon = d => `<svg viewBox="0 0 32 32" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+// The first screen is three pictures with the headline between them: the wall and its shadows, then the tree, then the other plants and the furniture (renders/photo/opening.py)
+const tall = '(max-width:760px),(max-aspect-ratio:11/10)';
+const stage = (n, alt, more = '') => `<picture class="s-${n}"><source media="${tall}" srcset="{{s:img/hero/${n}-tall.webp}}" width="1080" height="2100"><img src="{{s:img/hero/${n}-1600.webp}}" srcset="{{s:img/hero/${n}-1600.webp}} 1600w, {{s:img/hero/${n}-2560.webp}} 2560w" sizes="100vw" width="2560" height="1520" alt="${alt}"${more}></picture>`;
+
+const promises = [
+  ['Price agreed first', 'Every item and its cost, before we buy.', '<path d="M7 3h18v26l-4.5-3-4.5 3-4.5-3L7 29zM12 10h8M12 15h8M12 20h4"/>'],
+  ['Fine for renters', 'No drilling. It all moves out with you.', '<circle cx="11" cy="12" r="6.5"/><path d="M16 16.5 27 27.5M22.5 23l3-3"/>'],
+  ['Plants for Miami', 'Matched to your sun, wind and sea air.', '<path d="M16 29V14M16 22C8 21 5 16 5 9c7 0 11 5 11 13zM16 17c0-7 4-11 11-12 0 7-4 12-11 12z"/>'],
+  ['Storm plan included', 'What to bring inside, and when.', '<path d="M3 12h16a4 4 0 1 0-4-4M3 18h21a4 4 0 1 1-4 4M3 24h9a3 3 0 1 1-3 3"/>']];
+
+const spaces = [
+  ['wide', film(pic('courtyard', 'Design render of a walled courtyard at dusk with string lights, lanterns, a teak table and two chairs', { h: 1706, sizes: '(max-width:760px) 100vw, 60vw' }), 'evening-lights.mp4', { label: 'the evening lights video' }), 'Patios and courtyards', 'Seating, shade plants and warm light, so people stay outside after dinner.', 'patio', 'Plan my patio', 'lantern'],
+  ['', pic('balcony', 'Design render of a high balcony over blue water with a teak table, two chairs and large potted plants', { sizes: '(max-width:760px) 100vw, 40vw' }), 'Balconies', 'Heavy pots, tough plants and nothing that can blow off the 30th floor.', 'balcony', 'Plan my balcony', 'leafy'],
+  ['', pic('entry', 'Design render of a white house front with a coral door between two matching green pots', { sizes: '(max-width:760px) 100vw, 40vw' }), 'Front doors', 'Two good pots and a clear path make the whole house look cared for.', 'door', 'Plan my front door', 'shrub'],
+  ['wide', pic('pots', 'Design render of eight potted plants grouped against a deep green wall', { sizes: '(max-width:760px) 100vw, 60vw' }), 'Pots and planters', 'One strong group of pots, planted for the light you have.', 'pots', 'Plan my pots', 'stack']];
+
+// SAMPLE reviews with made-up names. They only show while "sampleReviews" is true in site.config.json, and always with the line that says so.
+// Before a real launch, swap in real clients' words or set it to false: invented reviews shown as real ones are illegal in the US.
+const stars = `<span class="stars" role="img" aria-label="5 out of 5 stars">${'<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="m10 1.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.8 1-5.9L1.5 7.8l5.9-.8z"/></svg>'.repeat(5)}</span>`;
+const reviews = [
+  ['We had a rusty grill and a dead palm out there. Now it is where we eat most nights.', 'Marisol Vega', 'Patio, Coral Gables'],
+  ['I knew the total before they bought a single pot. That is what I paid.', 'Devon Pryce', 'Balcony, Brickell'],
+  ['I rent. When I moved, the whole balcony came with me.', 'Hannah Lindqvist', 'Balcony, Edgewater'],
+  ['A storm was coming, so I followed the page they left me. It took ten minutes.', 'Rafael Ortega', 'Terrace, Miami Beach'],
+  ['I kill every plant I own. These ones are still green.', 'June Baptiste', 'Front door, Little Havana']];
+const reviewBlock = cfg.sampleReviews ? `<section class="band rose" id="reviews"><div class="in"><div class="rhead"><div><h2>What clients say</h2><p class="note">Sample reviews with made-up names, for this demo.</p></div>${pots('shelf', 'A fern in a basket, a watering can and a striped plant in a coral pot')}</div><div class="quotes">${reviews.map(([q, n, w]) => `<figure>${stars}<blockquote>${q}</blockquote><figcaption><b>${n}</b>${w}</figcaption></figure>`).join('')}</div></div></section>` : '';
+
+const why = [
+  [28.5, 74, 'Heavy clay pots', 'They sit low and weigh a lot, so wind has a hard time tipping them.'],
+  [38.5, 71, 'Furniture that folds', 'The table and both chairs fold flat and go indoors before a storm.'],
+  [17.2, 86, 'Light without wiring', 'A lantern needs no socket, no cable and no holes in the wall.'],
+  [66, 47.5, 'A clear railing', 'Nothing hangs on it and nothing balances on it, so nothing can fall.'],
+  [86, 61, 'Five plants, not fifteen', 'Fewer, bigger pots look calmer, and they dry out more slowly.']];
+
+const steps = [
+  ['Send photos', 'Three photos, rough measurements and which way the space faces.'],
+  ['See it first', 'You get a picture of your own space, decorated, with a price for every item.'],
+  ['We set it up', 'We bring everything, pot it, place it and take the packaging away.'],
+  ['Keep it alive', 'One page covers watering, feeding and what to move before a storm.']];
+const care = [[50, 51, 'Bring in before a storm'], [68, 21, 'Feed'], [90, 46, 'Water']];
+
+const strip = ids => `<ul class="strip">${ids.map(i => plants.find(p => p.id === i)).map(p => `<li><img src="{{s:img/plants/${p.id}.webp}}" width="600" height="750" alt="${p.name}" loading="lazy" decoding="async"><div class="card"><b>${p.name}</b><span>${p.light.map(l => lightWord[l]).join(', ')}</span></div></li>`).join('')}</ul>`;
+const radio = ([v, t], i) => `<label for="sp-${v}"><input type="radio" id="sp-${v}" name="space" value="${t}"${i ? '' : ' checked'}><span>${t}</span></label>`;
+
+export const pages = [
+{ path: '/', js: true, title: 'Garden Decorators in Miami | Patio Fronda', desc: 'Patio Fronda is a Miami garden decorating studio. We style balconies, patios, front doors and pots, and you see a picture and an itemized price first.', og: 'og', ld: [{ '@type': 'WebSite', '@id': '{{url}}/#site', url: '{{url}}/', name: 'Patio Fronda', publisher: { '@id': '{{org}}' } }],
+body: `<section class="hero">${film(stage('back', 'Design render of a Miami patio: pink plaster wall, checkerboard tile, a tall palm, a teak table and chair, and large potted plants', ' fetchpriority="high"'), 'wall-breeze.mp4', { mode: 'loop', wide: true, label: 'the moving shadows' })}
+<h1><span>Garden decorators</span> <span>in Miami</span></h1>
+${stage('tree', '')}${stage('front', '')}
+<div class="words"><p class="lede">We style patios, balconies and front doors with plants, pots, furniture and lights. You see a picture and a price first.</p><p class="acts"><a class="btn" href="#plan">${CTA}</a><a class="link" href="#spaces">See our looks</a></p></div>
+<ul class="promises" aria-label="What every project includes">${promises.map(([t, d, i]) => `<li>${icon(i)}<div><b>${t}</b><p>${d}</p></div></li>`).join('')}</ul></section>
+
+<section class="band" id="spaces"><div class="in">${front('hang')}<h2>Four places we decorate</h2><p class="big">These are 3D design previews. You get one of your own space before you decide.</p>
+<div class="grid">${spaces.map(([c, img, t, d, v, l, f]) => `<div class="room ${c}"><div class="frame">${img}</div><div class="card">${front(f)}<h3>${t}</h3><p>${d}</p><a class="link" href="#plan" data-space="${v}">${l}</a></div></div>`).join('')}</div></div></section>
+
+${reviewBlock}
+
+<section class="ba" id="ba"><h2>Same front door. Drag to decorate it.</h2><div><img src="{{s:img/entry-1600.webp}}" srcset="{{s:img/entry-1600.webp}} 1600w, {{s:img/entry-2560.webp}} 2560w" sizes="100vw" width="2560" height="1707" alt="Design render of the same front door with matching green pots, a geranium, leafy plants and a watering can" loading="lazy" decoding="async"><img class="before" src="{{s:img/entrybare-1600.webp}}" srcset="{{s:img/entrybare-1600.webp}} 1600w, {{s:img/entrybare-2560.webp}} 2560w" sizes="100vw" width="2560" height="1707" alt="Design render of a coral front door with nothing around it" loading="lazy" decoding="async"><input type="range" id="ba-r" min="0" max="100" value="50" aria-label="Slide to compare the empty and the decorated front door"><i aria-hidden="true"></i></div></section>
+
+<section class="band" id="why">${front('near1', 'edge')}<div class="in why"><div class="spots">${pic('balcony', 'Design render of a balcony with five numbered details, explained in the list', { sizes: '(max-width:960px) 92vw, 60vw' })}${why.map(([x, y], i) => `<i style="left:${x}%;top:${y}%" aria-hidden="true">${i + 1}</i>`).join('')}</div>
+<div class="card"><h2>Why this balcony works</h2><ol>${why.map(([, , t, d]) => `<li><b>${t}</b>${d}</li>`).join('')}</ol></div></div></section>
+
+<section class="build" id="process"><div class="stage"><div class="scene" role="img" aria-label="Design render: an empty patio is sketched, then fills with pots, plants, a chair, a table and a lantern">${base}${layer('sketch', sketch.item, 'sketch')}${items.map((l, i) => layer('shade' + i, l.shade, 'shade') + layer('item' + i, l.item, 'item')).join('')}<span class="snap"></span>${care.map(([x, y, t], i) => `<b class="tag" style="left:${x}%;top:${y}%;--d:${i}">${t}</b>`).join('')}</div>
+<div class="words"><h2>How a project runs</h2><ol class="steps">${steps.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol><p class="acts"><a class="btn" href="#plan">${CTA}</a></p></div></div></section>
+
+<section class="band" id="plants">${front('near2', 'edge')}<div class="in"><h2>Plants that handle Miami</h2>${strip(['seagrape', 'muhly-grass', 'firebush', 'saw-palmetto', 'heliconia', 'beach-sunflower'])}
+<div class="split"><div><h2>Where you live changes the plan</h2><p>We work across Miami and nearby cities. A pot that thrives in the Grove can struggle a block from the sand.</p>${pots('corner', 'A geranium, a green shrub, a lantern and a leafy plant in a white pot')}</div><dl class="areas"><div><dt>Brickell, Downtown, Edgewater</dt><dd>Wind first. Low, heavy pots and stiff leaves, checked against your building’s balcony rules.</dd></div><div><dt>Miami Beach, Key Biscayne, Surfside</dt><dd>Salt first. The University of Florida advises ${a(S.ifasSalt, 'salt-tolerant plants')} this close to the coast.</dd></div><div><dt>Coconut Grove, Coral Gables, Pinecrest</dt><dd>Shade first. Big trees overhead mean heliconia and monstera, not sun lovers.</dd></div><div><dt>Wynwood, Little Havana, Doral</dt><dd>Heat first. Walls and paving hold it, so we use bigger pots that dry out slowly.</dd></div></dl></div></div></section>
+
+<section class="band rose" id="questions"><div class="in split"><div><h2>Decorator or landscaper?</h2><p>A garden decorator dresses the outdoor space you already have. A landscaper changes the ground it sits on.</p>
+<table><colgroup><col><col><col></colgroup><thead><tr><th scope="col"></th><th scope="col">Decorator</th><th scope="col">Landscaper</th></tr></thead><tbody>
+<tr><th scope="row">Works on</th><td>Pots, plants, furniture, lights</td><td>Soil, lawns, trees, paving</td></tr>
+<tr><th scope="row">Good for</th><td>Balconies, patios, rentals</td><td>Yards, new builds, drainage</td></tr>
+<tr><th scope="row">Moves with you</th><td>Nearly everything</td><td>Very little</td></tr>
+<tr><th scope="row">Digging</th><td>Little or none</td><td>Usually</td></tr></tbody></table></div>
+<div class="faq"><h2>Questions people ask first</h2>
+<details open><summary>What do I get before I pay?</summary><p>A picture of your own space, decorated, and a price for every item in it. If you say no, that is the end of it.</p></details>
+<details><summary>How much does a garden decorator cost in Miami?</summary><p>It depends mostly on how many pots and how much furniture you need. We found no published local rate for garden decorating alone, so compare itemized prices, with pots, plants and labor on separate lines.</p></details>
+<details><summary>Can you decorate a rental?</summary><p>Yes. Pots, rugs, furniture and plug-in lights need no drilling, and they leave with you. Check your lease for rules on weight and railings.</p></details>
+<details><summary>What if I always kill plants?</summary><p>Tell us. We use fewer, tougher plants in bigger pots, and the care page says how much to water and how often.</p></details>
+<details><summary>What do you do before a hurricane?</summary><p>Your plan names what comes inside and what gets laid flat. Start when a hurricane watch is issued, ${a(S.nhc, 'about 48 hours')} before storm winds are expected.</p></details>
+<details><summary>Do you do irrigation, paving or wiring?</summary><p>No. Those need a contractor with the right license. We work with what is already built.</p></details></div></div></section>
+
+<section class="plan" id="plan"><div class="stage" aria-hidden="true"><div class="scene">${base}${[0, 5].map(i => layer('shade' + i, items[i].shade, 'shade') + layer('item' + i, items[i].item, 'item')).join('')}</div></div><div class="in"><div class="words"><h2>See your space decorated before you spend anything</h2><ol><li>We email you to ask for photos.</li><li>You get a picture and an itemized price.</li><li>You decide. Nothing is ordered until you say yes.</li></ol></div>
+<form id="ask" novalidate>${front('leafy')}<fieldset><legend>What should we decorate?</legend><div class="chips">${[['patio', 'Patio'], ['balcony', 'Balcony'], ['door', 'Front door'], ['pots', 'Pots']].map(radio).join('')}</div></fieldset><label for="who">Your name<input id="who" name="name" type="text" autocomplete="name"></label><label for="mail">Email<input id="mail" name="email" type="email" autocomplete="email"></label><label for="notes">Anything we should know? <span>Optional</span><textarea id="notes" name="message" rows="2"></textarea></label><button class="btn" type="submit">${CTA}</button><p id="sent" role="status">No payment now, and no obligation.</p></form></div></section>
+<a class="btn stick" href="#plan">${CTA}</a>` }
+];

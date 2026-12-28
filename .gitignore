@@ -1,0 +1,8 @@
+dist/
+preview/
+node_modules/
+.vercel/
+__pycache__/
+*.zip
+.DS_Store
+.env*

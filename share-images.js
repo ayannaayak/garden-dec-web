@@ -1,0 +1,8 @@
+// Makes the logo and the social share image. Needs Playwright. Usage: node share-images.js
+const { chromium } = require('playwright'), fs = require('fs');
+const b64 = f => fs.readFileSync(f).toString('base64'), svg = fs.readFileSync('static/favicon.svg', 'utf8');
+(async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 630 } });
+  const at = n => `<img src="data:image/webp;base64,${b64(`static/img/hero/${n}-1600.webp`)}">`;
+  await p.setContent(`<style>@font-face{font-family:S;src:url(data:font/woff2;base64,${b64('static/fonts/spartan.woff2')});font-weight:100 900}body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;isolation:isolate;font-family:S;color:#0d3529}img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 72%}h1{position:absolute;left:52px;top:150px;margin:0;font-size:100px;line-height:.86;letter-spacing:-.042em;font-weight:850;color:#14604d;mix-blend-mode:multiply;white-space:nowrap}span{display:flex;align-items:center;gap:14px;font-size:36px;font-weight:800;letter-spacing:-.045em;position:absolute;left:56px;top:46px}span svg{width:46px}b{padding-top:6px}</style>${at('back')}<h1>Garden decorators<br>in Miami</h1>${at('tree')}${at('front')}<span>${svg}<b>Patio Fronda</b></span>`);
+  await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: 'static/img/og.jpg', type: 'jpeg', quality: 88 });
+  await p.setViewportSize({ width: 512, height: 512 }); await p.setContent(`<body style="margin:0;background:#fff;display:grid;place-items:center;height:512px"><div style="width:400px">${svg}</div>`); await p.screenshot({ path: 'static/img/logo.png' }); await b.close(); })();

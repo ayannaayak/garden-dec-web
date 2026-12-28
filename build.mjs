@@ -1,0 +1,66 @@
+// Builds the site. `node build.mjs` writes dist/ (upload this). `node build.mjs preview` writes preview/ (opens from disk).
+import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
+import { pages } from './content/pages.mjs';
+const cfg = JSON.parse(fs.readFileSync('site.config.json', 'utf8'));
+const preview = process.argv[2] === 'preview', out = preview ? 'preview' : 'dist', host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+// The address: siteUrl if it is filled in, or else the live domain that Vercel gives the build
+const url = (cfg.siteUrl || (host ? 'https://' + host : 'http://localhost:3000')).replace(/\/$/, ''), org = url + '/#org';
+const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const file = p => p === '/' ? 'index.html' : p.slice(1) + '.html';
+const href = p => preview ? file(p) : p, tag = f => crypto.createHash('sha1').update(fs.readFileSync('static/' + f)).digest('hex').slice(0, 8), asset = f => preview ? f : f.startsWith('fonts/') ? '/' + f : `/${f}?v=${tag(f)}`; // the tag changes with the file, so browsers can keep files for a year. Fonts have none: style.css names them too
+const fill = s => s.replace(/\{\{(\/[^}]*)\}\}/g, (_, p) => href(p)).replace(/\{\{s:([^}]+)\}\}/g, (_, f) => asset(f)).replace(/\{\{org\}\}/g, org).replace(/\{\{url\}\}/g, url);
+const logo = `<svg viewBox="0 0 40 48" width="32" height="38" aria-hidden="true"><path d="M2 48V20a18 18 0 0 1 36 0v28z" fill="#0f4a3c"/><path d="M20 46V20M20 40c-8-1-12-7-12-13 7 0 11 5 12 13zM20 40c8-1 12-7 12-13-7 0-11 5-12 13zM20 28c-6-1-9-6-9-11 6 0 8 5 9 11zM20 28c6-1 9-6 9-11-6 0-8 5-9 11zM20 19c-3-4-3-8 0-12 3 4 3 8 0 12z" fill="#f2a08f" stroke="#f2a08f" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const navs = [['#spaces', 'Spaces'], ...(cfg.sampleReviews ? [['#reviews', 'Reviews']] : []), ['#process', 'How it works'], ['#plants', 'Plants'], ['#questions', 'Questions']], menu = navs.map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
+const contactLines = [cfg.email && `<a href="mailto:${cfg.email}">${cfg.email}</a>`, cfg.phone && `<a href="tel:${cfg.phone.replace(/[^+\d]/g, '')}">${cfg.phone}</a>`].filter(Boolean).join('<br>');
+
+const orgLd = { '@type': cfg.phone ? 'HomeAndConstructionBusiness' : 'Organization', '@id': org, name: cfg.name, url: url + '/', logo: url + '/img/logo.png', image: url + '/img/og.jpg', description: 'Garden decorating studio in Miami, Florida, for balconies, patios, front yards and container gardens.', areaServed: ['Miami', 'Miami Beach', 'Coral Gables', 'Key Biscayne', 'Pinecrest', 'Doral'].map(name => ({ '@type': 'City', name })), ...(cfg.email && { email: cfg.email }), ...(cfg.phone && { telephone: cfg.phone }), ...(cfg.socialLinks.length && { sameAs: cfg.socialLinks }) };
+const ld = p => { const u = url + (p.path === '/' ? '/' : p.path), g = [orgLd, ...(p.ld || [])];
+  if (p.type === 'Article') g.push({ '@type': 'Article', headline: p.title, description: p.desc, image: `${url}/img/${p.og}.jpg`, datePublished: cfg.published, dateModified: cfg.updated, author: { '@id': org }, publisher: { '@id': org }, mainEntityOfPage: u });
+  if (p.crumb) g.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: url + '/' }, { '@type': 'ListItem', position: 2, name: p.crumb, item: u }] });
+  return fill(JSON.stringify({ '@context': 'https://schema.org', '@graph': g })).replace(/</g, '\\u003c'); };
+
+// String lights along the top of the footer: three swags of wire, five bulbs on each
+const lights = `<svg viewBox="0 0 300 100" preserveAspectRatio="none"><path d="M0 4Q50 116 100 4Q150 116 200 4Q250 116 300 4" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/></svg>` + Array.from({ length: 15 }, (_, i) => { const t = (i % 5 + .5) / 5; return `<i style="left:${((Math.floor(i / 5) + t) * 100 / 3).toFixed(2)}%;top:${(4 + 224 * t * (1 - t)).toFixed(1)}%;--d:${i}"></i>`; }).join('');
+
+const page = p => { const u = url + (p.path === '/' ? '/' : p.path), date = new Date(cfg.updated + 'T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+return fill(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>${esc(p.title)}</title>${preview ? `\n<meta name="claude:search" content="Preview of a one-page website for a garden decorating studio, with a before and after slider, sample client reviews, a patio that sketches and then builds itself as you scroll, a balcony explained piece by piece, plant photos, common questions and a request form. Palm green, plaster pink and sunny yellow, with a full-screen garden picture, a chunky headline behind the plants, a floating menu, layered cards, string lights and two short silent videos. Also called a landing page or local business website.">` : ''}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="${esc(p.desc)}">
+${p.hidden ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${u}">`}
+<meta name="theme-color" content="#0f4a3c">
+<meta property="og:type" content="${p.type === 'Article' ? 'article' : 'website'}"><meta property="og:site_name" content="${cfg.name}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${u}"><meta property="og:image" content="${url}/img/${p.og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{s:favicon.svg}}" type="image/svg+xml">
+<link rel="preload" href="{{s:fonts/spartan.woff2}}" as="font" type="font/woff2" crossorigin><link rel="preload" href="{{s:fonts/figtree.woff2}}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{s:style.css}}">
+<script type="application/ld+json">${ld(p)}</script>
+</head>
+<body${p.path === '/' ? ' class="home"' : ''}>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="logo" href="{{/}}">${logo}<span>${cfg.name}</span></a>
+<nav aria-label="Main">${menu}</nav>
+<a class="btn small-btn" href="#plan">Get my garden plan</a>
+<details class="menu"><summary>Menu</summary><div>${menu}<a href="#plan">Get my garden plan</a></div></details></header>
+<main id="main">
+${p.body.replace('{{updated}}', `<p class="updated">Updated <time datetime="${cfg.updated}">${date}</time></p>`)}
+</main>
+<footer><div class="lights" aria-hidden="true">${lights}</div><div class="in"><div><a class="logo" href="{{/}}"><span>${cfg.name}</span></a><p>Garden decorating for patios, balconies, front doors and pots in Miami, Florida.${contactLines ? '<br>' + contactLines : ''}</p><a class="btn" href="#plan">Get my garden plan</a></div>
+<div><h2>Explore</h2>${menu}</div><div><h2>Where we work</h2><p>Brickell, Downtown, Edgewater, Miami Beach, Key Biscayne, Surfside, Coconut Grove, Coral Gables, Pinecrest, Wynwood, Little Havana, Doral</p></div></div></footer>
+${p.js ? `<script>window.FORM_ENDPOINT=${JSON.stringify(cfg.formEndpoint)}</script><script src="{{s:app.js}}" defer></script>` : ''}${preview && p.js ? fs.readFileSync('content/preview-restore.html', 'utf8') : ''}
+</body>
+</html>`); };
+
+fs.rmSync(out, { recursive: true, force: true }); fs.cpSync('static', out, { recursive: true });
+const html = pages.map(page);
+pages.forEach((p, i) => fs.writeFileSync(path.join(out, file(p.path)), html[i]));
+for (const f of fs.readdirSync(out + '/img', { recursive: true })) if (/\.\w+$/.test(f) && !html.some(h => h.includes('img/' + f.replace(/\\/g, '/')))) fs.rmSync(path.join(out, 'img', f)); // drop unused pictures
+for (const f of fs.readdirSync(out + '/video')) if (!html.some(h => h.includes('video/' + f))) fs.rmSync(path.join(out, 'video', f));
+if (!preview) {
+  const live = pages.filter(p => !p.hidden);
+  fs.writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${live.map(p => `<url><loc>${url}${p.path}</loc><lastmod>${cfg.updated}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+  fs.writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${url}/sitemap.xml\n`);
+}
+console.log(`${out}/ written: home page for ${url}. Form ${cfg.formEndpoint ? 'connected' : 'NOT connected'}.`);

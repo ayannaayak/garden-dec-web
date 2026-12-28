@@ -7,7 +7,14 @@
   const draw = () => $('ba-r').parentNode.style.setProperty('--x', $('ba-r').value + '%'); $('ba-r').addEventListener('input', draw); draw();
 
   // Close the phone menu after a tap
-  document.querySelector('.menu div').addEventListener('click', () => { document.querySelector('.menu').open = false; });
+  { const m = document.querySelector('.menu'); m.querySelector('div').addEventListener('click', () => { m.open = false; });
+    addEventListener('pointerdown', e => { if (!m.contains(e.target)) m.open = false; }); addEventListener('keydown', e => { if (e.key === 'Escape' && m.open) { m.open = false; m.firstElementChild.focus(); } });
+    all('div a', m).forEach((a, n) => a.style.setProperty('--n', n)); }
+
+  // Wide menu: one soft highlight slides from link to link under the mouse
+  { const nav = document.querySelector('nav'), g = document.createElement('i'); g.className = 'glide'; nav.prepend(g);
+    all('a', nav).forEach(a => a.addEventListener('pointerenter', () => { if (!nav.classList.contains('on')) { g.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => { g.style.transition = ''; })); } nav.style.setProperty('--gx', a.offsetLeft + 'px'); nav.style.setProperty('--gw', a.offsetWidth + 'px'); nav.classList.add('on'); }));
+    nav.addEventListener('pointerleave', () => nav.classList.remove('on')); }
 
   // Silent videos: load only when near the screen, never on their own for people who ask for less motion or less data
   const still = calm || navigator.connection?.saveData;
@@ -15,7 +22,7 @@
     if ('wide' in f.dataset && matchMedia('(max-width:760px),(max-aspect-ratio:11/10)').matches) return; // those screens show the tall picture instead
     const v = f.querySelector('video'), b = f.querySelector('button'), once = f.dataset.play === 'once'; let held = still, done = false;
     const show = () => { const s = !v.paused ? 'pause' : v.ended ? 'again' : 'play'; b.dataset.state = s; b.setAttribute('aria-label', { pause: 'Pause ', again: 'Replay ', play: 'Play ' }[s] + b.dataset.label); };
-    const start = () => { if (!v.src) v.src = v.dataset.src; v.muted = true; v.play().catch(() => {}); };
+    const start = () => { if (!v.src) v.src = v.dataset.small && matchMedia('(max-width:760px)').matches ? v.dataset.small : v.dataset.src; v.muted = true; v.play().catch(() => {}); };
     v.addEventListener('playing', () => f.classList.add('on'));
     ['play', 'pause', 'ended'].forEach(e => v.addEventListener(e, show));
     v.addEventListener('ended', () => { done = true; }); v.addEventListener('error', () => { f.classList.remove('on'); b.hidden = true; });
@@ -37,7 +44,7 @@
     [dots, rows].forEach(set => set.forEach((e, n) => { e.addEventListener('pointerenter', () => { rows.forEach((_, m) => hot(m, m === n)); }); e.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') hot(n, false); }); })); }
 
   // Menu: underline the part of the page on screen
-  { const links = new Map(all('nav a').map(l => [document.querySelector(l.getAttribute('href')), l])), io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? links.get(e.target).setAttribute('aria-current', 'true') : links.get(e.target).removeAttribute('aria-current')), { rootMargin: '-45% 0px -54% 0px' });
+  { const links = new Map(all('nav a').map(l => [document.querySelector(l.getAttribute('href')), all(`header a[href="${l.getAttribute('href')}"]:not(.btn)`)])), io = new IntersectionObserver(es => es.forEach(e => links.get(e.target).forEach(l => e.isIntersecting ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'))), { rootMargin: '-45% 0px -54% 0px' });
     links.forEach((_, s) => io.observe(s)); }
 
   if (!calm) {
@@ -47,16 +54,15 @@
     all('main h2').forEach(h => { const w = h.textContent.split(' '); h.textContent = ''; w.forEach((t, n) => { const s = document.createElement('span'); s.className = 'wd'; s.textContent = t; s.style.setProperty('--d', n); h.append(s, ' '); }); });
     all('.promises svg *').forEach(e => e.setAttribute('pathLength', 1));
     all('.spots i').forEach((e, n) => e.style.setProperty('--d', n));
-    ['#spaces .big', '.room .card', '.note', '.quotes figure', '.why li', '.strip li', '#plants .split p', '.areas div', '#questions .split > div > p', '#questions tr', '.faq details', '.plan ol li', '#ask', 'footer .in > div'].forEach(sel => { const last = new Map(); all(sel).forEach(e => { const n = last.get(e.parentNode) ?? 0; last.set(e.parentNode, n + 1); e.classList.add('rv'); e.style.setProperty('--d', Math.min(n, 6)); }); });
+    ['#spaces .big', '.room .card', '.note', '.quotes figure', '.walk p', '.why li', '#papers .big', '.sheet', '#looks .big', '.looks fieldset', '.strip li', '#plants .split p', '.areas div', '#questions .split > div > p', '#questions tr', '.faq details', '.plan ol li', '#ask', 'footer .in > div'].forEach(sel => { const last = new Map(); all(sel).forEach(e => { const n = last.get(e.parentNode) ?? 0; last.set(e.parentNode, n + 1); e.classList.add('rv'); e.style.setProperty('--d', Math.min(n, 6)); }); });
     const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('here'); seen.unobserve(e.target); } }), { rootMargin: '1000000px 0px -10% 0px' }); // the tall top margin also counts whatever a fast scroll jumped over
-    all('.rv, main h2, .pots, .spots, .lights').forEach(e => seen.observe(e));
+    all('.rv, main h2, .frame, .pots, .spots, .lights').forEach(e => seen.observe(e));
 
     // The patio that builds itself: empty, then sketched, then real, then looked after
-    const build = $('process'), stage = build.querySelector('.stage'), scene = build.querySelector('.scene'), steps = all('.steps li', build), list = build.querySelector('.steps'), item = all('.item', build), shade = all('.shade', build), snap = build.querySelector('.snap'), tags = all('.tag', build), hero = document.querySelector('.hero'), frames = all('.frame'), edges = all('.edge');
+    const build = $('process'), stage = build.querySelector('.stage'), scene = build.querySelector('.scene'), steps = all('.steps li', build), list = build.querySelector('.steps'), item = all('.item', build), shade = all('.shade', build), snap = build.querySelector('.snap'), tags = all('.tag', build), hero = document.querySelector('.hero'), edges = all('.edge');
     const tick = () => { wait = false; const vh = innerHeight, r = build.getBoundingClientRect();
-      if (scrollY < vh * 1.2) hero.style.setProperty('--hx', (scrollY * .22).toFixed(1) + 'px'); // the headline slides in behind the plants
-      frames.forEach(f => { const t = f.getBoundingClientRect().top; if (t < vh * 1.3 && t > -vh) { const o = clamp((vh * .97 - t) / (vh * .55)); f.style.setProperty('--o', (1 - (1 - o) ** 2).toFixed(3)); } });
-      edges.forEach(e => { const t = e.parentNode.getBoundingClientRect().top; if (Math.abs(t) < vh * 1.5) e.style.setProperty('--py', ((t - vh * .5) * .16).toFixed(1) + 'px'); }); // leaves close to the camera move a little faster than the page
+      if (scrollY < vh * 1.2) hero.style.setProperty('--hx', (scrollY * .06).toFixed(1) + 'px'); // the headline slides in behind the plants
+      edges.forEach(e => { const t = e.parentNode.getBoundingClientRect().top; if (Math.abs(t) < vh * 1.5) e.style.setProperty('--py', ((t - vh * .5) * .04).toFixed(1) + 'px'); }); // leaves close to the camera move a touch faster than the page
       if (r.top < vh && r.bottom > 0) { const p = clamp(((parseFloat(getComputedStyle(stage).top) || 0) - r.top) / (r.height - stage.offsetHeight)), cur = p < .13 ? 0 : p < .35 ? 1 : p < .84 ? 2 : 3;
         steps.forEach((s, n) => { s.classList.toggle('on', n <= cur); s.classList.toggle('cur', n === cur); });
         list.style.setProperty('--v', (steps[cur].offsetTop + 4) / (list.offsetHeight - 52));
@@ -65,11 +71,11 @@
     let wait = false; const ask = () => { if (!wait) { wait = true; requestAnimationFrame(tick); } }; addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); tick();
 
     // First screen: the headline shifts a touch with the mouse, so the plants stand clear of it
-    if (matchMedia('(hover: hover)').matches) hero.addEventListener('pointermove', e => { requestAnimationFrame(() => hero.style.setProperty('--mx', ((.5 - e.clientX / innerWidth) * 10).toFixed(1) + 'px')); });
+    if (matchMedia('(hover: hover)').matches) hero.addEventListener('pointermove', e => { requestAnimationFrame(() => hero.style.setProperty('--mx', ((.5 - e.clientX / innerWidth) * 4).toFixed(1) + 'px')); });
 
     // The slider shows once that it slides
-    { const s = $('ba-r'); let mine = false; s.value = 94; draw(); ['pointerdown', 'keydown'].forEach(t => s.addEventListener(t, () => { mine = true; }));
-      const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); const t0 = performance.now() + 250; const go = t => { if (mine) return; const u = clamp((t - t0) / 1700), k = u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2; s.value = 94 - 44 * k; draw(); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }, { threshold: .55 }); io.observe(s); }
+    { const s = $('ba-r'); let mine = false; s.value = 62; draw(); ['pointerdown', 'keydown'].forEach(t => s.addEventListener(t, () => { mine = true; }));
+      const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); const t0 = performance.now() + 250; const go = t => { if (mine) return; const u = clamp((t - t0) / 2200), k = u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2; s.value = 62 - 12 * k; draw(); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }, { threshold: .55 }); io.observe(s); }
 
     // The plant beside the form grows as the form is filled in
     { const sc = document.querySelector('.plan .scene'), grow = () => { const ok = $('mail').value && $('mail').checkValidity(); sc.style.setProperty('--grow', ok ? 1 : $('who').value.trim() ? .75 : .42); all('.shade', sc)[0].classList.add('here'); all('.shade', sc)[1].classList.toggle('here', !!ok); sc.classList.toggle('sit', !!ok); };

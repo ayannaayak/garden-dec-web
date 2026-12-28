@@ -5,7 +5,7 @@ const S = { ifasSalt: 'https://gardeningsolutions.ifas.ufl.edu/plants/ornamental
 const a = (u, t) => `<a href="${u}" rel="noopener">${t}</a>`, CTA = 'Get my garden plan';
 const pic = (n, alt, { w = 2560, h = 1707, sizes = '100vw' } = {}) => `<img src="{{s:img/${n}-1600.webp}}" srcset="{{s:img/${n}-800.webp}} 800w, {{s:img/${n}-1600.webp}} 1600w" sizes="${sizes}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`;
 // A picture that turns into a silent video. data-play: loop, or once (plays when scrolled to, then offers a replay). data-wide: skip on phones.
-const film = (still, src, { mode = 'once', wide = false, label }) => `<div class="film" data-play="${mode}"${wide ? ' data-wide' : ''}>${still}<video data-src="{{s:video/${src}}}" muted playsinline${mode === 'loop' ? ' loop' : ''} preload="none" tabindex="-1" aria-hidden="true"></video><button type="button" hidden aria-label="Play ${label}" data-label="${label}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/><path class="i-again" d="M12 5V1.8L7 6.3l5 4.5V7.4a5.6 5.6 0 1 1-5.6 5.6H4A8 8 0 1 0 12 5z"/></svg></button></div>`;
+const film = (still, src, { mode = 'once', wide = false, small, label }) => `<div class="film" data-play="${mode}"${wide ? ' data-wide' : ''}>${still}<video data-src="{{s:video/${src}}}"${small ? ` data-small="{{s:video/${small}}}"` : ''} muted playsinline${mode === 'loop' ? ' loop' : ''} preload="none" tabindex="-1" aria-hidden="true"></video><button type="button" hidden aria-label="Play ${label}" data-label="${label}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/><path class="i-again" d="M12 5V1.8L7 6.3l5 4.5V7.4a5.6 5.6 0 1 1-5.6 5.6H4A8 8 0 1 0 12 5z"/></svg></button></div>`;
 
 // The patio that builds itself while you scroll: every item and its shadow is its own see-through picture (made by renders/photo/web_layers.py)
 const layers = JSON.parse(fs.readFileSync('content/layers.json', 'utf8')), cut = JSON.parse(fs.readFileSync('content/cutouts.json', 'utf8'));
@@ -60,6 +60,17 @@ const steps = [
   ['Keep it alive', 'One page covers watering, feeding and what to move before a storm.']];
 const care = [[50, 51, 'Bring in before a storm'], [68, 21, 'Feed'], [90, 46, 'Water']];
 
+// One patio in three sets of colours (renders/photo/looks.py). Only the picked picture shows
+const looks = [
+  ['coral', 'Coral and clay', 'Pink plaster, plain clay pots and a striped cushion.', ['#e39b8f', '#b5623f', '#fbf3e8']],
+  ['white', 'White and quiet', 'White plaster and pale pots, so the leaves stand out.', ['#fbf6ee', '#e6d3b8', '#4c7a45']],
+  ['green', 'Green and gold', 'Deep green plaster with coral and yellow pots.', ['#2f7355', '#e2725b', '#efb13f']]];
+
+// What the client gets, as four sheets of paper. The list matches the patio in the picture above it
+const priced = [['Floor pots, planted', '5'], ['Table plant', '1'], ['Folding chair and cushion', '1'], ['Folding table', '1'], ['Lantern', '1'], ['Delivery and setting up', '1 visit']];
+const tick = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m3 10.5 4.6 4.7L17 5"/></svg>';
+const sheet = rows => `<ul>${rows.map(([t, d], i) => `<li style="--d:${i}">${tick}<b>${t}</b>${d}</li>`).join('')}</ul>`;
+
 const strip = ids => `<ul class="strip">${ids.map(i => plants.find(p => p.id === i)).map(p => `<li><img src="{{s:img/plants/${p.id}.webp}}" width="600" height="750" alt="${p.name}" loading="lazy" decoding="async"><div class="card"><b>${p.name}</b><span>${p.light.map(l => lightWord[l]).join(', ')}</span></div></li>`).join('')}</ul>`;
 const radio = ([v, t], i) => `<label for="sp-${v}"><input type="radio" id="sp-${v}" name="space" value="${t}"${i ? '' : ' checked'}><span>${t}</span></label>`;
 
@@ -74,6 +85,9 @@ ${stage('tree', '')}${stage('front', '')}
 <section class="band" id="spaces"><div class="in">${front('hang')}<h2>Four places we decorate</h2><p class="big">These are 3D design previews. You get one of your own space before you decide.</p>
 <div class="grid">${spaces.map(([c, img, t, d, v, l, f]) => `<div class="room ${c}"><div class="frame">${img}</div><div class="card">${front(f)}<h3>${t}</h3><p>${d}</p><a class="link" href="#plan" data-space="${v}">${l}</a></div></div>`).join('')}</div></div></section>
 
+<section class="walk" id="walk">${film('<img src="{{s:img/walk-1600.webp}}" srcset="{{s:img/walk-800.webp}} 800w, {{s:img/walk-1600.webp}} 1600w, {{s:img/walk-2560.webp}} 2560w" sizes="(max-width:760px) 270vw, 100vw" width="2560" height="1440" alt="Design render of a cream garden wall with a green bench, a small table set for tea and big potted plants" loading="lazy" decoding="async">', 'garden-walk.mp4', { mode: 'loop', small: 'garden-walk-phone.mp4', label: 'the garden walk video' })}
+<div class="words"><h2>Take a slow walk past the pots</h2><p>One bench, one small table and a handful of plants. This is a 3D design, so nothing has been bought yet.</p><a class="link" href="#plan" data-space="patio">Plan one like this</a></div></section>
+
 ${reviewBlock}
 
 <section class="ba" id="ba"><h2>Same front door. Drag to decorate it.</h2><div><img src="{{s:img/entry-1600.webp}}" srcset="{{s:img/entry-1600.webp}} 1600w, {{s:img/entry-2560.webp}} 2560w" sizes="100vw" width="2560" height="1707" alt="Design render of the same front door with matching green pots, a geranium, leafy plants and a watering can" loading="lazy" decoding="async"><img class="before" src="{{s:img/entrybare-1600.webp}}" srcset="{{s:img/entrybare-1600.webp}} 1600w, {{s:img/entrybare-2560.webp}} 2560w" sizes="100vw" width="2560" height="1707" alt="Design render of a coral front door with nothing around it" loading="lazy" decoding="async"><input type="range" id="ba-r" min="0" max="100" value="50" aria-label="Slide to compare the empty and the decorated front door"><i aria-hidden="true"></i></div></section>
@@ -84,7 +98,18 @@ ${reviewBlock}
 <section class="build" id="process"><div class="stage"><div class="scene" role="img" aria-label="Design render: an empty patio is sketched, then fills with pots, plants, a chair, a table and a lantern">${base}${layer('sketch', sketch.item, 'sketch')}${items.map((l, i) => layer('shade' + i, l.shade, 'shade') + layer('item' + i, l.item, 'item')).join('')}<span class="snap"></span>${care.map(([x, y, t], i) => `<b class="tag" style="left:${x}%;top:${y}%;--d:${i}">${t}</b>`).join('')}</div>
 <div class="words"><h2>How a project runs</h2><ol class="steps">${steps.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol><p class="acts"><a class="btn" href="#plan">${CTA}</a></p></div></div></section>
 
-<section class="band" id="plants">${front('near2', 'edge')}<div class="in"><h2>Plants that handle Miami</h2>${strip(['seagrape', 'muhly-grass', 'firebush', 'saw-palmetto', 'heliconia', 'beach-sunflower'])}
+<section class="band leaf papers" id="papers"><div class="in"><h2>What you get on paper</h2><p class="big">The picture and the price list come before you decide. The care page and the storm page come on the day we set it up.</p>
+<div class="sheets"><div class="sheet pic"><img src="{{s:img/look-coral-1600.webp}}" srcset="{{s:img/look-coral-800.webp}} 800w, {{s:img/look-coral-1600.webp}} 1600w" sizes="(max-width:760px) 92vw, 54vw" width="2560" height="1440" alt="Design render of a decorated pink patio, used as the example picture" loading="lazy" decoding="async"><div><h3>The picture</h3><p>Your own space, decorated. Tell us what to change.</p></div></div>
+<div class="sheet list"><h3>The price list</h3><p>Every pot, plant and chair on its own line.</p><dl>${priced.map(([t, n]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('')}</dl><small>An example for the patio in the picture. Yours has a price on every line.</small></div>
+<div class="sheet care"><h3>The care page</h3>${sheet([['Water', 'When the top inch of soil feels dry.'], ['Feed', 'In spring and summer, as the label says.'], ['Tidy', 'Cut off brown leaves whenever you see them.']])}</div>
+<div class="sheet storm"><h3>The storm page</h3>${sheet([['Bring inside', 'The lantern, the cushion and the table plant.'], ['Fold and bring inside', 'The chair and the table.'], ['Lay down', 'Tall pots, away from the glass.']])}</div></div></div></section>
+
+<section class="band rose" id="looks">${front('near2', 'edge')}<div class="in"><h2>One patio, three looks</h2><p class="big">Same chair, same table, same plants. Pick a set of colors and see how much the wall and the pots change.</p>
+<div class="looks"><div class="pics">${looks.map(([k, t, d]) => `<img class="l-${k}" src="{{s:img/look-${k}-1600.webp}}" srcset="{{s:img/look-${k}-800.webp}} 800w, {{s:img/look-${k}-1600.webp}} 1600w, {{s:img/look-${k}-2560.webp}} 2560w" sizes="(max-width:760px) 170vw, 90vw" width="2560" height="1440" alt="Design render, ${t}: ${d.replace(/\.$/, '').toLowerCase()}" loading="lazy" decoding="async">`).join('')}</div>
+<fieldset><legend>Pick a look</legend>${looks.map(([k, t, d, c], i) => `<label><input type="radio" name="look" id="look-${k}"${i ? '' : ' checked'}><b><i aria-hidden="true">${c.map(x => `<u style="background:${x}"></u>`).join('')}</i><span>${t}</span></b><span>${d}</span></label>`).join('')}</fieldset></div>
+<p class="note">Renting, or happy with your wall? We match the pots and cushions to the color you already have.</p></div></section>
+
+<section class="band" id="plants"><div class="in"><h2>Plants that handle Miami</h2>${strip(['seagrape', 'muhly-grass', 'firebush', 'saw-palmetto', 'heliconia', 'beach-sunflower'])}
 <div class="split"><div><h2>Where you live changes the plan</h2><p>We work across Miami and nearby cities. A pot that thrives in the Grove can struggle a block from the sand.</p>${pots('corner', 'A geranium, a green shrub, a lantern and a leafy plant in a white pot')}</div><dl class="areas"><div><dt>Brickell, Downtown, Edgewater</dt><dd>Wind first. Low, heavy pots and stiff leaves, checked against your building’s balcony rules.</dd></div><div><dt>Miami Beach, Key Biscayne, Surfside</dt><dd>Salt first. The University of Florida advises ${a(S.ifasSalt, 'salt-tolerant plants')} this close to the coast.</dd></div><div><dt>Coconut Grove, Coral Gables, Pinecrest</dt><dd>Shade first. Big trees overhead mean heliconia and monstera, not sun lovers.</dd></div><div><dt>Wynwood, Little Havana, Doral</dt><dd>Heat first. Walls and paving hold it, so we use bigger pots that dry out slowly.</dd></div></dl></div></div></section>
 
 <section class="band rose" id="questions"><div class="in split"><div><h2>Decorator or landscaper?</h2><p>A garden decorator dresses the outdoor space you already have. A landscaper changes the ground it sits on.</p>

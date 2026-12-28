@@ -10,7 +10,7 @@ const file = p => p === '/' ? 'index.html' : p.slice(1) + '.html';
 const href = p => preview ? file(p) : p, tag = f => crypto.createHash('sha1').update(fs.readFileSync('static/' + f)).digest('hex').slice(0, 8), asset = f => preview ? f : f.startsWith('fonts/') ? '/' + f : `/${f}?v=${tag(f)}`; // the tag changes with the file, so browsers can keep files for a year. Fonts have none: style.css names them too
 const fill = s => s.replace(/\{\{(\/[^}]*)\}\}/g, (_, p) => href(p)).replace(/\{\{s:([^}]+)\}\}/g, (_, f) => asset(f)).replace(/\{\{org\}\}/g, org).replace(/\{\{url\}\}/g, url);
 const logo = `<svg viewBox="0 0 40 48" width="32" height="38" aria-hidden="true"><path d="M2 48V20a18 18 0 0 1 36 0v28z" fill="#0f4a3c"/><path d="M20 46V20M20 40c-8-1-12-7-12-13 7 0 11 5 12 13zM20 40c8-1 12-7 12-13-7 0-11 5-12 13zM20 28c-6-1-9-6-9-11 6 0 8 5 9 11zM20 28c6-1 9-6 9-11-6 0-8 5-9 11zM20 19c-3-4-3-8 0-12 3 4 3 8 0 12z" fill="#f2a08f" stroke="#f2a08f" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
-const navs = [['#spaces', 'Spaces'], ...(cfg.sampleReviews ? [['#reviews', 'Reviews']] : []), ['#process', 'How it works'], ['#plants', 'Plants'], ['#questions', 'Questions']], menu = navs.map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
+const navs = [['#spaces', 'Spaces'], ...(cfg.sampleReviews ? [['#reviews', 'Reviews']] : []), ['#process', 'How it works'], ['#looks', 'Looks'], ['#plants', 'Plants'], ['#questions', 'Questions']], menu = navs.map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
 const contactLines = [cfg.email && `<a href="mailto:${cfg.email}">${cfg.email}</a>`, cfg.phone && `<a href="tel:${cfg.phone.replace(/[^+\d]/g, '')}">${cfg.phone}</a>`].filter(Boolean).join('<br>');
 
 const orgLd = { '@type': cfg.phone ? 'HomeAndConstructionBusiness' : 'Organization', '@id': org, name: cfg.name, url: url + '/', logo: url + '/img/logo.png', image: url + '/img/og.jpg', description: 'Garden decorating studio in Miami, Florida, for balconies, patios, front yards and container gardens.', areaServed: ['Miami', 'Miami Beach', 'Coral Gables', 'Key Biscayne', 'Pinecrest', 'Doral'].map(name => ({ '@type': 'City', name })), ...(cfg.email && { email: cfg.email }), ...(cfg.phone && { telephone: cfg.phone }), ...(cfg.socialLinks.length && { sameAs: cfg.socialLinks }) };
@@ -27,7 +27,7 @@ return fill(`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>${esc(p.title)}</title>${preview ? `\n<meta name="claude:search" content="Preview of a one-page website for a garden decorating studio, with a before and after slider, sample client reviews, a patio that sketches and then builds itself as you scroll, a balcony explained piece by piece, plant photos, common questions and a request form. Palm green, plaster pink and sunny yellow, with a full-screen garden picture, a chunky headline behind the plants, a floating menu, layered cards, string lights and two short silent videos. Also called a landing page or local business website.">` : ''}
+<title>${esc(p.title)}</title>${preview ? `\n<meta name="claude:search" content="Preview of a one-page website for a garden decorating studio, with a before and after slider, sample client reviews, a patio that sketches and then builds itself as you scroll, a colour picker that shows one patio in three looks, the price list, care page and storm page a client gets, a balcony explained piece by piece, plant photos, common questions and a request form. Palm green, plaster pink and sunny yellow, with a full-screen garden picture, a chunky headline behind the plants, a floating menu, layered cards, string lights and three short silent videos. Also called a landing page or local business website.">` : ''}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${esc(p.desc)}">
 ${p.hidden ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${u}">`}
@@ -43,7 +43,7 @@ ${p.hidden ? '<meta name="robots" content="noindex">' : `<link rel="canonical" h
 <header><a class="logo" href="{{/}}">${logo}<span>${cfg.name}</span></a>
 <nav aria-label="Main">${menu}</nav>
 <a class="btn small-btn" href="#plan">Get my garden plan</a>
-<details class="menu"><summary>Menu</summary><div>${menu}<a href="#plan">Get my garden plan</a></div></details></header>
+<details class="menu"><summary>Menu<i></i></summary><div>${menu}<a href="#plan">Get my garden plan</a></div></details></header>
 <main id="main">
 ${p.body.replace('{{updated}}', `<p class="updated">Updated <time datetime="${cfg.updated}">${date}</time></p>`)}
 </main>

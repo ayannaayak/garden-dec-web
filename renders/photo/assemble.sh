@@ -15,4 +15,6 @@ P
 # smaller copies for the page; the masters stay full quality
 x() { ffmpeg -y -loglevel error -i "$T/master/$1.mp4" -vf "scale=$2:-2:flags=lanczos" -c:v libx264 -profile:v high -preset slow -crf $3 -pix_fmt yuv420p -movflags +faststart -an "static/video/$1.mp4"; }
 x patio-decorates-itself 2560 24 & x patio-breeze 2560 25 & x evening-lights 1600 23 & wait
+# the slow walk: WALK holds the output of walk.py
+if [ -n "$WALK" ]; then [ -f "$T/master/garden-walk.mp4" ] || python3 $R/walk_film.py "$WALK" "$T/master/garden-walk.mp4"; bash $R/walk_web.sh "$T/master/garden-walk.mp4" static/video; fi
 python3 images.py "$T" "$4"; ls -la static/video "$T/master"

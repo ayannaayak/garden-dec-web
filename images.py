@@ -2,7 +2,7 @@
 import sys, os
 from PIL import Image, ImageOps
 src, ph = sys.argv[1], sys.argv[2]; out = 'static/img'; os.makedirs(out+'/plants', exist_ok=True)
-sizes = {'hero': (1600, 2560), 'herotall': (1080,), 'balcony': (800, 1600), 'courtyard': (800, 1600), 'entry': (800, 1600, 2560), 'entrybare': (1600, 2560), 'pots': (800, 1600), 'bare': (800, 1600, 2560)}
+sizes = {'hero': (1600, 2560), 'herotall': (1080,), 'balcony': (800, 1600), 'courtyard': (800, 1600), 'entry': (800, 1600, 2560), 'entrybare': (1600, 2560), 'pots': (800, 1600), 'bare': (800, 1600, 2560), 'walk': (800, 1600, 2560), 'look-coral': (800, 1600, 2560), 'look-white': (800, 1600, 2560), 'look-green': (800, 1600, 2560)}
 for n, ws in sizes.items():
     im = Image.open(f'{src}/{n}.png').convert('RGB')
     for w in ws: im.resize((w, round(im.height*w/im.width)), Image.LANCZOS).save(f'{out}/{n}-{w}.webp', quality=82, method=6)

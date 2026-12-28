@@ -43,6 +43,18 @@ The scrolling effects live in the `Movement` part of `static/style.css` and the 
 
 "How a project runs" is built from single see-through pictures in `static/img/patio/`: each item, its shadow, and one white sketch. `renders/photo/web_layers.py` makes them from the output of `layers.py`. The pots standing on the page come from `cutouts.py` and `web_cutouts.py`. Their positions are in `content/layers.json` and `content/cutouts.json`.
 
+Everything moves a little and slowly: things fade in over a few pixels, and pictures hardly zoom. Keep it that way: `--ease` in `static/style.css` is the one curve, and nothing should travel more than about 15 pixels.
+
+Links, menu items and rows with a line under them all answer the mouse. Text links redraw their line, rows turn their line green, and the menus get a soft pink highlight. In the wide menu that highlight is one element, `.glide`, which slides from link to link.
+
+## The slow walk and the three looks
+
+`renders/photo/walk.py` draws the garden wall as see-through layers, and `walk_film.py` slides each one by its distance from the camera, which makes a real sideways camera move: `static/video/garden-walk.mp4`, 12 seconds, there and back, so it loops without a jump. `garden-walk-phone.mp4` is the same film cropped for phones.
+
+`renders/photo/looks.py` draws one patio in three sets of colors for "One patio, three looks". The names and swatches are in `looks` in `content/pages.mjs`.
+
+"What you get on paper" is an example. Its list matches the patio in the picture beside it, so change both together.
+
 ## First screen
 
 The picture fills the whole first screen and the menu floats over it. It is made of three pictures of the same size in `static/img/hero/`: `back` (wall and shadows), `tree`, and `front` (the other plants and the furniture). The headline stands between `back` and `tree`, so the plants cover a little of it, and it is multiplied into the wall so the plaster shows through the letters. If you change the headline, check that the palm still leaves it readable. `renders/photo/opening.py` draws the pictures, `web_opening.py` saves them for the page, and `drift.py` makes `wall-breeze.mp4`, the moving shadows. Phones and tall screens get the `-tall` set and no video.

@@ -47,9 +47,15 @@ Everything moves a little and slowly: things fade in over a few pixels, and pict
 
 Links, menu items and rows with a line under them all answer the mouse. Text links redraw their line, rows turn their line green, and the menus get a soft pink highlight. In the wide menu that highlight is one element, `.glide`, which slides from link to link.
 
+## Phones
+
+Below 760 px the long lists (spaces, reviews, balcony reasons, paper sheets, plants) are rows that swipe sideways: give a list the class `swipe` and it joins them, with its progress bar. The menu bar slides away while you read down and returns when you scroll up. Phones held sideways have their own rules, marked in `static/style.css`.
+
+Phones download their own crops, not the computer pictures. `phone_images.py` makes them: the `-phone`, `-tall` and `-s` pictures, the AVIF first screen, and the `-phone` and `-mid` videos. Run it again after you change a render, or phones will keep the old picture.
+
 ## The slow walk and the three looks
 
-`renders/photo/walk.py` draws the garden wall as see-through layers, and `walk_film.py` slides each one by its distance from the camera, which makes a real sideways camera move: `static/video/garden-walk.mp4`, 12 seconds, there and back, so it loops without a jump. `garden-walk-phone.mp4` is the same film cropped for phones.
+`renders/photo/walk.py` draws the garden wall as see-through layers, and `walk_film.py` slides each one by its distance from the camera, which makes a real sideways camera move: `static/video/garden-walk.mp4`, 12 seconds, there and back, so it loops without a jump. `garden-walk-phone.mp4` is the same film cropped for phones, and `garden-walk-mid.mp4` is a smaller one for tablets.
 
 `renders/photo/looks.py` draws one patio in three sets of colors for "One patio, three looks". The names and swatches are in `looks` in `content/pages.mjs`.
 

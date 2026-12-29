@@ -28,10 +28,10 @@ return fill(`<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>${esc(p.title)}</title>${preview ? `\n<meta name="claude:search" content="Preview of a one-page website for a garden decorating studio, with a before and after slider, sample client reviews, a patio that sketches and then builds itself as you scroll, a colour picker that shows one patio in three looks, the price list, care page and storm page a client gets, a balcony explained piece by piece, plant photos, common questions and a request form. Palm green, plaster pink and sunny yellow, with a full-screen garden picture, a chunky headline behind the plants, a floating menu, layered cards, string lights and three short silent videos. Also called a landing page or local business website.">` : ''}
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="${esc(p.desc)}">
 ${p.hidden ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${u}">`}
-<meta name="theme-color" content="#0f4a3c">
+<meta name="theme-color" content="#d7a69c">
 <meta property="og:type" content="${p.type === 'Article' ? 'article' : 'website'}"><meta property="og:site_name" content="${cfg.name}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${u}"><meta property="og:image" content="${url}/img/${p.og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{s:favicon.svg}}" type="image/svg+xml">
 <link rel="preload" href="{{s:fonts/spartan.woff2}}" as="font" type="font/woff2" crossorigin><link rel="preload" href="{{s:fonts/figtree.woff2}}" as="font" type="font/woff2" crossorigin>

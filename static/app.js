@@ -1,15 +1,29 @@
 {
   const $ = id => document.getElementById(id);
 
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, all = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, all = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), phone = matchMedia('(max-width:760px)');
 
   // Before and after
   const draw = () => $('ba-r').parentNode.style.setProperty('--x', $('ba-r').value + '%'); $('ba-r').addEventListener('input', draw); draw();
+  // On a touch screen the whole picture is the handle: slide sideways anywhere on it, or tap. Up and down still scrolls the page
+  { const s = $('ba-r'), box = s.parentNode; let from = null, on = false; const at = e => { const r = box.getBoundingClientRect(); s.value = clamp((e.clientX - r.left) / r.width) * 100; s.dispatchEvent(new Event('input')); };
+    box.addEventListener('pointerdown', e => { from = e.target === s ? null : e; on = false; }); box.addEventListener('pointercancel', () => { from = null; });
+    box.addEventListener('pointermove', e => { if (!from) return; const dx = Math.abs(e.clientX - from.clientX), dy = Math.abs(e.clientY - from.clientY); if (!on && dx > 5 && dx > dy) on = true; if (on) at(e); });
+    box.addEventListener('pointerup', e => { if (from && (on || Math.hypot(e.clientX - from.clientX, e.clientY - from.clientY) < 8)) at(e); from = null; }); }
 
   // Close the phone menu after a tap
   { const m = document.querySelector('.menu'); m.querySelector('div').addEventListener('click', () => { m.open = false; });
     addEventListener('pointerdown', e => { if (!m.contains(e.target)) m.open = false; }); addEventListener('keydown', e => { if (e.key === 'Escape' && m.open) { m.open = false; m.firstElementChild.focus(); } });
     all('div a', m).forEach((a, n) => a.style.setProperty('--n', n)); }
+
+  // Phones: the bar steps aside while you read down, and comes back as soon as you scroll up
+  { const h = document.querySelector('header'), m = document.querySelector('.menu'), small = matchMedia('(max-width:760px),(max-height:500px)'); let last = scrollY;
+    addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - last) < 8) return; h.classList.toggle('away', small.matches && y > last && y > 240 && !m.open); last = y; }, { passive: true }); }
+
+  // Phones: long lists are rows that swipe sideways. A thin bar under each one shows how far along you are
+  all('.swipe').forEach(row => { const bar = document.createElement('i'); bar.className = 'bar'; bar.setAttribute('aria-hidden', 'true'); row.after(bar);
+    const set = () => { bar.style.setProperty('--w', (row.clientWidth / row.scrollWidth).toFixed(3)); bar.style.setProperty('--x', (row.scrollLeft / row.scrollWidth).toFixed(3)); if (phone.matches) row.tabIndex = 0; else row.removeAttribute('tabindex'); };
+    row.addEventListener('scroll', set, { passive: true }); new ResizeObserver(set).observe(row); });
 
   // Wide menu: one soft highlight slides from link to link under the mouse
   { const nav = document.querySelector('nav'), g = document.createElement('i'); g.className = 'glide'; nav.prepend(g);
@@ -19,10 +33,10 @@
   // Silent videos: load only when near the screen, never on their own for people who ask for less motion or less data
   const still = calm || navigator.connection?.saveData;
   document.querySelectorAll('.film').forEach(f => {
-    if ('wide' in f.dataset && matchMedia('(max-width:760px),(max-aspect-ratio:11/10)').matches) return; // those screens show the tall picture instead
+    if ('wide' in f.dataset && matchMedia('(max-width:760px),(max-aspect-ratio:11/10),(max-height:500px)').matches) return; // phones and tall screens keep the picture
     const v = f.querySelector('video'), b = f.querySelector('button'), once = f.dataset.play === 'once'; let held = still, done = false;
     const show = () => { const s = !v.paused ? 'pause' : v.ended ? 'again' : 'play'; b.dataset.state = s; b.setAttribute('aria-label', { pause: 'Pause ', again: 'Replay ', play: 'Play ' }[s] + b.dataset.label); };
-    const start = () => { if (!v.src) v.src = v.dataset.small && matchMedia('(max-width:760px)').matches ? v.dataset.small : v.dataset.src; v.muted = true; v.play().catch(() => {}); };
+    const start = () => { if (!v.src) v.src = phone.matches && v.dataset.phone || matchMedia('(max-width:1080px)').matches && v.dataset.mid || v.dataset.src; v.muted = true; v.play().catch(() => {}); };
     v.addEventListener('playing', () => f.classList.add('on'));
     ['play', 'pause', 'ended'].forEach(e => v.addEventListener(e, show));
     v.addEventListener('ended', () => { done = true; }); v.addEventListener('error', () => { f.classList.remove('on'); b.hidden = true; });
@@ -41,7 +55,10 @@
 
   // Balcony: a number and its line in the list light up together
   { const dots = all('.spots i'), rows = all('.why li'), hot = (n, on) => [dots[n], rows[n]].forEach(e => e.classList.toggle('hot', on));
-    [dots, rows].forEach(set => set.forEach((e, n) => { e.addEventListener('pointerenter', () => { rows.forEach((_, m) => hot(m, m === n)); }); e.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') hot(n, false); }); })); }
+    [dots, rows].forEach(set => set.forEach((e, n) => { e.addEventListener('pointerenter', () => { rows.forEach((_, m) => hot(m, m === n)); }); e.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse' && !phone.matches) hot(n, false); }); }));
+    // on a phone the list is a swipe row: the number on the picture follows the card in view, and tapping a number brings its card
+    const row = rows[0].parentNode, follow = () => { if (phone.matches) { const at = Math.round(row.scrollLeft / Math.max(1, row.scrollWidth - row.clientWidth) * (rows.length - 1)); rows.forEach((_, m) => hot(m, m === at)); } };
+    row.addEventListener('scroll', follow, { passive: true }); follow(); dots.forEach((d, n) => d.addEventListener('click', () => { if (phone.matches) row.scrollTo({ left: rows[n].offsetLeft - rows[0].offsetLeft, behavior: calm ? 'instant' : 'smooth' }); })); }
 
   // Menu: underline the part of the page on screen
   { const links = new Map(all('nav a').map(l => [document.querySelector(l.getAttribute('href')), all(`header a[href="${l.getAttribute('href')}"]:not(.btn)`)])), io = new IntersectionObserver(es => es.forEach(e => links.get(e.target).forEach(l => e.isIntersecting ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'))), { rootMargin: '-45% 0px -54% 0px' });
@@ -55,8 +72,9 @@
     all('.promises svg *').forEach(e => e.setAttribute('pathLength', 1));
     all('.spots i').forEach((e, n) => e.style.setProperty('--d', n));
     ['#spaces .big', '.room .card', '.note', '.quotes figure', '.walk p', '.why li', '#papers .big', '.sheet', '#looks .big', '.looks fieldset', '.strip li', '#plants .split p', '.areas div', '#questions .split > div > p', '#questions tr', '.faq details', '.plan ol li', '#ask', 'footer .in > div'].forEach(sel => { const last = new Map(); all(sel).forEach(e => { const n = last.get(e.parentNode) ?? 0; last.set(e.parentNode, n + 1); e.classList.add('rv'); e.style.setProperty('--d', Math.min(n, 6)); }); });
-    const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('here'); seen.unobserve(e.target); } }), { rootMargin: '1000000px 0px -10% 0px' }); // the tall top margin also counts whatever a fast scroll jumped over
-    all('.rv, main h2, .frame, .pots, .spots, .lights').forEach(e => seen.observe(e));
+    const rows = new Map(); // on phones, everything in a swipe row arrives together with the row
+    const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { (rows.get(e.target) || [e.target]).forEach(x => x.classList.add('here')); seen.unobserve(e.target); } }), { rootMargin: '1000000px 0px -10% 0px' }); // the tall top margin also counts whatever a fast scroll jumped over
+    all('.rv, main h2, .frame, .pots, .spots, .lights').forEach(e => { const row = phone.matches && e.closest('.swipe'); if (!row) return seen.observe(e); if (!rows.has(row)) { rows.set(row, []); seen.observe(row); } rows.get(row).push(e); });
 
     // The patio that builds itself: empty, then sketched, then real, then looked after
     const build = $('process'), stage = build.querySelector('.stage'), scene = build.querySelector('.scene'), steps = all('.steps li', build), list = build.querySelector('.steps'), item = all('.item', build), shade = all('.shade', build), snap = build.querySelector('.snap'), tags = all('.tag', build), hero = document.querySelector('.hero'), edges = all('.edge');
@@ -74,7 +92,7 @@
     if (matchMedia('(hover: hover)').matches) hero.addEventListener('pointermove', e => { requestAnimationFrame(() => hero.style.setProperty('--mx', ((.5 - e.clientX / innerWidth) * 4).toFixed(1) + 'px')); });
 
     // The slider shows once that it slides
-    { const s = $('ba-r'); let mine = false; s.value = 62; draw(); ['pointerdown', 'keydown'].forEach(t => s.addEventListener(t, () => { mine = true; }));
+    { const s = $('ba-r'); let mine = false; s.value = 62; draw(); ['pointerdown', 'keydown'].forEach(t => s.parentNode.addEventListener(t, () => { mine = true; }));
       const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); const t0 = performance.now() + 250; const go = t => { if (mine) return; const u = clamp((t - t0) / 2200), k = u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2; s.value = 62 - 12 * k; draw(); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }, { threshold: .55 }); io.observe(s); }
 
     // The plant beside the form grows as the form is filled in

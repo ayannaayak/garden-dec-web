@@ -101,3 +101,11 @@ The picture fills the whole first screen and the menu floats over it. It is made
 ## Layers
 
 Most sections have four levels: a soft arch or colour at the back, the picture, a raised white card, and a real object in front that crosses the edges. The front objects (hanging fern, lanterns, pots, close-up leaves) are in `static/img/front/`. `renders/photo/front.py` draws them and `web_front.py` trims them and adds the soft shadow. Every raised card uses the same shadow, `--lift` in `static/style.css`.
+
+## Questions, how-to guides and pages for one kind of place
+
+- `content/questions.mjs`: buyer questions, shown under `/questions`. The list of sources (`S`) is at the top.
+- `content/more.mjs`: the newer how-to guides (`howto`) and the service pages for rentals, restaurants, rooftops, offices and homes for sale (`niches`).
+
+Each entry has `quick` (the short answer) and `keys` (the takeaways), which appear at the top of the page. `related` links work in both directions. A new entry reaches the menu or lists, the sitemap, the search data and the AI text files by itself. Titles are questions people really ask, and a claim that is not our own price or way of working needs a source.
+

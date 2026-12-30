@@ -20,6 +20,8 @@ export const alts = {
   condo: 'Design render of a condo terrace over the water at sunset with a glass railing, lanterns, two folding chairs and potted plants',
   home: 'Design render of a house wall with green shutters, a green bench under the window and a row of potted plants',
   hotel: 'Design render of a hotel pool terrace with a pink wall, two painted green arches, cream benches and matching green pots',
+  walk: 'Design render of a cream garden wall with a green bench, a small table set for tea and big potted plants',
+  'look-coral': 'Design render of a patio with a coral wall, a teak table, two chairs and large potted plants',
   studio: 'Design render of a pink garden wall with a potting table, clay pots and leafy plants',
 };
 const area = x => ({ ...x, alt: alts[x.img], body: md(x.body), faq: faqs(x.faq) });

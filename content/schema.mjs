@@ -60,7 +60,7 @@ const graph = p => {
   // What the page says about itself in p.ld, completed with what every page of that kind has
   const main = (p.ld || []).map(x => {
     if (x['@type'] === 'Service') return { ...x, '@id': u + '#service', serviceType: 'Garden decorating', url: u, ...(shot && { image: shot }), provider: org, areaServed: place ? { '@id': place['@id'] } : miami, ...(/class="sheet tier/.test(p.body) && { offers: offerRefs }), ...(p.path === '/pricing' && { hasOfferCatalog: business.hasOfferCatalog }) };
-    if (/^(BlogPosting|Article)$/.test(x['@type'])) return { ...x, '@id': u + '#article', url: u, inLanguage: 'en', ...(shot && { image: [shot, `${url}/img/${p.og}.jpg`, abs(`img/${p.og}-phone.webp`)] }), ...dates, isPartOf: { '@id': url + (p.parent[0] === '/blog' ? '/blog#blog' : '/guides#page') }, author: studio, publisher: studio, mainEntityOfPage: id };
+    if (/^(BlogPosting|Article)$/.test(x['@type'])) return { ...x, '@id': u + '#article', url: u, inLanguage: 'en', ...(shot && { image: [shot, `${url}/img/${p.og}.jpg`, abs(`img/${p.og}-phone.webp`)] }), ...dates, isPartOf: { '@id': url + (p.parent[0] === '/blog' ? '/blog#blog' : p.parent[0] + '#page') }, author: studio, publisher: studio, mainEntityOfPage: id };
     if (x['@type'] === 'Blog') return { ...x, '@id': u + '#blog', url: u, inLanguage: 'en', publisher: org, blogPost: x.blogPost.map(b => ({ '@type': 'BlogPosting', '@id': url + b.path + '#article', headline: b.h1, url: url + b.path, datePublished: time(b.created) })) };
     if (x['@type'] === 'ItemList') return itemList(u + '#list', x.name, x.items.map(([path, name]) => ({ name, url: url + path })));
     return x;

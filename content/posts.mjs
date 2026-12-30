@@ -1,5 +1,5 @@
 // Blog posts and guides. Same light markup as areas.mjs: ## slug | Heading, ### Heading, lists, | tables | and [links](/page).
-import { md, faqs, alts } from './areas.mjs';
+import { md, faqs, alts } from './areas.mjs'; import { questions, S } from './questions.mjs'; import { howto, niches as places } from './more.mjs';
 const IFAS = 'https://gardeningsolutions.ifas.ufl.edu', ASPCA = 'https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants';
 const src = {
   container: ['UF/IFAS: Container gardening', IFAS + '/design/types-of-gardens/container-gardening/'],
@@ -1281,7 +1281,7 @@ It also applies only to the exact plant. Common names are used loosely, and two 
 | Neoregelia bromeliad | Neoregelia species | Depends on the kind | Color without flowers |
 | Spider plant | Chlorophytum comosum | Bright shade | Spilling over an edge |
 
-The ASPCA pages cover dogs and cats. If you have a rabbit, a parrot or a tortoise, ask your vet, because the answers can differ.
+Those pages cover dogs and cats only. If you have a rabbit, a parrot or a tortoise, ask your vet, because the answers can differ.
 
 ### Two notes for Miami
 
@@ -1300,7 +1300,7 @@ Bromeliads hold water in their cups. It can breed mosquitoes, and a dog may drin
 
 ### Sago palm and coontie
 
-Neither one is a true palm. Both are cycads. The ASPCA lists vomiting, bruising and liver failure for them, and says one or two coontie seeds can be fatal. We like coontie a lot, and we leave it off the list in any home with a dog or cat.
+Neither one is a true palm. Both are cycads. The listed effects are vomiting, bruising and liver failure, and one or two coontie seeds can be fatal. We like coontie a lot, and we leave it off the list in any home with a dog or cat.
 
 If you have one already, move it out of reach today and give it to someone without pets. Pick up fallen seeds, even under a bed.
 
@@ -1310,9 +1310,9 @@ Monstera is out, and so are many of its relatives, such as dieffenbachia, philod
 
 ## unlisted | Plants with no clear answer
 
-The ASPCA list does not cover every Florida plant. Not finding a plant there does not prove that it is safe. For something you cannot find, ask your vet or choose a listed one. Do not rely on a shop sign that says “pet friendly.”
+No list covers every Florida plant. Not finding a name there does not prove that it is safe. For something you cannot find, ask your vet or choose a listed one. Do not rely on a shop sign that says “pet friendly.”
 
-For hibiscus, the ASPCA page is about one species, rose of Sharon. The tropical hibiscus sold in Miami is a different plant, so ask before you assume.
+For hibiscus, the entry is about one species, rose of Sharon. The tropical hibiscus sold in Miami is a different plant, so ask before you assume.
 
 ## layout | Set up the patio for your pet
 
@@ -1345,7 +1345,7 @@ Paving and dark tile can burn paws in the afternoon. Put your hand on the floor 
 
 ## sun | Can I have flowers and sun as well?
 
-Most of the plants above like shade. For a sunny patio, areca palm copes once it has settled in, and many growers sell neoregelias for bright light. For anything else, take a photo of the label, look the Latin name up on the ASPCA site, and buy it after.
+Most of the plants above like shade. For a sunny patio, areca palm copes once it has settled in, and many growers sell neoregelias for bright light. For anything else, take a photo of the label, look the Latin name up, and buy it after.
 
 A sunny patio can also get its color from cushions, pots and one good umbrella. No pet was ever poisoned by a yellow cushion, although some were eaten.
 
@@ -1363,9 +1363,9 @@ Walk around with your phone and photograph every plant and its label. Look each 
 
 ## help | Tell us who lives there
 
-If you ask us to decorate, say which animals you have and what they like to chew. We check every plant against the ASPCA list before it goes on yours. [Decorating one space](/pricing) is $350 or $750, with plants and pots priced separately. Families often start with the [patio](/patio-decorating-miami) or the [front door](/front-door-decorating-miami).
+If you ask us to decorate, say which animals you have and what they like to chew. We check every plant before it goes on yours. [Decorating one space](/pricing) is $350 or $750, with plants and pots priced separately. Families often start with the [patio](/patio-decorating-miami) or the [front door](/front-door-decorating-miami).
 `, related: ['/residential-garden-decorating-miami', '/patio-decorating-miami', '/blog/shade-plants-miami-patio', '/garden-decorator-coral-way', '/guides/first-time-garden-decorating'], sources: ['apcc', 'areca', 'parlor', 'boston', 'cast', 'calathea', 'neo', 'spider', 'sago', 'coontie', 'oleander', 'desert', 'lantana', 'monstera', 'pothos'],
-  faq: [['Is sago palm really that dangerous?', 'Yes. The ASPCA lists liver failure and death among the effects. It should not be anywhere a dog or cat can reach.'], ['Are areca palms safe for cats?', 'The ASPCA lists areca palm as non-toxic to cats and dogs. A cat that eats a lot of any leaf may still vomit.'], ['Is coontie safe for pets?', 'No. It is toxic to dogs, cats and horses, and the seeds are the most dangerous part.'], ['Are bromeliads safe?', 'The ASPCA lists neoregelia as non-toxic to dogs and cats. Check the exact name for other kinds.']] },
+  faq: [['Is sago palm really that dangerous?', 'Yes. Liver failure and death are among the listed effects. It should not be anywhere a dog or cat can reach.'], ['Are areca palms safe for cats?', 'The ASPCA lists areca palm as non-toxic to cats and dogs. A cat that eats a lot of any leaf may still vomit.'], ['Is coontie safe for pets?', 'No. It is toxic to dogs, cats and horses, and the seeds are the most dangerous part.'], ['Are bromeliads safe?', 'The ASPCA lists neoregelia as non-toxic to dogs and cats. Check the exact name for other kinds.']] },
 
 { path: '/guides/hotel-pool-deck-plants', img: 'hotel', title: 'Hotel Pool Deck Plants and Pots: A Miami Guide', desc: 'How to choose plants and pots for a Miami hotel pool deck: clear routes, less litter in the water, sun and salt, staff care and a storm plan.',
   h1: 'Hotel pool deck plants and pots: a Miami guide', lede: 'It has to look good at noon, at night and after 200 wet towels.',
@@ -1502,4 +1502,10 @@ Each area counts as one space: a pool deck, a terrace, an entrance. It is $350 f
   faq: [['Which plants drop the least mess near a pool?', 'Saw palmetto and clipped silver buttonwood are among the tidier ones. Keep any plant a few steps back from the edge.'], ['How many pots does a pool deck need?', 'Fewer than most decks have. Start with three at each corner and one between pairs of loungers, then stop and look.'], ['Can you work outside guest hours?', 'Tell us your quiet hours and busy days, and we plan the setup around them.']] },
 ].map(x => post({ ...x, kind: 'Guide' }));
 
-export const posts = [...blog, ...guides];
+// The newer pages carry a quick summary and key takeaways. md() marks the first paragraph as the answer, so the summary goes through it too
+const newer = ({ quick, keys, ...x }) => ({ created: '2026-12-30', updated: '2026-12-30', ...x, alt: alts[x.img], body: md(x.body), faq: faqs(x.faq), sources: x.sources.map(k => Array.isArray(k) ? k : S[k] || (() => { throw new Error('no source ' + k); })()),
+  summary: `<div class="keys"><h2 id="summary">Quick summary</h2>${md(quick)}<h3>Key takeaways</h3><ul>${keys.map(k => `<li>${k}</li>`).join('')}</ul></div>` });
+export const niches = places.map(newer);
+export const posts = [...blog, ...[...guides, ...howto.map(newer)], ...questions.map(newer)];
+// Pages that name this one as related, so every link works in both directions
+export const back = (path, not = []) => [...posts, ...niches].filter(p => p.summary && p.related.includes(path) && !not.includes(p.path)).map(p => p.path);

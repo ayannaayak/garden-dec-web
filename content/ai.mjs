@@ -39,6 +39,11 @@ const sections = [
   [link('/condo-garden-decorating-miami', 'Condos'), 'Balconies, terraces and shared decks, planned around the building’s rules on weight, water, looks and storms'],
   [link('/residential-garden-decorating-miami', 'Homes'), 'Front doors, patios, backyards and side walls, with no digging'],
   [link('/hotel-garden-decorating-miami', 'Hotels'), 'Entrances, pool decks, terraces and room balconies, with a care page and a storm page for staff'],
+  [link('/vacation-rental-garden-decorating-miami', 'Vacation rentals'), 'Corners planned for the listing photo and a quick reset between guests'],
+  [link('/restaurant-patio-decorating-miami', 'Restaurants and cafes'), 'Planters that divide tables while routes stay clear'],
+  [link('/rooftop-garden-decorating-miami', 'Rooftops'), 'Finished roof decks only, once the load limit is known'],
+  [link('/office-garden-decorating-miami', 'Offices and shops'), 'Entrances, storefronts and break terraces'],
+  [link('/home-staging-garden-decorating-miami', 'Homes for sale'), 'Front doors, patios and balconies, ready before the listing photos'],
   ['Renters', 'Works without drilling. The lease should be checked for rules on weight and railings']] },
 { id: 'areas', title: 'Areas served', note: 'The city of Miami only. The area changes what the plan starts with.', head: ['Area', 'Plan starts with', 'Why'], rows: [
   ['Brickell, Downtown', 'Wind', 'High floors need low, heavy pots and stiff leaves'],

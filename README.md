@@ -35,7 +35,7 @@ The Miami area pages are in `content/areas.mjs`, and the blog posts and guides a
 
 ## Data for search engines
 
-`content/schema.mjs` writes one block of schema.org data (JSON-LD) into the `<head>` of every page. It reads the settings and the pages themselves, so when you change a price, a question or a post, the data changes too. There is nothing to edit twice.
+`content/schema.mjs` writes schema.org data (JSON-LD) into the `<head>` of every page, one block for each kind. The home page also carries the services, prices, neighborhoods, guides and blog, and links to the data of every other page. It reads the settings and the pages themselves, so when you change a price, a question or a post, the data changes too. There is nothing to edit twice.
 
 | Type | Where | Comes from |
 | --- | --- | --- |

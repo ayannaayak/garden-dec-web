@@ -26,7 +26,7 @@ if (cfg.phone && !/^\+1[2-9]\d{9}$/.test(phoneTo)) throw new Error(`phone in sit
 const contactLines = [cfg.email && `<a href="mailto:${cfg.email}">${cfg.email}</a>`, cfg.phone && `<a href="tel:${phoneTo}">${cfg.phone}</a>`, cfg.hours?.text].filter(Boolean).join('<br>');
 
 // The data for search engines (content/schema.mjs). JSON.stringify does the escaping; a < is written as \u003c so nothing in it can close the script tag
-const ldFor = schema({ cfg, pages, url, social, asset }), ld = p => JSON.stringify({ '@context': 'https://schema.org', '@graph': ldFor(p) }).replace(/</g, '\\u003c');
+const ldFor = schema({ cfg, pages, url, social, asset }), ld = p => ldFor(p).map(l => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...(l.length > 1 ? { '@graph': l } : l[0]) }).replace(/</g, '\\u003c')}</script>`).join('\n');
 
 // String lights along the top of the footer: three swags of wire, five bulbs on each
 const lights = `<svg viewBox="0 0 300 100" preserveAspectRatio="none"><path d="M0 4Q50 116 100 4Q150 116 200 4Q250 116 300 4" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/></svg>` + Array.from({ length: 15 }, (_, i) => { const t = (i % 5 + .5) / 5; return `<i style="left:${((Math.floor(i / 5) + t) * 100 / 3).toFixed(2)}%;top:${(4 + 224 * t * (1 - t)).toFixed(1)}%;--d:${i}"></i>`; }).join('');
@@ -45,7 +45,7 @@ ${p.hidden ? '<meta name="robots" content="noindex">' : `<link rel="canonical" h
 <link rel="icon" href="{{s:favicon.svg}}" type="image/svg+xml">
 <link rel="preload" href="{{s:fonts/spartan.woff2}}" as="font" type="font/woff2" crossorigin><link rel="preload" href="{{s:fonts/figtree.woff2}}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{s:style.css}}">${p.css ? `<link rel="stylesheet" href="{{s:${p.css}}}">` : ''}
-<script type="application/ld+json">${ld(p)}</script>
+${ld(p)}
 </head>
 <body${p.path === '/' ? ' class="home"' : ''}>
 <a class="skip" href="#main">Skip to content</a>

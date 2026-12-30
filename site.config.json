@@ -6,8 +6,13 @@
     "full": 750
   },
   "siteUrl": "https://patiofronda.site",
-  "email": "",
+  "email": "ayannayaak@patiofronda.site",
   "phone": "",
+  "hours": {
+    "text": "Open 7 days a week, 9 AM to 7 PM",
+    "opens": "09:00",
+    "closes": "19:00"
+  },
   "formEndpoint": "",
   "social": {
     "Instagram": "",

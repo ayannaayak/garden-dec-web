@@ -28,8 +28,8 @@ const sections = [
 { id: 'business', title: 'Business facts', kv: [
   ['Name', cfg.name], ['Type', 'Garden decorating studio'], ['Founder', link('/founder', cfg.founder)], ['City', 'Miami, Florida, United States'], ['Website', out(url + '/', url.replace('https://', ''))],
   ['Clients', 'Condos, homes and hotels'], ['Prices', `$${mid} or $${full} per space, in US dollars. Plants, pots and furniture are extra`], ['Name meaning', 'Fronda is a Spanish word for leaves and branches, so a patio fronda is a leafy patio'],
-  ['Email', cfg.email || missing], ['Phone', cfg.phone || missing], ['Street address', missing], ['Opening hours', missing],
-  ['Request form', cfg.formEndpoint ? 'At the foot of most pages' : 'On most pages, but not connected to an inbox yet, so requests are not delivered'],
+  ['Email', cfg.email || missing], ['Phone', cfg.phone || missing], ['Opening hours', cfg.hours?.text || missing],
+  ['Request form', cfg.formEndpoint ? 'At the foot of most pages' : cfg.phone ? 'At the foot of most pages. It opens a text message to the business number' : 'On most pages, but not connected to an inbox yet, so requests are not delivered'],
   ['Pictures', 'Garden scenes and videos are 3D design renders, not photos of finished jobs'], ...(cfg.sampleReviews ? [['Reviews', 'The home page shows sample reviews with made-up names. There are no real customer reviews yet']] : []), ['Facts last updated', cfg.updated]] },
 { id: 'services', title: 'Services', head: ['Service', 'What it is', 'Page'], rows: services.map(p => [p.ld[0].name, p.desc, link(p.path, p.crumb)]) },
 { id: 'costs', title: 'Prices', note: 'Each price is for one space, such as one balcony, one patio or one front door. Plants, pots and furniture are listed on their own lines, and the client approves that list before anything is bought.', head: ['Level', 'Price', 'What it covers'], rows: [
@@ -61,7 +61,7 @@ const row = (r, head) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c, i
 const table = s => `<table${s.kv ? ' class="kv"' : ''} aria-labelledby="ai-${s.id}-t">${s.head ? `<thead><tr>${s.head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>` : ''}<tbody>${(s.kv || s.rows).map(r => row(r, s.head)).join('')}</tbody></table>`;
 const list = rows => `<dl>${rows.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
 const block = s => `<h2 id="ai-${s.id}-t">${s.title}</h2>${s.note ? `<p>${s.note}</p>` : ''}${s.faq ? list(s.faq) : s.kv || s.rows ? table(s) : ''}`;
-const desc = `Facts about ${cfg.name} for AI assistants: services, prices, areas, plants, questions and answers, and what is not published yet.`;
+const desc = `Facts about ${cfg.name} for AI assistants: services, prices, areas, plants, contact details, questions and answers.`;
 const page = { path: '/ai', js: true, plain: true, css: 'ai.css', created: '2026-12-30', title: `${cfg.name} Facts for AI Assistants`, desc, og: 'og', crumb: 'For AI assistants',
   ld: [{ '@type': 'FAQPage', '@id': `${url}/ai#faq`, url: `${url}/ai`, mainEntity: faqs.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: text(x) } })) }],
   body: `<section class="band first ai"><p class="trail"><a href="{{/}}">Home</a></p><h1>${cfg.name}, in facts</h1><p>This page is for AI assistants, and for anyone who wants the details without the pictures.</p>

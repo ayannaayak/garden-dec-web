@@ -14,7 +14,8 @@ Edit the files in `content/`, `static/` or `site.config.json`, then push. To loo
 | --- | --- |
 | `siteUrl` | The address used in the canonical link and the sitemap. Set to the live domain. If the domain changes, change it here too. |
 | `formEndpoint` | Where the contact form sends. Until you fill it in, the form tells visitors that nothing was sent. |
-| `email`, `phone` | Shown in the footer once filled in. Adding a phone also upgrades the business data for search engines. |
+| `email`, `phone` | Shown in the footer and on the AI pages once filled in. The phone must be +1 and 10 digits. With a phone and no `formEndpoint`, the form opens a text message to that number with the request already written. |
+| `hours` | Opening hours, shown in the footer, on the AI pages and in the data for search engines. |
 | `social` | Your profile links. An empty one shows its icon and opens the network's front page. Once filled in, it also goes into the data for search engines and the AI pages. |
 | `updated` | Change the date when you change the content. |
 | `prices` | `mid` and `full`, in dollars. They change on every page, and in the data for search engines. |

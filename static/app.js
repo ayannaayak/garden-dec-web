@@ -103,6 +103,12 @@
   // Contact form
   $('ask')?.addEventListener('submit', async e => {
     e.preventDefault(); const out = $('sent'), mail = $('mail'), form = e.target;
+    // With a business number, the form opens a text message that is already written
+    if (!window.FORM_ENDPOINT && window.PHONE) {
+      const v = k => (form.elements[k]?.value || '').trim(), body = [`Hi Patio Fronda, I would like a garden plan. Space: ${v('space')}.`, v('name') && `Name: ${v('name')}.`, v('email') && `Email: ${v('email')}.`, v('message')].filter(Boolean).join(' ');
+      out.textContent = `Your text message is ready, so press send. If nothing opened, call or text ${window.PHONE}.`;
+      location.href = `sms:${window.PHONE.replace(/[^+\d]/g, '')}?&body=${encodeURIComponent(body)}`; return;
+    }
     if (!mail.value || !mail.checkValidity()) { out.textContent = 'Add an email address so we can reply.'; mail.focus(); return; }
     if (!window.FORM_ENDPOINT) { out.textContent = 'This form is not connected to an inbox yet, so nothing was sent.'; return; }
     out.textContent = 'Sending…';

@@ -18,9 +18,11 @@ const navs = [['/services', 'Services'], ['/#process', 'How it works'], ['/prici
 const to = (p, [h, t]) => `<a href="${h.startsWith('/#') ? (p.path === '/' ? '' : '{{/}}') + h.slice(1) : `{{${h}}}`}"${h === p.path ? ' aria-current="page"' : ''}>${t}</a>`, row = (p, l) => l.map(x => to(p, x)).join('');
 const wideMenu = p => navs.map(n => n[0] === '/services' ? `<div class="has">${to(p, n)}<div class="sub"><div><section><b>By space</b>${row(p, bySpace)}</section><section><b>By place</b>${row(p, byPlace)}</section><section class="wide"><b>By area</b><div>${row(p, byArea)}</div></section></div></div></div>` : to(p, n)).join('');
 const planLink = p => p.plain ? '{{/}}#plan' : '#plan';
-const contactLines = [cfg.email && `<a href="mailto:${cfg.email}">${cfg.email}</a>`, cfg.phone && `<a href="tel:${cfg.phone.replace(/[^+\d]/g, '')}">${cfg.phone}</a>`].filter(Boolean).join('<br>');
+const phoneTo = cfg.phone.replace(/[^+\d]/g, '');
+if (cfg.phone && !/^\+1[2-9]\d{9}$/.test(phoneTo)) throw new Error(`phone in site.config.json must be +1 and 10 digits, got ${cfg.phone}`);
+const contactLines = [cfg.email && `<a href="mailto:${cfg.email}">${cfg.email}</a>`, cfg.phone && `<a href="tel:${phoneTo}">${cfg.phone}</a>`, cfg.hours?.text].filter(Boolean).join('<br>');
 
-const orgLd = { '@type': cfg.phone ? 'HomeAndConstructionBusiness' : 'Organization', '@id': org, name: cfg.name, founder: { '@type': 'Person', '@id': url + '/founder#person', name: cfg.founder }, url: url + '/', logo: url + '/img/logo.png', image: url + '/img/og.jpg', description: 'Garden decorating studio in Miami, Florida, for balconies, patios, front yards and container gardens.', areaServed: ['Miami'].map(name => ({ '@type': 'City', name })), ...(cfg.email && { email: cfg.email }), ...(cfg.phone && { telephone: cfg.phone }), ...(social.some(s => s.live) && { sameAs: social.filter(s => s.live).map(s => s.url) }) };
+const orgLd = { '@type': cfg.phone || cfg.hours ? 'HomeAndConstructionBusiness' : 'Organization', '@id': org, name: cfg.name, founder: { '@type': 'Person', '@id': url + '/founder#person', name: cfg.founder }, url: url + '/', logo: url + '/img/logo.png', image: url + '/img/og.jpg', description: 'Garden decorating studio in Miami, Florida, for balconies, patios, front yards and container gardens.', areaServed: ['Miami'].map(name => ({ '@type': 'City', name })), ...(cfg.email && { email: cfg.email }), ...(cfg.phone && { telephone: cfg.phone }), ...(cfg.hours && { openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: cfg.hours.opens, closes: cfg.hours.closes } }), ...(social.some(s => s.live) && { sameAs: social.filter(s => s.live).map(s => s.url) }) };
 const ld = p => { const u = url + (p.path === '/' ? '/' : p.path), g = [orgLd, ...(p.ld || [])];
   if (p.crumb) g.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: url + '/' }, ...(p.parent ? [{ '@type': 'ListItem', position: 2, name: p.parent[1], item: url + p.parent[0] }] : []), { '@type': 'ListItem', position: p.parent ? 3 : 2, name: p.crumb, item: u }] });
   return fill(JSON.stringify({ '@context': 'https://schema.org', '@graph': g })).replace(/</g, '\\u003c'); };
@@ -55,7 +57,7 @@ ${p.body.replace('{{updated}}', `<p class="updated">Updated <time datetime="${cf
 </main>
 <footer><div class="lights" aria-hidden="true">${lights}</div><div class="in"><div><a class="logo" href="{{/}}"><span>${cfg.name}</span></a><p>Garden decorating for patios, balconies, front doors and pots in Miami, Florida.${contactLines ? '<br>' + contactLines : ''}</p><a class="btn" href="${planLink(p)}">Get my garden plan</a></div>
 <div><b>Services</b>${row(p, [...bySpace, ...byPlace])}</div><div><b>Studio</b>${row(p, [['/', 'Home'], ...navs, ['/guides', 'Guides'], ['/ai', 'For AI assistants']])}</div><div><b>Where we work</b>${row(p, byArea)}</div></div><ul class="social" aria-label="Social media">${social.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener${s.live ? '' : ' nofollow'}" aria-label="${s.name}" title="${s.name}">${s.icon}</a></li>`).join('')}</ul></footer>
-${p.js ? `<script>window.FORM_ENDPOINT=${JSON.stringify(cfg.formEndpoint)}</script><script src="{{s:app.js}}" defer></script>` : ''}${preview && p.js ? fs.readFileSync('content/preview-restore.html', 'utf8') : ''}
+${p.js ? `<script>window.FORM_ENDPOINT=${JSON.stringify(cfg.formEndpoint)};window.PHONE=${JSON.stringify(cfg.phone)}</script><script src="{{s:app.js}}" defer></script>` : ''}${preview && p.js ? fs.readFileSync('content/preview-restore.html', 'utf8') : ''}
 </body>
 </html>`); };
 
@@ -79,4 +81,4 @@ if (!preview) {
   const rule = b => `User-agent: ${b}\nAllow: /\n`;
   fs.writeFileSync('dist/robots.txt', Object.entries(bots).map(([t, l]) => `# ${t}\n\n${l.split(' ').map(rule).join('\n')}`).join('\n') + `\n# Every other crawler\n\n${rule('*')}\nSitemap: ${url}/sitemap.xml\n`);
 }
-console.log(`${out}/ written: ${pages.length} pages for ${url}. Form ${cfg.formEndpoint ? 'connected' : 'NOT connected'}.`);
+console.log(`${out}/ written: ${pages.length} pages for ${url}. Form ${cfg.formEndpoint || cfg.phone ? 'connected' : 'NOT connected'}.`);

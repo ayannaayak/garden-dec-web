@@ -42,10 +42,10 @@ const spaces = [
 // Before a real launch, swap in real clients' words or set it to false: invented reviews shown as real ones are illegal in the US.
 const stars = `<span class="stars" role="img" aria-label="5 out of 5 stars">${'<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="m10 1.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.8 1-5.9L1.5 7.8l5.9-.8z"/></svg>'.repeat(5)}</span>`;
 const reviews = [
-  ['We had a rusty grill and a dead palm out there. Now it is where we eat most nights.', 'Marisol Vega', 'Patio, Coral Gables'],
+  ['We had a rusty grill and a dead palm out there. Now it is where we eat most nights.', 'Marisol Vega', 'Patio, Coral Way'],
   ['I knew the total before they bought a single pot. That is what I paid.', 'Devon Pryce', 'Balcony, Brickell'],
   ['I rent. When I moved, the whole balcony came with me.', 'Hannah Lindqvist', 'Balcony, Edgewater'],
-  ['A storm was coming, so I followed the page they left me. It took ten minutes.', 'Rafael Ortega', 'Terrace, Miami Beach'],
+  ['A storm was coming, so I followed the page they left me. It took ten minutes.', 'Rafael Ortega', 'Terrace, Downtown'],
   ['I kill every plant I own. These ones are still green.', 'June Baptiste', 'Front door, Little Havana']];
 const reviewBlock = cfg.sampleReviews ? `<section class="band rose" id="reviews"><div class="in"><div class="rhead"><div><h2>What clients say</h2><p class="note">Sample reviews with made-up names, for this demo.</p></div>${pots('shelf', 'A fern in a basket, a watering can and a striped plant in a coral pot')}</div><div class="quotes swipe" role="group" aria-label="Reviews">${reviews.map(([q, n, w]) => `<figure>${stars}<blockquote>${q}</blockquote><figcaption><b>${n}</b>${w}</figcaption></figure>`).join('')}</div></div></section>` : '';
 
@@ -120,7 +120,7 @@ ${reviewBlock}
 <p class="note">Renting, or happy with your wall? We match the pots and cushions to the color you already have.</p></div></section>
 
 <section class="band" id="plants"><div class="in"><h2>Plants that handle Miami</h2>${strip(['seagrape', 'muhly-grass', 'firebush', 'saw-palmetto', 'heliconia', 'beach-sunflower'])}
-<div class="split"><div><h2>Where you live changes the plan</h2><p>We work across Miami and nearby cities. A pot that thrives in the Grove can struggle a block from the sand.</p>${pots('corner', 'A geranium, a green shrub, a lantern and a leafy plant in a white pot')}</div><dl class="areas"><div><dt>Brickell, Downtown, Edgewater</dt><dd>Wind first. Low, heavy pots and stiff leaves, checked against your building’s balcony rules.</dd></div><div><dt>Miami Beach, Key Biscayne, Surfside</dt><dd>Salt first. The University of Florida advises ${a(S.ifasSalt, 'salt-tolerant plants')} this close to the coast.</dd></div><div><dt>Coconut Grove, Coral Gables, Pinecrest</dt><dd>Shade first. Big trees overhead mean heliconia and monstera, not sun lovers.</dd></div><div><dt>Wynwood, Little Havana, Doral</dt><dd>Heat first. Walls and paving hold it, so we use bigger pots that dry out slowly.</dd></div></dl></div></div></section>
+<div class="split"><div><h2>Where you live changes the plan</h2><p>We work in Miami only. A pot that thrives in the Grove can struggle on a high floor in Brickell.</p>${pots('corner', 'A geranium, a green shrub, a lantern and a leafy plant in a white pot')}</div><dl class="areas"><div><dt>Brickell and Downtown</dt><dd>Wind first. Low, heavy pots and stiff leaves, checked against your building’s balcony rules.</dd></div><div><dt>Edgewater and Upper Eastside</dt><dd>Salt first. The University of Florida advises ${a(S.ifasSalt, 'salt-tolerant plants')} close to the water.</dd></div><div><dt>Coconut Grove and Coral Way</dt><dd>Shade first. Big trees overhead mean heliconia and monstera, not sun lovers.</dd></div><div><dt>Wynwood and Little Havana</dt><dd>Heat first. Walls and paving hold it, so we use bigger pots that dry out slowly.</dd></div></dl></div></div></section>
 
 <section class="band leaf" id="places"><div class="in"><h2>Condos, homes and hotels</h2><p class="big">The plants may be the same. The rules, the doors and the people walking past are not.</p>${trio()}</div></section>
 
@@ -131,12 +131,12 @@ ${reviewBlock}
 <tr><th scope="row">Moves with you</th><td>Nearly everything</td><td>Very little</td></tr>
 <tr><th scope="row">Digging</th><td>Little or none</td><td>Usually</td></tr></tbody></table></div>
 <div class="faq"><h2>Questions people ask first</h2>
-<details open><summary>What do I get before I pay?</summary><p>A picture of your own space, decorated, and a price for every item in it. If you say no, that is the end of it.</p></details>
-<details><summary>How much does a garden decorator cost in Miami?</summary><p>We charge $${cfg.prices.mid} for mid-level garden decoration and $${cfg.prices.full} for full garden decoration. Plants, pots and furniture are listed separately, with a price on every line. <a href="{{/pricing}}">See what each price covers</a>.</p></details>
-<details><summary>Can you decorate a rental?</summary><p>Yes. Pots, rugs, furniture and plug-in lights need no drilling, and they leave with you. Check your lease for rules on weight and railings.</p></details>
-<details><summary>What if I always kill plants?</summary><p>Tell us. We use fewer, tougher plants in bigger pots, and the care page says how much to water and how often.</p></details>
-<details><summary>What do you do before a hurricane?</summary><p>Your plan names what comes inside and what gets laid flat. Start when a hurricane watch is issued, ${a(S.nhc, 'about 48 hours')} before storm winds are expected.</p></details>
-<details><summary>Do you do irrigation, paving or wiring?</summary><p>No. Those need a contractor with the right license. We work with what is already built.</p></details></div></div></section>
+<details open><summary><h3>What do I get before I pay?</h3></summary><p>A picture of your own space, decorated, and a price for every item in it. If you say no, that is the end of it.</p></details>
+<details><summary><h3>How much does a garden decorator cost in Miami?</h3></summary><p>We charge $${cfg.prices.mid} for mid-level garden decoration and $${cfg.prices.full} for full garden decoration. Plants, pots and furniture are listed separately, with a price on every line. <a href="{{/pricing}}">See what each price covers</a>.</p></details>
+<details><summary><h3>Can you decorate a rental?</h3></summary><p>Yes. Pots, rugs, furniture and plug-in lights need no drilling, and they leave with you. Check your lease for rules on weight and railings.</p></details>
+<details><summary><h3>What if I always kill plants?</h3></summary><p>Tell us. We use fewer, tougher plants in bigger pots, and the care page says how much to water and how often.</p></details>
+<details><summary><h3>What do you do before a hurricane?</h3></summary><p>Your plan names what comes inside and what gets laid flat. Start when a hurricane watch is issued, ${a(S.nhc, 'about 48 hours')} before storm winds are expected.</p></details>
+<details><summary><h3>Do you do irrigation, paving or wiring?</h3></summary><p>No. Those need a contractor with the right license. We work with what is already built.</p></details></div></div></section>
 
 ${planBlock('See your space decorated before you spend anything')}` },
 ...more

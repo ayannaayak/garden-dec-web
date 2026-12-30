@@ -40,11 +40,11 @@ const sections = [
   [link('/residential-garden-decorating-miami', 'Homes'), 'Front doors, patios, backyards and side walls, with no digging'],
   [link('/hotel-garden-decorating-miami', 'Hotels'), 'Entrances, pool decks, terraces and room balconies, with a care page and a storm page for staff'],
   ['Renters', 'Works without drilling. The lease should be checked for rules on weight and railings']] },
-{ id: 'areas', title: 'Areas served', note: 'Miami and nearby cities. The area changes what the plan starts with.', head: ['Area', 'Plan starts with', 'Why'], rows: [
-  ['Brickell, Downtown, Edgewater', 'Wind', 'High floors need low, heavy pots and stiff leaves'],
-  ['Miami Beach, Key Biscayne, Surfside', 'Salt', 'Close to the coast, plants must tolerate salt'],
-  ['Coconut Grove, Coral Gables, Pinecrest', 'Shade', 'Big trees overhead suit heliconia and monstera'],
-  ['Wynwood, Little Havana, Doral', 'Heat', 'Walls and paving hold heat, so pots are bigger and dry out slowly']] },
+{ id: 'areas', title: 'Areas served', note: 'The city of Miami only. The area changes what the plan starts with.', head: ['Area', 'Plan starts with', 'Why'], rows: [
+  ['Brickell, Downtown', 'Wind', 'High floors need low, heavy pots and stiff leaves'],
+  ['Edgewater, Upper Eastside', 'Salt', 'Close to the bay, plants must tolerate salt'],
+  ['Coconut Grove, Coral Way', 'Shade', 'Big trees overhead suit heliconia and monstera'],
+  ['Wynwood, Little Havana', 'Heat', 'Walls and paving hold heat, so pots are bigger and dry out slowly']] },
 { id: 'steps', title: 'How a project works', kv: [
   ['1. Send photos', 'Three photos, rough measurements and which way the space faces'], ['2. See it first', 'A picture of the client’s own space, decorated, with a price for every item'],
   ['3. Setup', 'The studio brings everything, pots it, places it and takes the packaging away'], ['4. Aftercare', 'A care page covers watering and feeding, and a storm page says what to move before a storm']] },
@@ -83,7 +83,7 @@ const facts = [`# ${cfg.name}`, `> ${summary}`, `Also available as a web page: $
 
 // A page body as text. The request form, the repeated price cards, pictures and buttons are left out
 const read = p => {
-  let s = p.body.replace(/<section class="plan"[\s\S]*?<\/section>/g, '').replace(/<section class="[^"]*" id="prices">[\s\S]*?<\/section>/g, '')
+  let s = p.body.replace(/<summary><h3>([\s\S]*?)<\/h3><\/summary>/g, '<summary>$1</summary>').replace(/<section class="plan"[\s\S]*?<\/section>/g, '').replace(/<section class="[^"]*" id="prices">[\s\S]*?<\/section>/g, '')
     .replace(/<p class="trail">[\s\S]*?<\/p>/g, '').replace(/<a class="btn[^>]*>[\s\S]*?<\/a>/g, '').replace(/<(svg|button|video|form|legend)\b[\s\S]*?<\/\1>/g, '').replace(/<b class="tag"[^>]*>[\s\S]*?<\/b>/g, '').replace(/<div class="spots">[\s\S]*?<\/div>/g, '')
     .replace(/<i\b[^>]*aria-hidden[^>]*>[\s\S]*?<\/i>/g, '').replace(/<(img|source|input)\b[^>]*>/g, '').replace(/\n/g, ' ');
   const keep = [], hold = t => `\n\n@@${keep.push(t) - 1}@@\n\n`, md = t => inline(t, p.path);

@@ -56,7 +56,7 @@ The [pricing page](/pricing) has the same list with more detail.
 
 One balcony, one patio or one front door is one space. A house with a front door and a back patio has two, so it gets two pictures and two prices. You can say yes to both, to one, or to neither.
 
-A hotel or a condo deck works the same way. We count the areas, price each, and put them together on one page.
+[A hotel or a condo deck](/hotel-garden-decorating-miami) works the same way. We count the areas, price each, and put them together on one page.
 
 ## what-moves | What makes the list longer or shorter
 
@@ -79,7 +79,7 @@ Stairs, booked elevators and tight parking all take time. Tell us early, and the
 ## save | Five ways to spend less
 
 1. Decorate one space well instead of three thinly.
-2. Buy fewer, larger pots.
+2. [Buy fewer, larger pots](/blog/pots-and-drainage).
 3. Keep any furniture that is solid.
 4. Pick tough plants, so you are not replacing them next year.
 5. Start with mid-level and add seating later.
@@ -101,7 +101,7 @@ If a quote is one line long, ask for the list. A good decorator will not mind.
 
 ## which | Which price fits you?
 
-Choose mid-level if you like your furniture and want the space greener. Choose full if the space is empty, or if nothing in it goes together. A front door is usually mid-level, and an empty balcony is usually full.
+Choose mid-level if you like your furniture and want the space greener. Choose full if the space is empty, or if nothing in it goes together. [A front door](/front-door-decorating-miami) is usually mid-level, and [an empty balcony](/balcony-decorating-miami) is usually full.
 
 Still unsure? Send photos of the space and say what bothers you about it. You get a picture and a price for every item, and saying no costs you nothing.
 `, related: ['/pricing', '/services', '/blog/garden-decorator-vs-landscaper', '/guides/first-time-garden-decorating'],
@@ -131,11 +131,11 @@ You like the bones of the space, but it looks bare or messy. The floor is fine, 
 
 ### Typical decorator jobs
 
-- An empty condo balcony with one lonely chair
+- An empty [condo balcony](/condo-garden-decorating-miami) with one lonely chair
 - A front door that looks tired from the street
 - A patio with good paving and no plants
-- A rental, where nothing can be fixed to the building
-- A hotel terrace that needs the same look in every corner
+- [A rental](/guides/renters-patio-balcony), where nothing can be fixed to the building
+- [A hotel terrace](/hotel-garden-decorating-miami) that needs the same look in every corner
 
 It is also the choice when you may move. Pots and furniture go with you. A planted bed does not.
 
@@ -189,7 +189,7 @@ Every condo association in Miami writes its own balcony rules, so ask yours befo
 
 ## where | Where the rules are written
 
-Look in the declaration of condominium and in the house rules. The first is the legal document for the building. The second is usually a shorter list with the day-to-day details. If you rent, your lease can add more.
+Look in the declaration of condominium and in the house rules. The first is the legal document for the building. The second is usually a shorter list with the day-to-day details. If you rent, [your lease](/guides/renters-patio-balcony) can add more.
 
 The management office can send you both. This post is practical advice, not legal advice, and your documents always win.
 
@@ -215,7 +215,7 @@ Water alone weighs a little over 8 pounds a gallon. A large pot can hold several
 - Use one large pot and two medium ones, not five large ones.
 - Choose fiberglass or resin where weight is tight, and add width for stability.
 - Spread pots along the wall instead of piling them in a corner.
-- Never put stones in the bottom. They add weight and do not help the plant.
+- [Never put stones in the bottom](/blog/pots-and-drainage). They add weight and do not help the plant.
 
 ## water | Water
 
@@ -225,13 +225,13 @@ Water slowly, in the morning, and stop when the first drops come through.
 
 ## looks | What can be seen from outside
 
-Many associations want the building to look the same from the street. That can cover rug colors, string lights, bamboo screens and even pots. If you get a list of allowed colors, send it to your decorator before the design, not after.
+Many associations want the building to look the same from the street. That can cover rug colors, [string lights](/blog/patio-lights-without-wiring), bamboo screens and even pots. If you get a list of allowed colors, send it to your decorator before the design, not after.
 
 ## railing | Railings and walls
 
 Keep both clear. Nothing should hang over the rail or stand on a ledge, whatever the rules say, since anything that falls from height can kill. Drilling into a balcony wall or slab can also let water into the concrete, so expect the answer to be no.
 
-Everything we use stands on the floor. For a sense of height, put a pot on a sturdy stand or choose a taller plant.
+Everything we use stands on the floor. For a sense of height, put a pot on a sturdy stand or choose [a taller plant that can take the wind](/guides/balcony-plants-high-floors).
 
 ## storms | Storms
 
@@ -266,7 +266,7 @@ Skip them. The University of Illinois explains that water [gathers in the soil j
 
 ## size | Get the size right
 
-Bigger is easier. More soil holds more water, so a large pot forgives a missed day. UF/IFAS in Polk County suggests [at least 14 to 16 inches](https://blogs.ifas.ufl.edu/polkco/2023/05/10/growing-native-how-to-create-a-beautiful-garden-in-a-container/) for native plants in containers, and about 24 by 24 inches or more for larger shrubs and small trees.
+Bigger is easier. More soil holds more water, so a large pot [forgives a missed day](/blog/watering-potted-plants-miami). UF/IFAS in Polk County suggests [at least 14 to 16 inches](https://blogs.ifas.ufl.edu/polkco/2023/05/10/growing-native-how-to-create-a-beautiful-garden-in-a-container/) for native plants in containers, and about 24 by 24 inches or more for larger shrubs and small trees.
 
 | Plant | Pot width to start with |
 | Flowers, such as blanket flower | 14 inches, planted in a group |
@@ -274,7 +274,7 @@ Bigger is easier. More soil holds more water, so a large pot forgives a missed d
 | Firebush, cocoplum | 18 to 24 inches |
 | A small tree or large shrub | 24 inches or more |
 
-The 18-inch step is our own rule of thumb. On a balcony, check the weight your building allows before you go up a size.
+The 18-inch step is our own rule of thumb. On a balcony, check [the weight your building allows](/blog/condo-balcony-rules-miami) before you go up a size.
 
 ## material | What the pot is made of
 
@@ -296,7 +296,7 @@ Very stable and very heavy. Best at ground level, where nobody will ask you to m
 
 ### Metal
 
-It gets hot in full sun and rusts near salt water. We rarely use it outdoors here.
+It gets hot in full sun and [rusts near salt water](/blog/salt-tolerant-plants-near-the-bay). We rarely use it outdoors here.
 
 ## shape | Shapes that cause trouble
 
@@ -308,7 +308,7 @@ It gets hot in full sun and rusts near salt water. We rarely use it outdoors her
 
 Pot feet, or three flat tiles, leave a small gap below. Water runs out, the floor dries and the stain is smaller. Do not leave a deep saucer full after rain, since mosquitoes breed in standing water.
 
-For large pots, plan wheels before you plant. The university suggests a dolly with wheels, and you will be glad of it on the first storm day.
+For large pots, plan wheels before you plant. The university suggests a dolly with wheels, and you will be glad of it on [the first storm day](/guides/hurricane-prep-patio-balcony).
 
 ## soil | Fill it with the right thing
 
@@ -370,13 +370,13 @@ Color comes from objects here, not from flowers.
 1. Use pale or glazed pots, which catch what light there is.
 2. Repeat one light color in the cushions and the rug.
 3. Choose leaves of different shapes: one large, one narrow, one fine.
-4. Add low lamps, so the patio works at night as well.
+4. Add [low lamps](/blog/patio-lights-without-wiring), so the patio works at night as well.
 
 A mirror can help, but never where it could catch direct sun or confuse birds.
 
 ## water | Water less than you think
 
-Shaded pots dry slowly. Check with a finger and water only when the top inch is dry. Yellow, soft leaves in a shady pot usually mean too much water, not too little.
+Shaded pots dry slowly. [Check with a finger](/blog/watering-potted-plants-miami) and water only when the top inch is dry. Yellow, soft leaves in a shady pot usually mean too much water, not too little.
 
 After heavy rain, tip out saucers. Covered patios are the opposite: rain never reaches the pots at the back, so they rely on you even in the wet season.
 
@@ -388,7 +388,7 @@ Stop buying plants for it. Put a bench, a big empty jar or a tall lantern there,
 
 Place one monstera in a large pot at the back, cast iron plants in a pair beside it, and a pale bowl of bromeliads low in front. Add two chairs facing it. If you have pets, swap the monstera and coontie for plants in our [pet guide](/guides/pet-safe-patio-plants).
 
-Shade like this is typical of [Coconut Grove](/garden-decorator-coconut-grove), but any walled courtyard can have it. [Patio decorating](/patio-decorating-miami) is $350 with plants and pots planned for you, or $750 with seating and lights too.
+Shade like this is typical of [Coconut Grove](/garden-decorator-coconut-grove) and of some house fronts in [Coral Way](/garden-decorator-coral-way), but any walled courtyard can have it. [Patio decorating](/patio-decorating-miami) is $350 with plants and pots planned for you, or $750 with seating and lights too.
 `, plants: ['monstera', 'coontie', 'heliconia', 'saw-palmetto'], related: ['/patio-decorating-miami', '/garden-decorator-coconut-grove', '/blog/patio-lights-without-wiring', '/guides/pet-safe-patio-plants'], sources: ['shade', 'castiron', 'brom', 'heliconia', 'coontie', 'monstera'],
   faq: [['What plant survives with no direct sun?', 'Cast iron plant is the safest answer. It grows in filtered and deep shade across Florida.'], ['Can I grow flowers in shade?', 'A few, such as heliconia in bright shade. For steady color, use pots, cushions and bromeliads.'], ['Is a covered porch the same as shade?', 'For light, yes. For water, no, because rain does not reach the pots. Water them by hand all year.']] },
 
@@ -438,14 +438,14 @@ Monstera and heliconia belong in a sheltered courtyard. Their leaves are wide an
 
 1. Rinse the leaves with fresh water after a day of strong wind from the bay.
 2. Do it in the morning, so they dry before night.
-3. Now and then, water the pot until it runs freely from the hole. That washes salt out of the soil too.
+3. Now and then, [water the pot until it runs freely](/blog/watering-potted-plants-miami) from the hole. That washes salt out of the soil too.
 4. On a balcony, ask about water rules first and use a watering can, not a hose.
 
 ## furniture | Salt and your furniture
 
 Plants are only half of it. Painted steel rusts from the first scratch. Teak and aluminum last better, and cushions should be able to dry quickly. Hinges on folding chairs need a rinse as well, since that is where salt hides.
 
-String lights suffer too. Check plugs and sockets for rust at the start of each season, and throw away anything that looks green or pitted.
+[String lights](/blog/patio-lights-without-wiring) suffer too. Check plugs and sockets for rust at the start of each season, and throw away anything that looks green or pitted.
 
 ## first-weeks | The first weeks matter most
 
@@ -455,7 +455,9 @@ Even a tough plant is weak when it has just moved. Keep new plants watered and, 
 
 Do not fight for a perfect ball on an open terrace. Silver buttonwood grows into bent, windswept shapes by the sea, and that looks better than a plant that is always half burned.
 
-We plan for salt on every [balcony](/balcony-decorating-miami) near the bay, above all in [Edgewater](/garden-decorator-edgewater) and [Brickell](/garden-decorator-brickell). The plan is $350 or $750 for the space, with the plants on [their own lines](/pricing).
+We plan for salt on every [balcony](/balcony-decorating-miami) near the bay, above all in [Edgewater](/garden-decorator-edgewater) and [Brickell](/garden-decorator-brickell). In the [Upper Eastside](/garden-decorator-upper-eastside), it matters most on the streets nearest the water.
+
+The plan is $350 or $750 for the space, with the plants on [their own lines](/pricing).
 `, plants: ['seagrape', 'saw-palmetto', 'silver-buttonwood', 'cocoplum', 'beach-sunflower', 'blanket-flower'], related: ['/garden-decorator-edgewater', '/balcony-decorating-miami', '/guides/balcony-plants-high-floors', '/condo-garden-decorating-miami'], sources: ['salt', 'seagrape', 'silver', 'coco', 'oleander'],
   faq: [['Is bougainvillea salt tolerant?', 'The University of Florida calls it moderately salt tolerant and better a little further inland.'], ['Can I rinse salt off with pool water?', 'No. Pool water has its own chemicals and may be salty itself. Use fresh water.'], ['Do potted plants need more care near salt?', 'Yes. A pot holds little soil, so salt builds up faster. Water it through until it drains from time to time.']] },
 
@@ -468,7 +470,7 @@ Put a matched pair of large pots beside the door, with plants at least as high a
 
 Stand on the sidewalk and take one photo on your phone. Now look at the photo, not the house. What do you notice first? If it is the garage, a hose or the bins, the pots have work to do.
 
-Do the same at night. A door that disappears after dark needs a light before it needs a plant.
+Do the same at night. A door that disappears after dark [needs a light](/blog/patio-lights-without-wiring) before it needs a plant.
 
 ## size | How big should the pots be?
 
@@ -515,11 +517,11 @@ If you plan to paint the door, choose the paint first. Pots are easier to match 
 2. **Plants that need sun, in shade.** Swap them for leaves.
 3. **Pots in the way of the door.** Move them out by a foot.
 4. **A dead plant kept out of guilt.** Take it away today. An empty pot looks better.
-5. **Dry pots under a porch roof.** Rain does not reach them. Water by hand.
+5. **Dry pots under a porch roof.** Rain does not reach them. [Water by hand](/blog/watering-potted-plants-miami), as you would on a [Little Havana porch](/garden-decorator-little-havana).
 
 ## season | Through the year
 
-Trim lightly after flowering and keep the pots full all year. For holidays, change one thing, such as a wreath or a lantern, and leave the plants alone. Before a storm, bring pots inside, or lay down any that are too heavy to move if your storm plan says so.
+Trim lightly after flowering and keep the pots full all year. For holidays, change one thing, such as a wreath or a lantern, and leave the plants alone. Before a storm, bring pots inside, or lay down any that are too heavy to move if your [storm plan](/guides/hurricane-prep-patio-balcony) says so.
 
 ## help | If you want it done
 
@@ -566,12 +568,12 @@ Use LED candles in lanterns. An open flame, wind and dry palm leaves are a bad m
 | Where | How | Watch out for |
 | Between two walls | Removable outdoor hooks | Rough stucco, where they may not hold |
 | Across a patio | Poles set in heavy planters | Wind, so keep the line short |
-| On a balcony | Along the inside wall | Your building’s rules on lights |
+| On a balcony | Along the inside wall | [Your building’s rules on lights](/blog/condo-balcony-rules-miami) |
 | On a pergola | Cable ties | Leave some slack |
 
 Do not wrap lights around a balcony railing unless your building allows it. They can be seen from outside, and they can fall.
 
-Test a removable hook for a day with something of the same weight before you trust it with glass bulbs.
+Test a [removable hook](/guides/renters-patio-balcony) for a day with something of the same weight before you trust it with glass bulbs.
 
 ## place | Where each light should go
 
@@ -594,7 +596,7 @@ String lights come down with the first round of storm prep. Unplug, dry and coil
 
 Call one for a new outdoor outlet, wall lights, garden lights on a buried cable, or anything that trips the breaker. We do not wire. We hang plug-in lights and place lanterns, and that is part of [full decorating at $750](/pricing), with the lights themselves on your list. More about [patios](/patio-decorating-miami).
 `, related: ['/patio-decorating-miami', '/guides/renters-patio-balcony', '/garden-decorator-coconut-grove', '/blog/small-balcony-layout'], sources: ['esfi', 'city'],
-  faq: [['Can string lights stay up all year?', 'Check the packaging, since many sets are made for temporary use. In Miami, take them down before any storm and check them for rust each season.'], ['Are solar lights good enough?', 'For marking a path, yes. They need direct sun by day, so they are weak on shady patios and deep balconies.'], ['What if my balcony has no outlet?', 'Use rechargeable lamps and battery lanterns. Do not run a cord through a closed door.']] },
+  faq: [['Can string lights stay up all year?', 'Check the packaging, since many sets are made for temporary use. In Miami, take them down before any storm and check them for rust each season.'], ['Are solar lights good enough?', 'For marking a path, yes. They need direct sun by day, so they are weak on [shady patios](/blog/shade-plants-miami-patio) and deep balconies.'], ['What if my balcony has no outlet?', 'Use rechargeable lamps and battery lanterns. Do not run a cord through a closed door.']] },
 
 { path: '/blog/small-balcony-layout', img: 'balcony', title: 'Small Balcony Layout Ideas With Real Measurements', desc: 'Four small balcony layouts with measurements, how much room a chair and a door need, and where to put plants so a narrow Miami balcony feels bigger.',
   h1: 'Small balcony layout ideas with real measurements', lede: 'Measure first. Most small balconies fail by three inches.',
@@ -661,11 +663,11 @@ Use height instead of width. A sturdy stand lifts a small plant to eye level and
 - **Two or three colors.** More than that looks busy in a small space.
 - **Furniture you can see through.** Slats and thin legs hide less floor.
 - **The same color inside and out.** Match a cushion to something in the room behind.
-- **One light at the far end.** It draws the eye out at night.
+- **[One light at the far end.](/blog/patio-lights-without-wiring)** It draws the eye out at night.
 
 ## storage | Think about storm day now
 
-Everything has to come inside before a hurricane. Folding chairs slide behind a sofa, and a big lounge chair does not. If you cannot say where a thing will go, do not buy it.
+Everything has to come inside [before a hurricane](/guides/hurricane-prep-patio-balcony). Folding chairs slide behind a sofa, and a big lounge chair does not. If you cannot say where a thing will go, do not buy it.
 
 ## start | If you only do three things
 
@@ -673,7 +675,7 @@ Clear the balcony completely. Put back one chair you like and one large plant. T
 
 Would you rather see it before you lift anything? [Balcony decorating](/balcony-decorating-miami) starts with a picture of your own balcony. It is $350 with plants and pots, or $750 with [seating, cushions and lights](/pricing) planned too.
 `, related: ['/balcony-decorating-miami', '/garden-decorator-downtown-miami', '/guides/balcony-plants-high-floors', '/blog/condo-balcony-rules-miami'],
-  faq: [['What is the smallest balcony you can decorate?', 'If you can stand on it, one tall plant and a stool will change it. Send the measurements and we will tell you what fits.'], ['Should furniture face the view?', 'Only if there is room for your legs. On narrow balconies, sitting sideways is more comfortable and you still see out.'], ['How many plants fit on a small balcony?', 'Three to five in one group usually look better than ten. Your building’s weight limit may decide it for you.']] },
+  faq: [['What is the smallest balcony you can decorate?', 'If you can stand on it, one tall plant and a stool will change it. Send the measurements and we will tell you what fits.'], ['Should furniture face the view?', 'Only if there is room for your legs. On narrow balconies, sitting sideways is more comfortable and you still see out.'], ['How many plants fit on a small balcony?', 'Three to five in one group usually look better than ten. Your [building’s weight limit](/blog/condo-balcony-rules-miami) may decide it for you.']] },
 
 { path: '/blog/watering-potted-plants-miami', img: 'pots', title: 'How Often to Water Potted Plants in Miami', desc: 'How often to water potted plants in Miami in wet and dry season, how to test the soil with a finger, and what to do when you go away for two weeks.',
   h1: 'How often to water potted plants in Miami', lede: 'Your finger knows better than any schedule.',
@@ -721,11 +723,11 @@ The soil has dried out so far that it no longer takes water in. Water a little, 
 
 - Small pots before large ones
 - Unglazed clay before plastic or glazed pots
-- Windy balconies before walled patios
+- [Windy balconies](/guides/balcony-plants-high-floors) before walled patios
 - New plants before settled ones
 - Hanging baskets before everything else
 
-If you water every day and hate it, the answer is a bigger pot, not a stricter plan.
+If you water every day and hate it, the answer is [a bigger pot](/blog/pots-and-drainage), not a stricter plan.
 
 ## signs | Too much or too little?
 
@@ -733,7 +735,7 @@ If you water every day and hate it, the answer is a bigger pot, not a stricter p
 | Crisp, brown edges and light soil | Too dry |
 | Yellow, soft leaves and wet soil | Too wet |
 | Drooping, but the soil is wet | Roots may be rotting. Stop watering |
-| Brown on one side only | Wind or salt, not water |
+| Brown on one side only | [Wind or salt](/blog/salt-tolerant-plants-near-the-bay), not water |
 
 ## fertilizer | A word about fertilizer
 
@@ -744,7 +746,7 @@ More is not better. The university warns that too much leaves salts that burn ro
 1. Move pots together, in shade and out of the wind.
 2. Water everything well on the morning you leave.
 3. Ask someone to come twice, and leave the can and a note beside the pots.
-4. Between June and November, make sure that person can also bring things inside before a storm.
+4. Between June and November, make sure that person can also [bring things inside before a storm](/guides/hurricane-prep-patio-balcony).
 
 Self-watering pots help too, but test them for a few weeks while you are home.
 
@@ -834,11 +836,11 @@ Coontie, sago palm, monstera and many other common plants are toxic to dogs and 
 
 Use what you own first. Clean it, put it in place and sit on it for a week. If it stays, buy cushions for it. If you buy new, look for three things: it dries quickly, one person can lift it, and it folds or stacks.
 
-That last one matters here. In hurricane season furniture has to come inside, and you need to know where it will go.
+That last one matters here. In hurricane season [furniture has to come inside](/guides/hurricane-prep-patio-balcony), and you need to know where it will go.
 
 ## light-evening | Step 9: Light it for the evening
 
-In summer you will use this space mostly after dark. One line of warm string lights and three low lanterns are enough for most patios. Use an outlet with GFCI protection and lights marked for outdoor use. No drilling is needed, as [this post](/blog/patio-lights-without-wiring) explains.
+In summer you will use this space mostly after dark. One line of warm string lights and three low lanterns are enough for most patios. Use an outlet with GFCI protection and lights marked for outdoor use. No drilling is needed, as [our post on patio lights](/blog/patio-lights-without-wiring) explains.
 
 ## textiles | Step 10: Finish with fabric
 
@@ -846,7 +848,7 @@ A rug marks the edge of the room. Two cushions in one color, plus one with a pat
 
 ## care | Step 11: Set up the care
 
-Put a watering can beside the pots, not in a closet. Check the soil with a finger each morning until you know its rhythm. Then write one line per pot: how much light, how often water, what to do before a storm.
+Put a watering can beside the pots, not in a closet. [Check the soil with a finger](/blog/watering-potted-plants-miami) each morning until you know its rhythm. Then write one line per pot: how much light, how often water, what to do before a storm.
 
 - Water in the morning, slowly, until it drains.
 - Empty saucers, so mosquitoes cannot breed.
@@ -968,7 +970,7 @@ Remember who lives below. Water in small rounds so it does not run off the edge,
 
 ### Salt on the leaves
 
-After a day of strong wind from the bay, rinse the leaves with a watering can in the morning. Now and then, let water run through the soil to wash salt out of it.
+After a day of strong wind from the bay, [rinse the leaves](/blog/salt-tolerant-plants-near-the-bay) with a watering can in the morning. Now and then, let water run through the soil to wash salt out of it.
 
 ## furniture | Furniture for high floors
 
@@ -1045,7 +1047,7 @@ Try to move your largest pot. If you cannot, put it on a wheeled base now, or ar
 Work from light to heavy. Light things fly first and are quick to carry.
 
 1. Cushions, rugs, lanterns, tools and toys
-2. String lights, unplugged, dried and coiled
+2. [String lights](/blog/patio-lights-without-wiring), unplugged, dried and coiled
 3. Hanging plants and small pots
 4. Chairs and small tables
 5. Umbrellas and their bases
@@ -1084,7 +1086,7 @@ You may hear that you should throw furniture into the pool. We would not. It can
 
 ## hotels | Hotels and shared decks
 
-Give one person the storm page. It should say what comes in, in what order, where it goes and who carries it. Practice it once in May. Fewer, matching pots make this much faster, as our [hotel page](/hotel-garden-decorating-miami) explains.
+Give one person the storm page. It should say what comes in, in what order, where it goes and who carries it. Practice it once in May. Fewer, matching pots make this much faster, as our [hotel page](/hotel-garden-decorating-miami) explains. The [pool deck guide](/guides/hotel-pool-deck-plants) has a storm list for staff.
 
 ## after | After the storm
 
@@ -1109,7 +1111,7 @@ The best storm plan is a garden that packs up quickly. When we plan a space, we 
 - Does it fold, stack or roll?
 - Is there a place for it indoors?
 
-If the answer is no three times, it does not go on the list. A few tough plants also recover better than many soft ones. Saw palmetto, silver buttonwood and cocoplum all cope with wind and salt.
+If the answer is no three times, it does not go on the list. A few tough plants also recover better than many soft ones. Saw palmetto, silver buttonwood and cocoplum all [cope with wind and salt](/blog/salt-tolerant-plants-near-the-bay).
 
 ## page | Copy this storm page
 
@@ -1131,7 +1133,7 @@ You can decorate a rental patio or balcony fully without drilling a hole. Use fr
 
 ## lease | Read the lease first
 
-Look for words such as balcony, patio, alterations, plants, grills and lights. If it says nothing, ask by email and keep the answer. In a condo, the association’s rules apply to tenants as well, so ask your landlord for a copy.
+Look for words such as balcony, patio, alterations, plants, grills and lights. If it says nothing, ask by email and keep the answer. In a condo, the [association’s rules apply to tenants](/blog/condo-balcony-rules-miami) as well, so ask your landlord for a copy.
 
 ### Questions for your landlord
 
@@ -1170,7 +1172,7 @@ Cocoplum and Simpson’s stopper make a leafy screen in sun or part shade. Leave
 
 You want plants that stay healthy in the same pot for years and survive a ride in a van.
 
-- **Coontie:** low, slow and tidy. Toxic to pets.
+- **Coontie:** low, slow and tidy. [Toxic to pets](/guides/pet-safe-patio-plants).
 - **Saw palmetto:** slow and tough, so it will not outgrow you soon.
 - **Silver buttonwood:** clip it to stay small.
 - **Muhly grass:** light, and easy to divide and share.
@@ -1304,7 +1306,7 @@ If you have one already, move it out of reach today and give it to someone witho
 
 ### If you love big leaves
 
-Monstera is out, and so are many of its relatives, such as dieffenbachia, philodendron and peace lily. Use cast iron plant and calathea for broad leaves in shade, or areca palm for height.
+Monstera is out, and so are many of its relatives, such as dieffenbachia, philodendron and peace lily. Use cast iron plant and calathea for [broad leaves in shade](/blog/shade-plants-miami-patio), or areca palm for height.
 
 ## unlisted | Plants with no clear answer
 
@@ -1339,7 +1341,7 @@ Paving and dark tile can burn paws in the afternoon. Put your hand on the floor 
 - **Fertilizer, bone meal and pest products** belong in a closed cupboard.
 - **Slug and snail bait** can be deadly. Leave it out of a pet’s garden.
 - **Standing water** in saucers can be dirty. Empty them.
-- **String light cords** are toys to a puppy. Run them high.
+- **[String light cords](/blog/patio-lights-without-wiring)** are toys to a puppy. Run them high.
 
 ## sun | Can I have flowers and sun as well?
 
@@ -1409,7 +1411,7 @@ Ask your fire marshal, pool operator or accessibility adviser to walk the plan b
 | Beach sunflower | Yellow flowers in full sun | Spreads and attracts bees |
 | Seagrape | Big round leaves, takes sea air | Large leaves fall and break down slowly |
 
-The University of Florida lists all six as [salt tolerant](https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/salt-tolerant-plants/) to some degree. Splashes from a chlorinated or salt pool are a different matter, so keep every pot a few steps back from the edge.
+The University of Florida lists all six as [salt tolerant](https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/salt-tolerant-plants/) to some degree, and [our salt post](/blog/salt-tolerant-plants-near-the-bay) says how much each one takes. Splashes from a chlorinated or salt pool are a different matter, so keep every pot a few steps back from the edge.
 
 ### Leave these out
 
@@ -1427,7 +1429,7 @@ Choose a single pot in two sizes and use it everywhere. The deck looks designed,
 1. Wide and heavy enough that a guest cannot drag it.
 2. A color that hides sunscreen marks, so not pure white.
 3. No sharp edges.
-4. A drainage hole, with a plan for where the water goes.
+4. [A drainage hole](/blog/pots-and-drainage), with a plan for where the water goes.
 5. A base that a pallet jack or dolly can lift.
 
 On a roof or raised deck, get the weight limit from the building engineer first. Wet soil is heavy, and a row of planters is a long line of weight.
@@ -1452,7 +1454,7 @@ You do not need ten beautiful corners. Make one that is very good: a colored wal
 
 ## light | Light for the evening
 
-Low and warm works best. Place battery lanterns with LED candles beside pots, away from walkways. Any plug-in or wired light near a pool has strict electrical rules, so leave that to a licensed electrician. We do not do wiring.
+[Low and warm light](/blog/patio-lights-without-wiring) works best. Place battery lanterns with LED candles beside pots, away from walkways. Any plug-in or wired light near a pool has strict electrical rules, so leave that to a licensed electrician. We do not do wiring.
 
 No glass lanterns on a pool deck. Broken glass in or near the water can close it.
 
@@ -1461,7 +1463,7 @@ No glass lanterns on a pool deck. Broken glass in or near the water can close it
 A plan fails when only one person knows it. Give the team one page.
 
 | When | What | Who |
-| Every morning | Check soil, water dry pots before guests arrive | Pool team |
+| Every morning | Check soil, [water dry pots](/blog/watering-potted-plants-miami) before guests arrive | Pool team |
 | Every day | Lift leaves and trash out of pots | Pool team |
 | Every week | Turn pots a quarter, wipe the rims | Groundskeeping |
 | Every month | Clip, replace anything tired | Groundskeeping |

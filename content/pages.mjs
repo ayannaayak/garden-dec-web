@@ -1,5 +1,5 @@
 import { plants, lightWord } from './plants.mjs';
-import { inner } from './inner.mjs';
+import { inner } from './inner.mjs'; import { library } from './library.mjs';
 import fs from 'node:fs';
 const cfg = JSON.parse(fs.readFileSync('site.config.json', 'utf8'));
 const S = { ifasSalt: 'https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/simple-list-salt-tolerant-plants/', nhc: 'https://www.nhc.noaa.gov/aboutgloss.shtml' };
@@ -82,7 +82,7 @@ const spaceCards = () => spaces.map(([c, img, t, d, v, l, f]) => `<div class="ro
 const planBlock = (title, chips = [['patio', 'Patio'], ['balcony', 'Balcony'], ['door', 'Front door'], ['pots', 'Pots']], on = chips[0][0]) => `<section class="plan" id="plan"><div class="stage" aria-hidden="true"><div class="scene">${base}${[0, 5].map(i => layer('shade' + i, items[i].shade, 'shade') + layer('item' + i, items[i].item, 'item')).join('')}</div></div><div class="in"><div class="words"><h2>${title}</h2><ol><li>We email you to ask for photos.</li><li>You get a picture and an itemized price.</li><li>You decide. Nothing is ordered until you say yes.</li></ol></div>
 <form id="ask" novalidate>${front('leafy')}<fieldset><legend>What should we decorate?</legend><div class="chips">${chips.map(radio(on)).join('')}</div></fieldset><label for="who">Your name<input id="who" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next"></label><label for="mail">Email<input id="mail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send"></label><label for="notes">Anything we should know? <span>Optional</span><textarea id="notes" name="message" rows="2"></textarea></label><button class="btn" type="submit">${CTA}</button><p id="sent" role="status">No payment now, and no obligation.</p></form></div></section>
 <a class="btn stick" href="#plan">${CTA}</a>`;
-const { pages: more, trio } = inner({ a, S, CTA, crop, strip, sheet, cfg, prices: cfg.prices, spaces: spaceCards, plan: planBlock });
+const { pages: more, trio, tools } = inner({ a, S, CTA, crop, strip, sheet, cfg, prices: cfg.prices, spaces: spaceCards, plan: planBlock });
 
 export const pages = [
 { path: '/', js: true, title: 'Garden Decorators in Miami | Patio Fronda', desc: 'Patio Fronda is a Miami garden decorating studio. We style balconies, patios, front doors and pots, and you see a picture and an itemized price first.', og: 'og', ld: [{ '@type': 'WebSite', '@id': '{{url}}/#site', url: '{{url}}/', name: 'Patio Fronda', publisher: { '@id': '{{org}}' } }],
@@ -139,5 +139,5 @@ ${reviewBlock}
 <details><summary><h3>Do you do irrigation, paving or wiring?</h3></summary><p>No. Those need a contractor with the right license. We work with what is already built.</p></details></div></div></section>
 
 ${planBlock('See your space decorated before you spend anything')}` },
-...more
+...more, ...library(tools).pages
 ];

@@ -114,9 +114,6 @@ body: `${top({ img: wide('studio', 'Design render of a potting table with clay p
 <section class="band leaf said"><div class="in"><blockquote>Fewer plants. Bigger pots. Somewhere to sit.</blockquote><p>${cfg.founder}, founder</p></div></section>
 <section class="band"><div class="in split"><div><h2>Why “Fronda”?</h2><p>Fronda is a Spanish word for leaves and branches. So a patio fronda is simply a leafy patio, which is the whole job.</p></div><div class="more"><h2>Where to go next</h2><ul><li><a href="{{/services}}">All our services</a></li><li><a href="{{/pricing}}">Prices</a></li><li><a href="{{/}}#process">How a project runs</a></li></ul></div></div></section>
 ${plan('Tell me about your space')}` },
-{ path: '/blog', js: true, created: '2026-12-30', title: 'Garden Decorating Blog | Patio Fronda', desc: 'The Patio Fronda blog about decorating balconies, patios and front doors in Miami. The first post is not up yet.', og: 'pots', crumb: 'Blog', plain: true,
-body: `<section class="band rose first blog"><div class="in"><p class="trail"><a href="{{/}}">Home</a></p><h1>The garden blog</h1><p class="big">No posts yet. When there are some, they will be here.</p><p class="acts"><a class="btn" href="{{/services}}">See our services</a>${link('/pricing', 'See prices')}</p></div></section>
-<section class="band greens"><div class="in"><h2>Until then, some plants we like</h2>${strip(['seagrape', 'heliconia', 'coontie', 'firebush', 'monstera', 'muhly-grass'])}</div></section>` },
 { path: '/404', js: true, hidden: true, title: 'Page not found | Patio Fronda', desc: 'This page does not exist.', og: 'og', plain: true, body: `<section class="band rose first blog"><div class="in"><h1>Nothing growing here</h1><p class="big">This page does not exist, or it has moved.</p><p class="acts"><a class="btn" href="{{/}}">Go to the home page</a>${link('/services', 'See our services')}</p></div></section>` }];
-return { pages, services, trio };
+return { pages, services, trio, tools: { wide, link, top, faq, priceBand, strip, plan, services, CTA } };
 };

@@ -26,7 +26,7 @@ After it is live, add the site to Google Search Console and submit `/sitemap.xml
 
 `content/pages.mjs` holds the home page and `content/inner.mjs` holds all the others: the services page, seven service pages, pricing, founder, blog and the not-found page. Each service is one entry in the `services` list there. A new one also needs a line in the menu lists at the top of `build.mjs`. The sitemap, footer and links follow by themselves.
 
-The blog page has no posts yet.
+The Miami area pages are in `content/areas.mjs`, and the blog posts and guides are in `content/posts.mjs`. `content/library.mjs` turns both into pages. To add a post, copy an entry in `posts.mjs`; the blog page, sitemap and AI text files pick it up.
 
 `content/ai.mjs` makes `/ai`, a fact sheet for AI assistants, and its text versions `/llms.txt` (short) and `/llms-full.txt` (everything, taken from the pages themselves). `/llm` leads to `/ai`, and `/llm.txt` and `/llm-full.txt` show the same files: see `vercel.json`.
 

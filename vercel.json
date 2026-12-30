@@ -15,6 +15,51 @@
       "source": "/llms",
       "destination": "/ai",
       "permanent": true
+    },
+    {
+      "source": "/LLM",
+      "destination": "/ai",
+      "permanent": true
+    },
+    {
+      "source": "/LLMS",
+      "destination": "/ai",
+      "permanent": true
+    },
+    {
+      "source": "/LLMs",
+      "destination": "/ai",
+      "permanent": true
+    },
+    {
+      "source": "/AI",
+      "destination": "/ai",
+      "permanent": true
+    },
+    {
+      "source": "/Ai",
+      "destination": "/ai",
+      "permanent": true
+    },
+    {
+      "source": "/LLM.txt",
+      "destination": "/llms.txt",
+      "permanent": true
+    },
+    {
+      "source": "/LLMS.txt",
+      "destination": "/llms.txt",
+      "permanent": true
+    },
+    {
+      "source": "/LLM-full.txt",
+      "destination": "/llms-full.txt",
+      "permanent": true
+    },
+    {
+      "source": "/LLMS-full.txt",
+      "destination": "/llms-full.txt",
+      "permanent": true
     }
   ],
   "rewrites": [

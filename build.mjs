@@ -17,6 +17,9 @@ const byArea = areas.map((x, i) => [x.path, i ? x.name : 'All of Miami']);
 const navs = [['/services', 'Services'], ['/#process', 'How it works'], ['/pricing', 'Pricing'], ['/founder', 'Founder'], ['/blog', 'Blog']];
 const to = (p, [h, t]) => `<a href="${h.startsWith('/#') ? (p.path === '/' ? '' : '{{/}}') + h.slice(1) : `{{${h}}}`}"${h === p.path ? ' aria-current="page"' : ''}>${t}</a>`, row = (p, l) => l.map(x => to(p, x)).join('');
 const wideMenu = p => navs.map(n => n[0] === '/services' ? `<div class="has">${to(p, n)}<div class="sub"><div><section><b>By space</b>${row(p, bySpace)}</section><section><b>By place</b>${row(p, byPlace)}</section><section class="wide"><b>By area</b><div>${row(p, byArea)}</div></section></div></div></div>` : to(p, n)).join('');
+// Every yellow button opens an email that is already started. Without an email in the settings they go to the form instead
+const mailLink = cfg.email && `mailto:${cfg.email}?subject=${encodeURIComponent('Garden plan request')}&amp;body=${encodeURIComponent('Hi Patio Fronda,\r\n\r\nI would like a garden plan.\r\n\r\nSpace (balcony, patio, front door or pots): \r\nNeighborhood: \r\nAnything you should know: \r\n\r\nI will attach a few photos.')}`;
+const mailButtons = html => mailLink ? html.replace(/(<a (?:class="[^"]*" )?href=")[^"]*#plan"/g, (_, a) => `${a}${mailLink}"`) : html;
 const planLink = p => p.plain ? '{{/}}#plan' : '#plan';
 const phoneTo = cfg.phone.replace(/[^+\d]/g, '');
 if (cfg.phone && !/^\+1[2-9]\d{9}$/.test(phoneTo)) throw new Error(`phone in site.config.json must be +1 and 10 digits, got ${cfg.phone}`);
@@ -57,12 +60,12 @@ ${p.body.replace('{{updated}}', `<p class="updated">Updated <time datetime="${cf
 </main>
 <footer><div class="lights" aria-hidden="true">${lights}</div><div class="in"><div><a class="logo" href="{{/}}"><span>${cfg.name}</span></a><p>Garden decorating for patios, balconies, front doors and pots in Miami, Florida.${contactLines ? '<br>' + contactLines : ''}</p><a class="btn" href="${planLink(p)}">Get my garden plan</a></div>
 <div><b>Services</b>${row(p, [...bySpace, ...byPlace])}</div><div><b>Studio</b>${row(p, [['/', 'Home'], ...navs, ['/guides', 'Guides'], ['/ai', 'For AI assistants']])}</div><div><b>Where we work</b>${row(p, byArea)}</div></div><ul class="social" aria-label="Social media">${social.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener${s.live ? '' : ' nofollow'}" aria-label="${s.name}" title="${s.name}">${s.icon}</a></li>`).join('')}</ul></footer>
-${p.js ? `<script>window.FORM_ENDPOINT=${JSON.stringify(cfg.formEndpoint)};window.PHONE=${JSON.stringify(cfg.phone)}</script><script src="{{s:app.js}}" defer></script>` : ''}${preview && p.js ? fs.readFileSync('content/preview-restore.html', 'utf8') : ''}
+${p.js ? `<script>window.FORM_ENDPOINT=${JSON.stringify(cfg.formEndpoint)};window.CONTACT=${JSON.stringify({ email: cfg.email, phone: cfg.phone })}</script><script src="{{s:app.js}}" defer></script>` : ''}${preview && p.js ? fs.readFileSync('content/preview-restore.html', 'utf8') : ''}
 </body>
 </html>`); };
 
 fs.rmSync(out, { recursive: true, force: true }); fs.cpSync('static', out, { recursive: true });
-const html = pages.map(page), at = p => { const f = path.join(out, file(p.path)); fs.mkdirSync(path.dirname(f), { recursive: true }); return f; };
+const html = pages.map(p => mailButtons(page(p))), at = p => { const f = path.join(out, file(p.path)); fs.mkdirSync(path.dirname(f), { recursive: true }); return f; };
 pages.forEach((p, i) => fs.writeFileSync(at(p), html[i]));
 for (const f of fs.readdirSync(out + '/img', { recursive: true })) if (/\.\w+$/.test(f) && !html.some(h => h.includes('img/' + f.replace(/\\/g, '/')))) fs.rmSync(path.join(out, 'img', f)); // drop unused pictures
 for (const f of fs.readdirSync(out + '/video')) if (!html.some(h => h.includes('video/' + f))) fs.rmSync(path.join(out, 'video', f));
@@ -81,4 +84,4 @@ if (!preview) {
   const rule = b => `User-agent: ${b}\nAllow: /\n`;
   fs.writeFileSync('dist/robots.txt', Object.entries(bots).map(([t, l]) => `# ${t}\n\n${l.split(' ').map(rule).join('\n')}`).join('\n') + `\n# Every other crawler\n\n${rule('*')}\nSitemap: ${url}/sitemap.xml\n`);
 }
-console.log(`${out}/ written: ${pages.length} pages for ${url}. Form ${cfg.formEndpoint || cfg.phone ? 'connected' : 'NOT connected'}.`);
+console.log(`${out}/ written: ${pages.length} pages for ${url}. Form ${cfg.formEndpoint ? 'connected' : cfg.email ? 'opens an email' : 'NOT connected'}.`);

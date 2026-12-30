@@ -1,0 +1,9 @@
+/* The page for AI assistants: one white column, plain headings and ruled tables */
+.ai>*{max-width:860px;margin-inline:auto}
+.ai h1{font-size:clamp(32px,4vw,44px);line-height:1.1;letter-spacing:-.03em}.ai h2{font-size:clamp(28px,2.6vw,32px);line-height:1.15;letter-spacing:-.03em;margin-top:52px;scroll-margin-top:100px}
+.ai>p:not(.trail),.ai ul,.ai dl{margin-top:14px;margin-bottom:0}.ai ul{padding-left:20px}.ai li{margin:6px 0}.ai dt{font-weight:700;margin-top:18px}.ai a{overflow-wrap:anywhere}
+.ai table{table-layout:auto;margin-top:16px;font-size:16px}.ai :is(th,td){padding:11px 18px 11px 0!important;font-weight:400;overflow-wrap:break-word}.ai :is(th,td):last-child{padding-right:0!important}.ai tbody th{font-weight:700;width:27%}.ai thead th{font-size:15px;font-weight:700}.ai thead th:nth-child(2)::before{content:none}
+/* The shared script fades headings in. Here they simply stand still */
+.ai :is(h2,.wd,.rv),.ai .wd::before,.ai .wd::after{opacity:1!important;transform:none!important;translate:none!important;clip-path:none!important;transition:none!important;animation:none!important}
+/* Phones: each row becomes a small block, with the column name before each value */
+@media(max-width:760px){.ai h2{margin-top:42px}.ai thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ai :is(table,tbody,tr,tbody th,td){display:block;width:auto!important}.ai tr{padding:12px 0;border-bottom:1px solid var(--line)}.ai tbody :is(th,td){padding:0!important;border:0}.ai td[data-label]::before{content:attr(data-label) ": ";font-weight:600}}

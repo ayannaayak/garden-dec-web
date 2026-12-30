@@ -1,4 +1,5 @@
 import { plants, lightWord } from './plants.mjs';
+import { inner } from './inner.mjs';
 import fs from 'node:fs';
 const cfg = JSON.parse(fs.readFileSync('site.config.json', 'utf8'));
 const S = { ifasSalt: 'https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/simple-list-salt-tolerant-plants/', nhc: 'https://www.nhc.noaa.gov/aboutgloss.shtml' };
@@ -32,10 +33,10 @@ const promises = [
   ['Storm plan included', 'What to bring inside, and when.', '<path d="M3 12h16a4 4 0 1 0-4-4M3 18h21a4 4 0 1 1-4 4M3 24h9a3 3 0 1 1-3 3"/>']];
 
 const spaces = [
-  ['wide', film(pic('courtyard', 'Design render of a walled courtyard at dusk with string lights, lanterns, a teak table and two chairs', { h: 1706, sizes: '60vw', phone: true }), 'evening-lights.mp4', { phone: 'evening-lights-phone.mp4', mid: 'evening-lights-mid.mp4', label: 'the evening lights video' }), 'Patios and courtyards', 'Seating, shade plants and warm light, so people stay outside after dinner.', 'patio', 'Plan my patio', 'lantern'],
-  ['', pic('balcony', 'Design render of a high balcony over blue water with a teak table, two chairs and large potted plants', { sizes: '40vw', phone: true }), 'Balconies', 'Heavy pots, tough plants and nothing that can blow off the 30th floor.', 'balcony', 'Plan my balcony', 'leafy'],
-  ['', pic('entry', 'Design render of a white house front with a coral door between two matching green pots', { sizes: '40vw', phone: true }), 'Front doors', 'Two good pots and a clear path make the whole house look cared for.', 'door', 'Plan my front door', 'shrub'],
-  ['wide', pic('pots', 'Design render of eight potted plants grouped against a deep green wall', { sizes: '60vw', phone: true }), 'Pots and planters', 'One strong group of pots, planted for the light you have.', 'pots', 'Plan my pots', 'stack']];
+  ['wide', film(pic('courtyard', 'Design render of a walled courtyard at dusk with string lights, lanterns, a teak table and two chairs', { h: 1706, sizes: '60vw', phone: true }), 'evening-lights.mp4', { phone: 'evening-lights-phone.mp4', mid: 'evening-lights-mid.mp4', label: 'the evening lights video' }), 'Patios and courtyards', 'Seating, shade plants and warm light, so people stay outside after dinner.', '/patio-decorating-miami', 'Patio decorating', 'lantern'],
+  ['', pic('balcony', 'Design render of a high balcony over blue water with a teak table, two chairs and large potted plants', { sizes: '40vw', phone: true }), 'Balconies', 'Heavy pots, tough plants and nothing that can blow off the 30th floor.', '/balcony-decorating-miami', 'Balcony decorating', 'leafy'],
+  ['', pic('entry', 'Design render of a white house front with a coral door between two matching green pots', { sizes: '40vw', phone: true }), 'Front doors', 'Two good pots and a clear path make the whole house look cared for.', '/front-door-decorating-miami', 'Front door decorating', 'shrub'],
+  ['wide', pic('pots', 'Design render of eight potted plants grouped against a deep green wall', { sizes: '60vw', phone: true }), 'Pots and planters', 'One strong group of pots, planted for the light you have.', '/potted-garden-design-miami', 'Potted garden design', 'stack']];
 
 // SAMPLE reviews with made-up names. They only show while "sampleReviews" is true in site.config.json, and always with the line that says so.
 // Before a real launch, swap in real clients' words or set it to false: invented reviews shown as real ones are illegal in the US.
@@ -74,7 +75,14 @@ const tick = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-
 const sheet = rows => `<ul>${rows.map(([t, d], i) => `<li style="--d:${i}">${tick}<b>${t}</b>${d}</li>`).join('')}</ul>`;
 
 const strip = ids => `<ul class="strip swipe" aria-label="Plants">${ids.map(i => plants.find(p => p.id === i)).map(p => `<li><img src="{{s:img/plants/${p.id}.webp}}" srcset="{{s:img/plants/${p.id}-s.webp}} 460w, {{s:img/plants/${p.id}.webp}} 600w" sizes="(max-width:760px) 150px, (max-width:1080px) 30vw, 220px" width="600" height="750" alt="${p.name}" loading="lazy" decoding="async"><div class="card"><b>${p.name}</b><span>${p.light.map(l => lightWord[l]).join(', ')}</span></div></li>`).join('')}</ul>`;
-const radio = ([v, t], i) => `<label for="sp-${v}"><input type="radio" id="sp-${v}" name="space" value="${t}"${i ? '' : ' checked'}><span>${t}</span></label>`;
+const radio = on => ([v, t]) => `<label for="sp-${v}"><input type="radio" id="sp-${v}" name="space" value="${t}"${v === on ? ' checked' : ''}><span>${t}</span></label>`;
+
+const spaceCards = () => spaces.map(([c, img, t, d, v, l, f]) => `<div class="room ${c}"><div class="frame">${img}</div><div class="card">${front(f)}<h3>${t}</h3><p>${d}</p><a class="link" href="{{${v}}}">${l}</a></div></div>`).join('');
+// The request form that ends every page. chips: what can be picked, on: the one ticked first
+const planBlock = (title, chips = [['patio', 'Patio'], ['balcony', 'Balcony'], ['door', 'Front door'], ['pots', 'Pots']], on = chips[0][0]) => `<section class="plan" id="plan"><div class="stage" aria-hidden="true"><div class="scene">${base}${[0, 5].map(i => layer('shade' + i, items[i].shade, 'shade') + layer('item' + i, items[i].item, 'item')).join('')}</div></div><div class="in"><div class="words"><h2>${title}</h2><ol><li>We email you to ask for photos.</li><li>You get a picture and an itemized price.</li><li>You decide. Nothing is ordered until you say yes.</li></ol></div>
+<form id="ask" novalidate>${front('leafy')}<fieldset><legend>What should we decorate?</legend><div class="chips">${chips.map(radio(on)).join('')}</div></fieldset><label for="who">Your name<input id="who" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next"></label><label for="mail">Email<input id="mail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send"></label><label for="notes">Anything we should know? <span>Optional</span><textarea id="notes" name="message" rows="2"></textarea></label><button class="btn" type="submit">${CTA}</button><p id="sent" role="status">No payment now, and no obligation.</p></form></div></section>
+<a class="btn stick" href="#plan">${CTA}</a>`;
+const { pages: more, trio } = inner({ a, S, CTA, crop, strip, sheet, cfg, prices: cfg.prices, spaces: spaceCards, plan: planBlock });
 
 export const pages = [
 { path: '/', js: true, title: 'Garden Decorators in Miami | Patio Fronda', desc: 'Patio Fronda is a Miami garden decorating studio. We style balconies, patios, front doors and pots, and you see a picture and an itemized price first.', og: 'og', ld: [{ '@type': 'WebSite', '@id': '{{url}}/#site', url: '{{url}}/', name: 'Patio Fronda', publisher: { '@id': '{{org}}' } }],
@@ -85,7 +93,7 @@ ${stage('tree', '')}${stage('front', '')}
 <ul class="promises" aria-label="What every project includes">${promises.map(([t, d, i]) => `<li>${icon(i)}<div><b>${t}</b><p>${d}</p></div></li>`).join('')}</ul></section>
 
 <section class="band" id="spaces"><div class="in">${front('hang')}<h2>Four places we decorate</h2><p class="big">These are 3D design previews. You get one of your own space before you decide.</p>
-<div class="grid swipe" role="group" aria-label="Places we decorate">${spaces.map(([c, img, t, d, v, l, f]) => `<div class="room ${c}"><div class="frame">${img}</div><div class="card">${front(f)}<h3>${t}</h3><p>${d}</p><a class="link" href="#plan" data-space="${v}">${l}</a></div></div>`).join('')}</div></div></section>
+<div class="grid swipe" role="group" aria-label="Places we decorate">${spaceCards()}</div></div></section>
 
 <section class="walk" id="walk">${film(crop('walk-phone', 1000, 1143, '<img src="{{s:img/walk-1600.webp}}" srcset="{{s:img/walk-800.webp}} 800w, {{s:img/walk-1600.webp}} 1600w, {{s:img/walk-2560.webp}} 2560w" sizes="(max-height:500px) 45vw, 100vw" width="2560" height="1440" alt="Design render of a cream garden wall with a green bench, a small table set for tea and big potted plants" loading="lazy" decoding="async">'), 'garden-walk.mp4', { mode: 'loop', phone: 'garden-walk-phone.mp4', mid: 'garden-walk-mid.mp4', label: 'the garden walk video' })}
 <div class="words"><h2>Take a slow walk past the pots</h2><p>One bench, one small table and a handful of plants. This is a 3D design, so nothing has been bought yet.</p><a class="link" href="#plan" data-space="patio">Plan one like this</a></div></section>
@@ -114,6 +122,8 @@ ${reviewBlock}
 <section class="band" id="plants"><div class="in"><h2>Plants that handle Miami</h2>${strip(['seagrape', 'muhly-grass', 'firebush', 'saw-palmetto', 'heliconia', 'beach-sunflower'])}
 <div class="split"><div><h2>Where you live changes the plan</h2><p>We work across Miami and nearby cities. A pot that thrives in the Grove can struggle a block from the sand.</p>${pots('corner', 'A geranium, a green shrub, a lantern and a leafy plant in a white pot')}</div><dl class="areas"><div><dt>Brickell, Downtown, Edgewater</dt><dd>Wind first. Low, heavy pots and stiff leaves, checked against your building’s balcony rules.</dd></div><div><dt>Miami Beach, Key Biscayne, Surfside</dt><dd>Salt first. The University of Florida advises ${a(S.ifasSalt, 'salt-tolerant plants')} this close to the coast.</dd></div><div><dt>Coconut Grove, Coral Gables, Pinecrest</dt><dd>Shade first. Big trees overhead mean heliconia and monstera, not sun lovers.</dd></div><div><dt>Wynwood, Little Havana, Doral</dt><dd>Heat first. Walls and paving hold it, so we use bigger pots that dry out slowly.</dd></div></dl></div></div></section>
 
+<section class="band leaf" id="places"><div class="in"><h2>Condos, homes and hotels</h2><p class="big">The plants may be the same. The rules, the doors and the people walking past are not.</p>${trio()}</div></section>
+
 <section class="band rose" id="questions"><div class="in split"><div><h2>Decorator or landscaper?</h2><p>A garden decorator dresses the outdoor space you already have. A landscaper changes the ground it sits on.</p>
 <table><colgroup><col><col><col></colgroup><thead><tr><th scope="col"></th><th scope="col">Decorator</th><th scope="col">Landscaper</th></tr></thead><tbody>
 <tr><th scope="row">Works on</th><td>Pots, plants, furniture, lights</td><td>Soil, lawns, trees, paving</td></tr>
@@ -122,13 +132,12 @@ ${reviewBlock}
 <tr><th scope="row">Digging</th><td>Little or none</td><td>Usually</td></tr></tbody></table></div>
 <div class="faq"><h2>Questions people ask first</h2>
 <details open><summary>What do I get before I pay?</summary><p>A picture of your own space, decorated, and a price for every item in it. If you say no, that is the end of it.</p></details>
-<details><summary>How much does a garden decorator cost in Miami?</summary><p>It depends mostly on how many pots and how much furniture you need. We found no published local rate for garden decorating alone, so compare itemized prices, with pots, plants and labor on separate lines.</p></details>
+<details><summary>How much does a garden decorator cost in Miami?</summary><p>We charge $${cfg.prices.mid} for mid-level garden decoration and $${cfg.prices.full} for full garden decoration. Plants, pots and furniture are listed separately, with a price on every line. <a href="{{/pricing}}">See what each price covers</a>.</p></details>
 <details><summary>Can you decorate a rental?</summary><p>Yes. Pots, rugs, furniture and plug-in lights need no drilling, and they leave with you. Check your lease for rules on weight and railings.</p></details>
 <details><summary>What if I always kill plants?</summary><p>Tell us. We use fewer, tougher plants in bigger pots, and the care page says how much to water and how often.</p></details>
 <details><summary>What do you do before a hurricane?</summary><p>Your plan names what comes inside and what gets laid flat. Start when a hurricane watch is issued, ${a(S.nhc, 'about 48 hours')} before storm winds are expected.</p></details>
 <details><summary>Do you do irrigation, paving or wiring?</summary><p>No. Those need a contractor with the right license. We work with what is already built.</p></details></div></div></section>
 
-<section class="plan" id="plan"><div class="stage" aria-hidden="true"><div class="scene">${base}${[0, 5].map(i => layer('shade' + i, items[i].shade, 'shade') + layer('item' + i, items[i].item, 'item')).join('')}</div></div><div class="in"><div class="words"><h2>See your space decorated before you spend anything</h2><ol><li>We email you to ask for photos.</li><li>You get a picture and an itemized price.</li><li>You decide. Nothing is ordered until you say yes.</li></ol></div>
-<form id="ask" novalidate>${front('leafy')}<fieldset><legend>What should we decorate?</legend><div class="chips">${[['patio', 'Patio'], ['balcony', 'Balcony'], ['door', 'Front door'], ['pots', 'Pots']].map(radio).join('')}</div></fieldset><label for="who">Your name<input id="who" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next"></label><label for="mail">Email<input id="mail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send"></label><label for="notes">Anything we should know? <span>Optional</span><textarea id="notes" name="message" rows="2"></textarea></label><button class="btn" type="submit">${CTA}</button><p id="sent" role="status">No payment now, and no obligation.</p></form></div></section>
-<a class="btn stick" href="#plan">${CTA}</a>` }
+${planBlock('See your space decorated before you spend anything')}` },
+...more
 ];

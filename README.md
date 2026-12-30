@@ -1,6 +1,6 @@
 # Patio Fronda
 
-The home page of a garden decorating studio in Miami. Plain HTML, no framework.
+The website of a garden decorating studio in Miami. Plain HTML, no framework.
 
 ## Put it online
 
@@ -15,10 +15,22 @@ Edit the files in `content/`, `static/` or `site.config.json`, then push. To loo
 | `siteUrl` | The address used in the canonical link and the sitemap. Set to the live domain. If the domain changes, change it here too. |
 | `formEndpoint` | Where the contact form sends. Until you fill it in, the form tells visitors that nothing was sent. |
 | `email`, `phone` | Shown in the footer once filled in. Adding a phone also upgrades the business data for search engines. |
-| `socialLinks` | A list of profile links, such as a YouTube channel. |
+| `social` | Your profile links. An empty one shows its icon and opens the network's front page. Once filled in, it also goes into the data for search engines and the AI pages. |
 | `updated` | Change the date when you change the content. |
+| `prices` | `mid` and `full`, in dollars. They change on every page, and in the data for search engines. |
+| `founder` | The name on the founder page. |
 
 After it is live, add the site to Google Search Console and submit `/sitemap.xml`.
+
+## Pages
+
+`content/pages.mjs` holds the home page and `content/inner.mjs` holds all the others: the services page, seven service pages, pricing, founder, blog and the not-found page. Each service is one entry in the `services` list there. A new one also needs a line in the menu lists at the top of `build.mjs`. The sitemap, footer and links follow by themselves.
+
+The blog page has no posts yet.
+
+`content/ai.mjs` makes `/ai`, a fact sheet for AI assistants, and its text versions `/llms.txt` (short) and `/llms-full.txt` (everything, taken from the pages themselves). `/llm` leads to `/ai`, and `/llm.txt` and `/llm-full.txt` show the same files: see `vercel.json`.
+
+`renders/photo/services.py` draws the condo, home, hotel and founder pictures, and `service_images.py` saves them for the web.
 
 ## Folders
 

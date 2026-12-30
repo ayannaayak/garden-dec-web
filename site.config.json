@@ -1,10 +1,28 @@
 {
   "name": "Patio Fronda",
+  "founder": "Ayan",
+  "prices": {
+    "mid": 350,
+    "full": 750
+  },
   "siteUrl": "https://patiofronda.site",
   "email": "",
   "phone": "",
   "formEndpoint": "",
-  "socialLinks": [],
+  "social": {
+    "Instagram": "",
+    "Facebook": "",
+    "TikTok": "",
+    "YouTube": "",
+    "Pinterest": "",
+    "X": "",
+    "LinkedIn": "",
+    "Threads": "",
+    "WhatsApp": "",
+    "Reddit": "",
+    "Snapchat": "",
+    "Houzz": ""
+  },
   "sampleReviews": true,
   "published": "2026-12-25",
   "updated": "2026-12-30"

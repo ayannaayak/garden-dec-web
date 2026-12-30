@@ -3,6 +3,30 @@
   "framework": null,
   "buildCommand": "node build.mjs",
   "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/llm",
+      "destination": "/ai",
+      "permanent": true
+    },
+    {
+      "source": "/llms",
+      "destination": "/ai",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/llm.txt",
+      "destination": "/llms.txt"
+    },
+    {
+      "source": "/llm-full.txt",
+      "destination": "/llms-full.txt"
+    }
+  ],
   "headers": [
     {
       "source": "/(img|fonts|video)/(.*)",

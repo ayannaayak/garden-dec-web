@@ -4,9 +4,9 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, all = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), phone = matchMedia('(max-width:760px)');
 
   // Before and after
-  const draw = () => $('ba-r').parentNode.style.setProperty('--x', $('ba-r').value + '%'); $('ba-r').addEventListener('input', draw); draw();
+  const ba = $('ba-r'), draw = () => ba.parentNode.style.setProperty('--x', ba.value + '%'); if (ba) { ba.addEventListener('input', draw); draw(); }
   // On a touch screen the whole picture is the handle: slide sideways anywhere on it, or tap. Up and down still scrolls the page
-  { const s = $('ba-r'), box = s.parentNode; let from = null, on = false; const at = e => { const r = box.getBoundingClientRect(); s.value = clamp((e.clientX - r.left) / r.width) * 100; s.dispatchEvent(new Event('input')); };
+  if (ba) { const s = ba, box = s.parentNode; let from = null, on = false; const at = e => { const r = box.getBoundingClientRect(); s.value = clamp((e.clientX - r.left) / r.width) * 100; s.dispatchEvent(new Event('input')); };
     box.addEventListener('pointerdown', e => { from = e.target === s ? null : e; on = false; }); box.addEventListener('pointercancel', () => { from = null; });
     box.addEventListener('pointermove', e => { if (!from) return; const dx = Math.abs(e.clientX - from.clientX), dy = Math.abs(e.clientY - from.clientY); if (!on && dx > 5 && dx > dy) on = true; if (on) at(e); });
     box.addEventListener('pointerup', e => { if (from && (on || Math.hypot(e.clientX - from.clientX, e.clientY - from.clientY) < 8)) at(e); from = null; }); }
@@ -27,7 +27,7 @@
 
   // Wide menu: one soft highlight slides from link to link under the mouse
   { const nav = document.querySelector('nav'), g = document.createElement('i'); g.className = 'glide'; nav.prepend(g);
-    all('a', nav).forEach(a => a.addEventListener('pointerenter', () => { if (!nav.classList.contains('on')) { g.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => { g.style.transition = ''; })); } nav.style.setProperty('--gx', a.offsetLeft + 'px'); nav.style.setProperty('--gw', a.offsetWidth + 'px'); nav.classList.add('on'); }));
+    all('nav > a, nav > .has > a').forEach(a => a.addEventListener('pointerenter', () => { if (!nav.classList.contains('on')) { g.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => { g.style.transition = ''; })); } nav.style.setProperty('--gx', a.offsetLeft + 'px'); nav.style.setProperty('--gw', a.offsetWidth + 'px'); nav.classList.add('on'); }));
     nav.addEventListener('pointerleave', () => nav.classList.remove('on')); }
 
   // Silent videos: load only when near the screen, never on their own for people who ask for less motion or less data
@@ -51,17 +51,17 @@
 
   // Phones: keep the main button in reach between the top picture and the form
   { const bar = document.querySelector('.stick'), seen = new Map(), io = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); bar.classList.toggle('up', ![...seen.values()].some(Boolean)); });
-    [document.querySelector('.hero'), $('process'), $('plan'), document.querySelector('footer')].forEach(e => io.observe(e)); }
+    if (bar) [document.querySelector('.hero, .top, .first'), $('process'), $('plan'), document.querySelector('footer')].filter(Boolean).forEach(e => io.observe(e)); }
 
   // Balcony: a number and its line in the list light up together
-  { const dots = all('.spots i'), rows = all('.why li'), hot = (n, on) => [dots[n], rows[n]].forEach(e => e.classList.toggle('hot', on));
+  if (document.querySelector('.spots')) { const dots = all('.spots i'), rows = all('.why li'), hot = (n, on) => [dots[n], rows[n]].forEach(e => e.classList.toggle('hot', on));
     [dots, rows].forEach(set => set.forEach((e, n) => { e.addEventListener('pointerenter', () => { rows.forEach((_, m) => hot(m, m === n)); }); e.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse' && !phone.matches) hot(n, false); }); }));
     // on a phone the list is a swipe row: the number on the picture follows the card in view, and tapping a number brings its card
     const row = rows[0].parentNode, follow = () => { if (phone.matches) { const at = Math.round(row.scrollLeft / Math.max(1, row.scrollWidth - row.clientWidth) * (rows.length - 1)); rows.forEach((_, m) => hot(m, m === at)); } };
     row.addEventListener('scroll', follow, { passive: true }); follow(); dots.forEach((d, n) => d.addEventListener('click', () => { if (phone.matches) row.scrollTo({ left: rows[n].offsetLeft - rows[0].offsetLeft, behavior: calm ? 'instant' : 'smooth' }); })); }
 
   // Menu: underline the part of the page on screen
-  { const links = new Map(all('nav a').map(l => [document.querySelector(l.getAttribute('href')), all(`header a[href="${l.getAttribute('href')}"]:not(.btn)`)])), io = new IntersectionObserver(es => es.forEach(e => links.get(e.target).forEach(l => e.isIntersecting ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'))), { rootMargin: '-45% 0px -54% 0px' });
+  { const links = new Map(all('nav a[href^="#"]').map(l => [document.querySelector(l.getAttribute('href')), all(`header a[href="${l.getAttribute('href')}"]:not(.btn)`)])), io = new IntersectionObserver(es => es.forEach(e => links.get(e.target).forEach(l => e.isIntersecting ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'))), { rootMargin: '-45% 0px -54% 0px' });
     links.forEach((_, s) => io.observe(s)); }
 
   if (!calm) {
@@ -71,13 +71,13 @@
     all('main h2').forEach(h => { const w = h.textContent.split(' '); h.textContent = ''; w.forEach((t, n) => { const s = document.createElement('span'); s.className = 'wd'; s.textContent = t; s.style.setProperty('--d', n); h.append(s, ' '); }); });
     all('.promises svg *').forEach(e => e.setAttribute('pathLength', 1));
     all('.spots i').forEach((e, n) => e.style.setProperty('--d', n));
-    ['#spaces .big', '.room .card', '.note', '.quotes figure', '.walk p', '.why li', '#papers .big', '.sheet', '#looks .big', '.looks fieldset', '.strip li', '#plants .split p', '.areas div', '#questions .split > div > p', '#questions tr', '.faq details', '.plan ol li', '#ask', 'footer .in > div'].forEach(sel => { const last = new Map(); all(sel).forEach(e => { const n = last.get(e.parentNode) ?? 0; last.set(e.parentNode, n + 1); e.classList.add('rv'); e.style.setProperty('--d', Math.min(n, 6)); }); });
+    ['#spaces .big', '.room .card', '.note', '.quotes figure', '.walk p', '.why li', '#papers .big', '.sheet', '#looks .big', '.looks fieldset', '.strip li', '#plants .split p', '.areas div', '#questions .split > div > p', '#questions tr', '.faq details', '.plan ol li', '#ask', 'footer .in > div', '#places .big', '.first .big', '.split > div > p', '.areas div', '.more li', '.said p'].forEach(sel => { const last = new Map(); all(sel).forEach(e => { const n = last.get(e.parentNode) ?? 0; last.set(e.parentNode, n + 1); e.classList.add('rv'); e.style.setProperty('--d', Math.min(n, 6)); }); });
     const rows = new Map(); // on phones, everything in a swipe row arrives together with the row
     const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { (rows.get(e.target) || [e.target]).forEach(x => x.classList.add('here')); seen.unobserve(e.target); } }), { rootMargin: '1000000px 0px -10% 0px' }); // the tall top margin also counts whatever a fast scroll jumped over
     all('.rv, main h2, .frame, .pots, .spots, .lights').forEach(e => { const row = phone.matches && e.closest('.swipe'); if (!row) return seen.observe(e); if (!rows.has(row)) { rows.set(row, []); seen.observe(row); } rows.get(row).push(e); });
 
     // The patio that builds itself: empty, then sketched, then real, then looked after
-    const build = $('process'), stage = build.querySelector('.stage'), scene = build.querySelector('.scene'), steps = all('.steps li', build), list = build.querySelector('.steps'), item = all('.item', build), shade = all('.shade', build), snap = build.querySelector('.snap'), tags = all('.tag', build), hero = document.querySelector('.hero'), edges = all('.edge');
+    const build = $('process'); if (build) { const stage = build.querySelector('.stage'), scene = build.querySelector('.scene'), steps = all('.steps li', build), list = build.querySelector('.steps'), item = all('.item', build), shade = all('.shade', build), snap = build.querySelector('.snap'), tags = all('.tag', build), hero = document.querySelector('.hero'), edges = all('.edge');
     const tick = () => { wait = false; const vh = innerHeight, r = build.getBoundingClientRect();
       if (scrollY < vh * 1.2) hero.style.setProperty('--hx', (scrollY * .06).toFixed(1) + 'px'); // the headline slides in behind the plants
       edges.forEach(e => { const t = e.parentNode.getBoundingClientRect().top; if (Math.abs(t) < vh * 1.5) e.style.setProperty('--py', ((t - vh * .5) * .04).toFixed(1) + 'px'); }); // leaves close to the camera move a touch faster than the page
@@ -89,19 +89,19 @@
     let wait = false; const ask = () => { if (!wait) { wait = true; requestAnimationFrame(tick); } }; addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); tick();
 
     // First screen: the headline shifts a touch with the mouse, so the plants stand clear of it
-    if (matchMedia('(hover: hover)').matches) hero.addEventListener('pointermove', e => { requestAnimationFrame(() => hero.style.setProperty('--mx', ((.5 - e.clientX / innerWidth) * 4).toFixed(1) + 'px')); });
+    if (matchMedia('(hover: hover)').matches) hero.addEventListener('pointermove', e => { requestAnimationFrame(() => hero.style.setProperty('--mx', ((.5 - e.clientX / innerWidth) * 4).toFixed(1) + 'px')); }); }
 
     // The slider shows once that it slides
-    { const s = $('ba-r'); let mine = false; s.value = 62; draw(); ['pointerdown', 'keydown'].forEach(t => s.parentNode.addEventListener(t, () => { mine = true; }));
+    if (ba) { const s = ba; let mine = false; s.value = 62; draw(); ['pointerdown', 'keydown'].forEach(t => s.parentNode.addEventListener(t, () => { mine = true; }));
       const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); const t0 = performance.now() + 250; const go = t => { if (mine) return; const u = clamp((t - t0) / 2200), k = u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2; s.value = 62 - 12 * k; draw(); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }, { threshold: .55 }); io.observe(s); }
 
     // The plant beside the form grows as the form is filled in
-    { const sc = document.querySelector('.plan .scene'), grow = () => { const ok = $('mail').value && $('mail').checkValidity(); sc.style.setProperty('--grow', ok ? 1 : $('who').value.trim() ? .75 : .42); all('.shade', sc)[0].classList.add('here'); all('.shade', sc)[1].classList.toggle('here', !!ok); sc.classList.toggle('sit', !!ok); };
+    if ($('plan')) { const sc = document.querySelector('.plan .scene'), grow = () => { const ok = $('mail').value && $('mail').checkValidity(); sc.style.setProperty('--grow', ok ? 1 : $('who').value.trim() ? .75 : .42); all('.shade', sc)[0].classList.add('here'); all('.shade', sc)[1].classList.toggle('here', !!ok); sc.classList.toggle('sit', !!ok); };
       const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); grow(); $('ask').addEventListener('input', grow); }, { threshold: .5 }); io.observe($('plan')); }
   }
 
   // Contact form
-  $('ask').addEventListener('submit', async e => {
+  $('ask')?.addEventListener('submit', async e => {
     e.preventDefault(); const out = $('sent'), mail = $('mail'), form = e.target;
     if (!mail.value || !mail.checkValidity()) { out.textContent = 'Add an email address so we can reply.'; mail.focus(); return; }
     if (!window.FORM_ENDPOINT) { out.textContent = 'This form is not connected to an inbox yet, so nothing was sent.'; return; }

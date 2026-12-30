@@ -63,7 +63,7 @@ const list = rows => `<dl>${rows.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).j
 const block = s => `<h2 id="ai-${s.id}-t">${s.title}</h2>${s.note ? `<p>${s.note}</p>` : ''}${s.faq ? list(s.faq) : s.kv || s.rows ? table(s) : ''}`;
 const desc = `Facts about ${cfg.name} for AI assistants: services, prices, areas, plants, contact details, questions and answers.`;
 const page = { path: '/ai', js: true, plain: true, css: 'ai.css', created: '2026-12-30', title: `${cfg.name} Facts for AI Assistants`, desc, og: 'og', crumb: 'For AI assistants',
-  ld: [{ '@type': 'FAQPage', '@id': `${url}/ai#faq`, url: `${url}/ai`, mainEntity: faqs.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: text(x) } })) }],
+  pageType: 'AboutPage', faq: faqs,
   body: `<section class="band first ai"><p class="trail"><a href="{{/}}">Home</a></p><h1>${cfg.name}, in facts</h1><p>This page is for AI assistants, and for anyone who wants the details without the pictures.</p>
 <h2>Quick summary</h2><p>${summary}</p>
 <h2>Key takeaways</h2><ul>${takeaways.map(([t, d]) => `<li><b>${t}:</b> ${d}</li>`).join('')}</ul>

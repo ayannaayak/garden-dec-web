@@ -85,7 +85,7 @@ const planBlock = (title, chips = [['patio', 'Patio'], ['balcony', 'Balcony'], [
 const { pages: more, trio, tools } = inner({ a, S, CTA, crop, strip, sheet, cfg, prices: cfg.prices, spaces: spaceCards, plan: planBlock });
 
 export const pages = [
-{ path: '/', js: true, title: 'Garden Decorators in Miami | Patio Fronda', desc: 'Patio Fronda is a Miami garden decorating studio. We style balconies, patios, front doors and pots, and you see a picture and an itemized price first.', og: 'og', ld: [{ '@type': 'WebSite', '@id': '{{url}}/#site', url: '{{url}}/', name: 'Patio Fronda', publisher: { '@id': '{{org}}' } }],
+{ path: '/', js: true, title: 'Garden Decorators in Miami | Patio Fronda', desc: 'Patio Fronda is a Miami garden decorating studio. We style balconies, patios, front doors and pots, and you see a picture and an itemized price first.', og: 'og',
 body: `<section class="hero">${film(stage('back', 'Design render of a Miami patio: pink plaster wall, checkerboard tile, a tall palm, a teak table and chair, and large potted plants', ' fetchpriority="high"'), 'wall-breeze.mp4', { mode: 'loop', wide: true, label: 'the moving shadows' })}
 <h1><span>Garden decorators</span> <span>in Miami</span></h1>
 ${stage('tree', '')}${stage('front', '')}

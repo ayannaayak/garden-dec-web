@@ -1,15 +1,15 @@
 // Builds the site. `node build.mjs` writes dist/ (upload this). `node build.mjs preview` writes preview/ (opens from disk).
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
-import { pages as sitePages } from './content/pages.mjs'; import { socials } from './content/social.mjs'; import { ai } from './content/ai.mjs'; import { areas } from './content/areas.mjs';
+import { pages as sitePages } from './content/pages.mjs'; import { socials } from './content/social.mjs'; import { ai } from './content/ai.mjs'; import { areas } from './content/areas.mjs'; import { schema } from './content/schema.mjs';
 const cfg = JSON.parse(fs.readFileSync('site.config.json', 'utf8'));
 const preview = process.argv[2] === 'preview', out = preview ? 'preview' : 'dist', host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 // The address: siteUrl if it is filled in, or else the live domain that Vercel gives the build
-const url = (cfg.siteUrl || (host ? 'https://' + host : 'http://localhost:3000')).replace(/\/$/, ''), org = url + '/#org';
+const url = (cfg.siteUrl || (host ? 'https://' + host : 'http://localhost:3000')).replace(/\/$/, '');
 const social = socials(cfg), forAi = ai({ cfg, pages: sitePages, url, social }), pages = [...sitePages, forAi.page]; // content/ai.mjs makes the /ai page, llms.txt and llms-full.txt
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const file = p => p === '/' ? 'index.html' : p.slice(1) + '.html';
 const href = p => preview ? file(p) : p, tag = f => crypto.createHash('sha1').update(fs.readFileSync('static/' + f)).digest('hex').slice(0, 8), asset = f => preview ? f : f.startsWith('fonts/') ? '/' + f : `/${f}?v=${tag(f)}`; // the tag changes with the file, so browsers can keep files for a year. Fonts have none: style.css names them too
-const fill = s => s.replace(/\{\{(\/[^}]*)\}\}/g, (_, p) => href(p)).replace(/\{\{s:([^}]+)\}\}/g, (_, f) => asset(f)).replace(/\{\{org\}\}/g, org).replace(/\{\{url\}\}/g, url);
+const fill = s => s.replace(/\{\{(\/[^}]*)\}\}/g, (_, p) => href(p)).replace(/\{\{s:([^}]+)\}\}/g, (_, f) => asset(f));
 const logo = `<svg viewBox="0 0 40 48" width="32" height="38" aria-hidden="true"><path d="M2 48V20a18 18 0 0 1 36 0v28z" fill="#0f4a3c"/><path d="M20 46V20M20 40c-8-1-12-7-12-13 7 0 11 5 12 13zM20 40c8-1 12-7 12-13-7 0-11 5-12 13zM20 28c-6-1-9-6-9-11 6 0 8 5 9 11zM20 28c6-1 9-6 9-11-6 0-8 5-9 11zM20 19c-3-4-3-8 0-12 3 4 3 8 0 12z" fill="#f2a08f" stroke="#f2a08f" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 // Menu. A link to a part of the home page is a plain # link there, and leads back to it from everywhere else
 const bySpace = [['/balcony-decorating-miami', 'Balconies'], ['/patio-decorating-miami', 'Patios'], ['/front-door-decorating-miami', 'Front doors'], ['/potted-garden-design-miami', 'Pots and planters']], byPlace = [['/condo-garden-decorating-miami', 'Condos'], ['/residential-garden-decorating-miami', 'Homes'], ['/hotel-garden-decorating-miami', 'Hotels']];
@@ -25,10 +25,8 @@ const phoneTo = cfg.phone.replace(/[^+\d]/g, '');
 if (cfg.phone && !/^\+1[2-9]\d{9}$/.test(phoneTo)) throw new Error(`phone in site.config.json must be +1 and 10 digits, got ${cfg.phone}`);
 const contactLines = [cfg.email && `<a href="mailto:${cfg.email}">${cfg.email}</a>`, cfg.phone && `<a href="tel:${phoneTo}">${cfg.phone}</a>`, cfg.hours?.text].filter(Boolean).join('<br>');
 
-const orgLd = { '@type': cfg.phone || cfg.hours ? 'HomeAndConstructionBusiness' : 'Organization', '@id': org, name: cfg.name, founder: { '@type': 'Person', '@id': url + '/founder#person', name: cfg.founder }, url: url + '/', logo: url + '/img/logo.png', image: url + '/img/og.jpg', description: 'Garden decorating studio in Miami, Florida, for balconies, patios, front yards and container gardens.', areaServed: ['Miami'].map(name => ({ '@type': 'City', name })), ...(cfg.email && { email: cfg.email }), ...(cfg.phone && { telephone: cfg.phone }), ...(cfg.hours && { openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: cfg.hours.opens, closes: cfg.hours.closes } }), ...(social.some(s => s.live) && { sameAs: social.filter(s => s.live).map(s => s.url) }) };
-const ld = p => { const u = url + (p.path === '/' ? '/' : p.path), g = [orgLd, ...(p.ld || [])];
-  if (p.crumb) g.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: url + '/' }, ...(p.parent ? [{ '@type': 'ListItem', position: 2, name: p.parent[1], item: url + p.parent[0] }] : []), { '@type': 'ListItem', position: p.parent ? 3 : 2, name: p.crumb, item: u }] });
-  return fill(JSON.stringify({ '@context': 'https://schema.org', '@graph': g })).replace(/</g, '\\u003c'); };
+// The data for search engines (content/schema.mjs). JSON.stringify does the escaping; a < is written as \u003c so nothing in it can close the script tag
+const ldFor = schema({ cfg, pages, url, social, asset }), ld = p => JSON.stringify({ '@context': 'https://schema.org', '@graph': ldFor(p) }).replace(/</g, '\\u003c');
 
 // String lights along the top of the footer: three swags of wire, five bulbs on each
 const lights = `<svg viewBox="0 0 300 100" preserveAspectRatio="none"><path d="M0 4Q50 116 100 4Q150 116 200 4Q250 116 300 4" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/></svg>` + Array.from({ length: 15 }, (_, i) => { const t = (i % 5 + .5) / 5; return `<i style="left:${((Math.floor(i / 5) + t) * 100 / 3).toFixed(2)}%;top:${(4 + 224 * t * (1 - t)).toFixed(1)}%;--d:${i}"></i>`; }).join('');

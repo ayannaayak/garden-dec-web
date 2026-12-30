@@ -33,6 +33,26 @@ The Miami area pages are in `content/areas.mjs`, and the blog posts and guides a
 
 `renders/photo/services.py` draws the condo, home, hotel and founder pictures, and `service_images.py` saves them for the web.
 
+## Data for search engines
+
+`content/schema.mjs` writes one block of schema.org data (JSON-LD) into the `<head>` of every page. It reads the settings and the pages themselves, so when you change a price, a question or a post, the data changes too. There is nothing to edit twice.
+
+| Type | Where | Comes from |
+| --- | --- | --- |
+| `HomeAndConstructionBusiness` (the studio) and `WebSite` | Every page | `site.config.json`. The founder (`Person`) and the city (`City`) are part of it |
+| `WebPage`, or `CollectionPage`, `ProfilePage`, `AboutPage` | Every page except not-found | Title, description and dates of the page. `pageType` picks the kind |
+| `BreadcrumbList` | Every page except home and not-found | The page's place in the menu |
+| `Service` with two `Offer`s | Services, pricing and areas | The service and area entries, and the price cards |
+| `OfferCatalog` | Pricing | The two price cards |
+| `FAQPage` | Every page with questions | The questions on the page, word for word |
+| `BlogPosting`, `Article`, `Blog` | Posts, guides and the blog page | `content/posts.mjs` |
+| `ItemList` | Services, guides, the Miami page and `/ai` | The lists on those pages |
+| `Place` | Neighborhood pages | `content/areas.mjs` |
+| `ImageObject` | Pages with a main picture | The picture and its alt text |
+| `VideoObject` | Home and services | The `videos` list in `content/schema.mjs`. Add a line there for a new video |
+
+Only put in what visitors can see on the site. The sample reviews are left out on purpose: marking up invented reviews breaks Google's rules. A new neighborhood can get its Wikipedia and Wikidata pages in the `wiki` list, once you have checked them.
+
 ## Folders
 
 - `content/` the words and plant data

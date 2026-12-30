@@ -60,7 +60,8 @@ for (const f of fs.readdirSync(out + '/img', { recursive: true })) if (/\.\w+$/.
 for (const f of fs.readdirSync(out + '/video')) if (!html.some(h => h.includes('video/' + f))) fs.rmSync(path.join(out, 'video', f));
 if (!preview) {
   const live = pages.filter(p => !p.hidden);
-  fs.writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${live.map(p => `<url><loc>${url}${p.path}</loc><lastmod>${cfg.updated}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+  // The sitemap format has no field for a created date, so it goes in a comment
+  fs.writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${live.map(p => `  <!-- Created: ${cfg.published} -->\n  <url>\n    <loc>${url}${p.path}</loc>\n    <lastmod>${cfg.updated}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${p.path === '/' ? '1.0' : '0.8'}</priority>\n  </url>`).join('\n')}\n</urlset>\n`);
   // Every crawler is allowed. The main ones are also named; the last rule covers all the others
   const bots = {
     'Search engines': 'Googlebot Googlebot-Image Googlebot-Video Googlebot-News Storebot-Google Google-InspectionTool GoogleOther AdsBot-Google Mediapartners-Google Bingbot BingPreview msnbot Slurp DuckDuckBot Baiduspider YandexBot YandexImages Applebot SeznamBot Yeti PetalBot Qwantbot MojeekBot Sogou',

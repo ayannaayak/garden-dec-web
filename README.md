@@ -12,7 +12,7 @@ Edit the files in `content/`, `static/` or `site.config.json`, then push. To loo
 
 | Setting in `site.config.json` | What it does |
 | --- | --- |
-| `siteUrl` | The address used in the canonical link and the sitemap. Leave it empty on Vercel: the build uses the project's live domain. When you add your own domain in Vercel, redeploy once and every link follows. |
+| `siteUrl` | The address used in the canonical link and the sitemap. Set to the live domain. If the domain changes, change it here too. |
 | `formEndpoint` | Where the contact form sends. Until you fill it in, the form tells visitors that nothing was sent. |
 | `email`, `phone` | Shown in the footer once filled in. Adding a phone also upgrades the business data for search engines. |
 | `socialLinks` | A list of profile links, such as a YouTube channel. |

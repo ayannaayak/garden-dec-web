@@ -49,11 +49,11 @@ Miami is small on a map and very mixed on the ground. A balcony on the bay, a pa
 
 ### Salt
 
-The University of Florida says plants [within about an eighth of a mile of salt water](https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/salt-tolerant-plants/) should tolerate at least some salt. That covers the bay side of the city. A few blocks inland the list of plants gets much longer.
+The University of Florida says plants [within about an eighth of a mile of salt water](https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/salt-tolerant-plants/) should tolerate at least some salt. That covers the bay side of the city. Our post on [plants for homes near Biscayne Bay](/blog/salt-tolerant-plants-near-the-bay) names the ones we use there. A few blocks inland the list gets much longer.
 
 ### Wind
 
-Height matters more than distance from the sea. A tenth-floor balcony two miles inland can be windier than a walled patio near the bay. We ask for your floor before we ask for your favorite flower.
+Height matters more than distance from the sea. A tenth-floor balcony two miles inland can be windier than a walled patio near the bay. We ask for [your floor](/guides/balcony-plants-high-floors) before we ask for your favorite flower.
 
 ### Storms
 
@@ -64,7 +64,7 @@ Hurricane season runs from June 1 to November 30 everywhere in the city. Every p
 - [Balconies](/balcony-decorating-miami), [patios](/patio-decorating-miami), [front doors](/front-door-decorating-miami) and [pots](/potted-garden-design-miami)
 - [Condos](/condo-garden-decorating-miami), [homes](/residential-garden-decorating-miami) and [hotels](/hotel-garden-decorating-miami)
 
-We do not mow, pave, wire or dig. For that you need a landscaper or a licensed contractor, and [this post](/blog/garden-decorator-vs-landscaper) explains who does what.
+We do not mow, pave, wire or dig. For that you need a landscaper or a licensed contractor, and our post on [decorators and landscapers](/blog/garden-decorator-vs-landscaper) explains who does what. If you would like to try it yourself first, begin with [our garden guides](/guides) or [the blog](/blog).
 `, plants: ['seagrape', 'saw-palmetto', 'firebush', 'coontie', 'muhly-grass', 'monstera'],
   related: ['/services', '/balcony-decorating-miami', '/patio-decorating-miami', '/front-door-decorating-miami', '/potted-garden-design-miami'],
   faq: [['Do you work outside Miami?', 'No. We work inside the City of Miami only. If you are not sure which side of the line you are on, send your address with the photos.'], ['How much does it cost?', 'Decorating one space is $350 for mid-level or $750 for full. Plants, pots and furniture are on their own lines. The [pricing page](/pricing) shows what each one covers.'], ['My neighborhood is not on the list. Can you still help?', 'If it is inside the City of Miami, yes. The list shows the places we have written about, not a limit.']] },
@@ -79,7 +79,7 @@ A Brickell balcony needs low, heavy pots, stiff leaves and furniture one person 
 
 Brickell is Miami’s densest neighborhood, a wall of towers along Biscayne Bay. Wind squeezes between buildings, so two balconies on the same floor can feel very different. Corner units often get the worst of it.
 
-Before you choose plants, stand outside on an ordinary breezy day. If a paper napkin will not stay on the table, big soft leaves will not last. Saw palmetto and muhly grass bend instead of tearing.
+Before you choose plants, stand outside on an ordinary breezy day. If a paper napkin will not stay on the table, big soft leaves will not last. [Saw palmetto and muhly grass](/guides/balcony-plants-high-floors) bend instead of tearing.
 
 ### Where the pots go
 
@@ -102,12 +102,13 @@ Our post on [condo balcony rules](/blog/condo-balcony-rules-miami) has a list of
 
 ## storms | Your storm plan is about closet space
 
-On a high floor everything loose must come inside, plants included. So we size the garden to the space you have indoors. If you cannot store four big pots in the living room for two days, we plan three, or smaller ones on wheels.
+On a high floor everything loose must [come inside](/guides/hurricane-prep-patio-balcony), plants included. So we size the garden to the space you have indoors. If you cannot store four big pots in the living room for two days, we plan three, or smaller ones on wheels.
 
-A narrow balcony usually suits [mid-level decorating at $350](/pricing). An empty terrace that needs seating and light is a full job at $750.
+A [narrow balcony](/blog/small-balcony-layout) usually suits [mid-level decorating at $350](/pricing). An empty terrace that needs seating and light is a full job at $750.
 `, plants: ['saw-palmetto', 'muhly-grass', 'silver-buttonwood', 'seagrape', 'blanket-flower', 'cocoplum'],
   related: ['/condo-garden-decorating-miami', '/balcony-decorating-miami', '/guides/balcony-plants-high-floors', '/blog/condo-balcony-rules-miami'],
-  faq: [['Can I have a tree on a Brickell balcony?', 'A small one in a wide, heavy pot may work, if your building allows the weight and you can bring it in before a storm. A clipped silver buttonwood gives you the same shape with less risk.'], ['Can I hang planters on the railing?', 'We do not. Anything on or over the rail can fall, and many buildings forbid it.'], ['Is salt a problem in Brickell?', 'Near the bay it can be. We pick plants that take salt for bay-facing balconies. Farther west there is more choice.']] },
+  near: ['/garden-decorator-downtown-miami', '/garden-decorator-edgewater', '/garden-decorator-coral-way'],
+  faq: [['Can I have a tree on a Brickell balcony?', 'A small one in a wide, heavy pot may work, if your building allows the weight and you can bring it in before a storm. A clipped silver buttonwood gives you the same shape with less risk.'], ['Can I hang planters on the railing?', 'We do not. Anything on or over the rail can fall, and many buildings forbid it.'], ['Is salt a problem in Brickell?', 'Near the bay it can be. We pick [plants that take salt](/blog/salt-tolerant-plants-near-the-bay) for bay-facing balconies. Farther west there is more choice.']] },
 
 { path: '/garden-decorator-downtown-miami', name: 'Downtown Miami', short: 'Balconies and shared decks where towers decide the light.', img: 'condo',
   title: 'Garden Decorator in Downtown Miami | Patio Fronda', desc: 'Garden decorating in Downtown Miami for balconies, lofts, roof decks and hotel terraces, planned around tower shade, street noise and loading.',
@@ -133,11 +134,11 @@ Often narrow, sometimes with one solid side wall. Put the tallest plant against 
 
 ### The roof or amenity deck
 
-Shared decks belong to everyone, so the association or manager has to agree first. Wind is stronger up there and people move the furniture. We use fewer, bigger pots that nobody can drag, and one plant repeated.
+Shared decks belong to everyone, so the [association or manager has to agree first](/blog/condo-balcony-rules-miami). Wind is stronger up there and people move the furniture. We use fewer, bigger pots that nobody can drag, and one plant repeated.
 
 ### The hotel terrace or entrance
 
-Luggage, wheelchairs and carts need a clear way through. Two large pots at the door say more than ten small ones. See our [hotel page](/hotel-garden-decorating-miami) for how we price several spaces.
+Luggage, wheelchairs and carts need a clear way through. Two large pots at the door say more than ten small ones. See our [hotel page](/hotel-garden-decorating-miami) for how we price several spaces, and the [pool deck guide](/guides/hotel-pool-deck-plants) for plants, pots and staff care.
 
 ## access | Getting it there
 
@@ -145,18 +146,19 @@ Downtown streets are busy and loading space is short. Ask your building where a 
 
 ## calm | Making it feel quieter
 
-Plants will not block traffic noise, and we will not tell you they do. What helps is where you sit. Turn the chairs toward the plants and away from the street, keep the light low, and the space feels more private.
+Plants will not block traffic noise, and we will not tell you they do. What helps is where you sit. Turn the chairs toward the plants and away from the street, [keep the light low](/blog/patio-lights-without-wiring), and the space feels more private.
 
 Plants and pots for one balcony is [mid-level, $350](/pricing). A bare terrace with seating and lights is full, $750.
 `, plants: ['coontie', 'saw-palmetto', 'cocoplum', 'simpsons-stopper', 'monstera', 'muhly-grass'],
   related: ['/condo-garden-decorating-miami', '/hotel-garden-decorating-miami', '/blog/small-balcony-layout', '/blog/shade-plants-miami-patio'],
-  faq: [['My balcony gets no direct sun. Is it hopeless?', 'No. Monstera and coontie accept shade, and pale pots and a lantern do the rest. Skip plants sold for flowers.'], ['Can you decorate a shared roof deck?', 'Yes, once the association or manager says yes in writing. Each area gets its own picture and price.'], ['Do you work with offices?', 'We decorate terraces and entrances the same way as for a hotel. Tell us who uses the space and when.']] },
+  near: ['/garden-decorator-brickell', '/garden-decorator-edgewater', '/garden-decorator-wynwood'],
+  faq: [['My balcony gets no direct sun. Is it hopeless?', 'No. [Monstera and coontie accept shade](/blog/shade-plants-miami-patio), and pale pots and a lantern do the rest. Skip plants sold for flowers.'], ['Can you decorate a shared roof deck?', 'Yes, once the association or manager says yes in writing. Each area gets its own picture and price.'], ['Do you work with offices?', 'We decorate terraces and entrances the same way as for a hotel. Tell us who uses the space and when.']] },
 
 { path: '/garden-decorator-edgewater', name: 'Edgewater', short: 'Bayfront terraces where salt picks the plants.', img: 'condo',
   title: 'Garden Decorator in Edgewater, Miami | Patio Fronda', desc: 'Garden decorating in Edgewater, Miami: bayfront balconies and older homes, with salt-tolerant plants, rust-proof furniture and a clear storm plan.',
   h1: 'Garden decorator in Edgewater', lede: 'The bay is the best thing about an Edgewater terrace, and the hardest on its plants.',
   body: `
-On an Edgewater balcony that faces Biscayne Bay, choose for salt first. Seagrape, saw palmetto, silver buttonwood and cocoplum all take it well. Pick furniture that will not rust, and rinse leaves with fresh water when they look dusty with salt.
+On an Edgewater balcony that faces Biscayne Bay, [choose for salt first](/blog/salt-tolerant-plants-near-the-bay). Seagrape, saw palmetto, silver buttonwood and cocoplum all take it well. Pick furniture that will not rust, and rinse leaves with fresh water when they look dusty with salt.
 
 ## two-sides | One neighborhood, two gardens
 
@@ -165,7 +167,7 @@ Residential towers stand on the east side, along the water. Older houses are fou
 | | Bayfront tower | House a few blocks back |
 | Main worry | Salt and wind | Sun and street views |
 | Plants | Seagrape, saw palmetto, silver buttonwood | Firebush, Simpson’s stopper, coontie |
-| Pots | Low, wide and heavy | A tall matched pair at the door |
+| Pots | Low, wide and heavy | A [tall matched pair at the door](/blog/front-door-pots) |
 | Furniture | Folds, with no bare steel | Can stay out most of the year |
 
 ## salt | What salt does
@@ -184,16 +186,17 @@ If you like seagrape, know that its big leaves drop and are slow to break down. 
 
 ## rules | Ask your building
 
-Ask about weight, saucers, screens and what must come in before a storm. Newer towers can be strict about anything visible on the outside. Our [condo service](/condo-garden-decorating-miami) starts with that list, and [pricing](/pricing) is $350 or $750 for each space.
+Ask about weight, saucers, screens and [what must come in before a storm](/guides/hurricane-prep-patio-balcony). Newer towers can be strict about anything visible on the outside. Our [condo service](/condo-garden-decorating-miami) starts with that list, and [pricing](/pricing) is $350 or $750 for each space.
 `, plants: ['seagrape', 'saw-palmetto', 'silver-buttonwood', 'cocoplum', 'beach-sunflower', 'blanket-flower'],
   related: ['/condo-garden-decorating-miami', '/balcony-decorating-miami', '/blog/salt-tolerant-plants-near-the-bay', '/guides/hurricane-prep-patio-balcony'],
+  near: ['/garden-decorator-upper-eastside', '/garden-decorator-wynwood', '/garden-decorator-downtown-miami'],
   faq: [['Will palms work on a bayfront balcony?', 'Saw palmetto is one of the most salt-tolerant palms and stays low. Tall palms in pots catch wind and are hard to bring in.'], ['How often should I rinse the plants?', 'When you see a white film, or after a day of strong wind off the water. Do it in the morning so the leaves dry.'], ['Do you decorate the older houses too?', 'Yes. Front doors, porches and side yards are the same service as our [home decorating](/residential-garden-decorating-miami).']] },
 
 { path: '/garden-decorator-coconut-grove', name: 'Coconut Grove', short: 'Shady patios under big trees.', img: 'courtyard',
   title: 'Garden Decorator in Coconut Grove | Patio Fronda', desc: 'Garden decorating in Coconut Grove for shady patios, porches and courtyards: big leaves, pale pots, warm light and less fuss with fallen leaves.',
   h1: 'Garden decorator in Coconut Grove', lede: 'The Grove already has the plants. What most patios need is light, seating and less clutter.',
   body: `
-Coconut Grove patios usually sit under heavy tree cover, so plan for shade. Use big-leaved plants such as monstera and heliconia, pale pots that stand out in the dark, and warm low lights. Skip sun lovers like muhly grass, which will not flower there.
+Coconut Grove patios usually sit under heavy tree cover, so plan for shade. Use [big-leaved plants](/blog/shade-plants-miami-patio) such as monstera and heliconia, pale pots that stand out in the dark, and warm low lights. Skip sun lovers like muhly grass, which will not flower there.
 
 ## shade | Work with the trees you have
 
@@ -209,7 +212,7 @@ Digging near an old tree can damage its roots, and big roots leave little room a
 
 - Leave space around the trunk instead of stacking pots against it.
 - Choose pale or glazed pots, since dark ones vanish in shade.
-- Check the soil before watering. It dries slowly here.
+- [Check the soil before watering](/blog/watering-potted-plants-miami). It dries slowly here.
 
 ## leaves | Plan for falling leaves
 
@@ -224,6 +227,7 @@ Shade by day means darkness by evening. A line of plug-in bulbs and three or fou
 Grove homes range from small old cottages to large houses and new townhouses. Townhouse courtyards can be only a few steps wide, so one tall plant and a bench may be plenty. If you have an association, send its rules with your photos. An empty courtyard is usually [a full job at $750](/pricing), while adding plants and pots is $350.
 `, plants: ['monstera', 'heliconia', 'coontie', 'saw-palmetto', 'simpsons-stopper', 'firebush'],
   related: ['/patio-decorating-miami', '/residential-garden-decorating-miami', '/blog/shade-plants-miami-patio', '/blog/patio-lights-without-wiring'],
+  near: ['/garden-decorator-coral-way', '/garden-decorator-little-havana', '/garden-decorator-brickell'],
   faq: [['Can you trim my trees?', 'No. Tree work is for a licensed tree service, and Miami has rules about it. We decorate underneath.'], ['Will mosquitoes be a problem?', 'They breed in standing water, so we avoid deep saucers and pots that hold water. Tip out anything that collects rain.'], ['Is monstera safe with pets?', 'No. The ASPCA lists it as toxic to dogs and cats. Our [pet guide](/guides/pet-safe-patio-plants) has other big leaves.']] },
 
 { path: '/garden-decorator-wynwood', name: 'Wynwood', short: 'Hot walls, bold color and hard paving.', img: 'pots',
@@ -238,7 +242,7 @@ Wynwood was an industrial district, and much of it is still wide walls, concrete
 
 ### What helps
 
-- **Size:** a bigger pot holds more soil and dries more slowly.
+- **Size:** a [bigger pot holds more soil](/blog/pots-and-drainage) and dries more slowly.
 - **Color:** pale pots stay cooler to the touch than black ones.
 - **Feet:** lifting a pot an inch keeps its base off hot concrete.
 - **Grouping:** pots that stand close shade one another.
@@ -259,10 +263,11 @@ For a café, studio or shop, the pots have a job to do. They must leave the side
 
 Rain is no guarantee. A pot beside a tall wall can stay dry through a storm because the wall blocks the rain. Push a finger into the soil in the morning and water if the top inch is dry. Our [watering post](/blog/watering-potted-plants-miami) has a simple weekly routine.
 
-One strong group of pots is [mid-level, $350](/pricing). Seating, shade and lights as well makes it full, $750.
+One strong group of pots is [mid-level, $350](/pricing). Seating, shade and [lights](/blog/patio-lights-without-wiring) as well makes it full, $750.
 `, plants: ['blanket-flower', 'beach-sunflower', 'muhly-grass', 'saw-palmetto', 'silver-buttonwood', 'firebush'],
   related: ['/potted-garden-design-miami', '/patio-decorating-miami', '/blog/pots-and-drainage', '/blog/watering-potted-plants-miami'],
-  faq: [['Do you paint murals?', 'No. We choose plants and pots to suit the wall you have.'], ['Will pots get stolen outside a shop?', 'A large pot full of wet soil is hard to move. Small ones should come in at night.'], ['Can plants give me shade?', 'Not much, in pots. A potted plant shades itself and the floor next to it. For seating you want an umbrella with a heavy base, and it must close and come in before a storm.']] },
+  near: ['/garden-decorator-edgewater', '/garden-decorator-upper-eastside', '/garden-decorator-little-havana'],
+  faq: [['Do you paint murals?', 'No. We choose plants and pots to suit the wall you have.'], ['Will pots get stolen outside a shop?', 'A large pot full of wet soil is hard to move. Small ones should come in at night.'], ['Can plants give me shade?', 'Not much, in pots. A potted plant shades itself and the floor next to it. For seating you want an umbrella with a heavy base, and it must close and [come in before a storm](/guides/hurricane-prep-patio-balcony).']] },
 
 { path: '/garden-decorator-little-havana', name: 'Little Havana', short: 'Front porches, side yards and shared courtyards.', img: 'home',
   title: 'Garden Decorator in Little Havana | Patio Fronda', desc: 'Garden decorating in Little Havana for porches, side yards and shared courtyards. Pots you can move, seats for family and ideas that suit renters.',
@@ -272,11 +277,11 @@ In Little Havana the space is usually a front porch, a narrow side yard or a cou
 
 ## porch | The front porch
 
-A porch roof changes the light. The front edge may be sunny while the wall behind stays in shade, and rain rarely reaches the pots at the back. So the front row takes sun plants, the back row takes shade plants, and all of them need a hand with water.
+A porch roof changes the light. The front edge may be sunny while the wall behind stays in shade, and rain rarely reaches the pots at the back. So the front row takes sun plants, the back row takes [shade plants](/blog/shade-plants-miami-patio), and all of them need [a hand with water](/blog/watering-potted-plants-miami).
 
 ### Room for people first
 
-Set out the chairs you really use, then see what floor is left. Keep the steps and the door clear. Two big pots at the top of the steps frame the view without taking a seat away.
+Set out the chairs you really use, then see what floor is left. Keep the steps and the door clear. [Two big pots at the top of the steps](/blog/front-door-pots) frame the view without taking a seat away.
 
 ## side-yard | The narrow side yard
 
@@ -298,9 +303,10 @@ Good clay pots, metal chairs and a table from a relative are worth keeping. New 
 
 ## budget | Where to spend first
 
-Spend on two large pots before anything else. Then a light you can switch on from indoors. Cushions come last, because the weather is hard on them. Plants and pots for one porch is [mid-level at $350](/pricing), and you can add furniture later. [Our renters’ guide](/guides/renters-patio-balcony) goes further.
+Spend on two large pots before anything else. Then [a light you can switch on from indoors](/blog/patio-lights-without-wiring). Cushions come last, because the weather is hard on them. Plants and pots for one porch is [mid-level at $350](/pricing), and you can add furniture later. [Our renters’ guide](/guides/renters-patio-balcony) goes further.
 `, plants: ['firebush', 'coontie', 'cocoplum', 'blanket-flower', 'simpsons-stopper', 'monstera'],
   related: ['/residential-garden-decorating-miami', '/front-door-decorating-miami', '/guides/renters-patio-balcony', '/blog/front-door-pots'],
+  near: ['/garden-decorator-coral-way', '/garden-decorator-coconut-grove', '/garden-decorator-wynwood'],
   faq: [['I rent. Can you still decorate?', 'Yes. We do not drill or glue, and everything can move with you. Check your lease first, and ask the owner about shared areas.'], ['Can you use plants I already have?', 'Yes, if they are healthy. New pots around old plants often make the biggest difference.'], ['Can I put pots on the sidewalk?', 'Keep them on your own property. The sidewalk is public and people need the full width.']] },
 
 { path: '/garden-decorator-upper-eastside', name: 'Upper Eastside', short: 'Older homes and MiMo style that deserve the right pots.', img: 'entry',
@@ -334,7 +340,7 @@ Loose pots and furniture are not the same as building work, but rules exist for 
 
 ## bay | Closer to the bay
 
-Streets on the east side reach Biscayne Bay. Near the water, choose plants that accept salt, such as silver buttonwood and cocoplum. A few blocks west you can add firebush and Simpson’s stopper, which bring birds and butterflies.
+Streets on the east side reach Biscayne Bay. Near the water, choose [plants that accept salt](/blog/salt-tolerant-plants-near-the-bay), such as silver buttonwood and cocoplum. A few blocks west you can add firebush and Simpson’s stopper, which bring birds and butterflies.
 
 ## back | The patio behind
 
@@ -343,13 +349,14 @@ Back patios here are often big enough for a real table. Decide whether it is for
 A front door on its own is normally [mid-level, $350](/pricing). The front and the back are two spaces with two prices, and you can do them a season apart.
 `, plants: ['saw-palmetto', 'coontie', 'silver-buttonwood', 'cocoplum', 'firebush', 'simpsons-stopper'],
   related: ['/front-door-decorating-miami', '/residential-garden-decorating-miami', '/patio-decorating-miami', '/blog/front-door-pots'],
-  faq: [['Do you know what suits a MiMo house?', 'We work from the shapes that are there: straight lines, plain pots and one bold plant. The picture lets you judge before you pay.'], ['Will you change the front yard?', 'No. We decorate with pots, plants, furniture and lights. Beds, lawns and paving are for a landscaper.'], ['Which plants bring butterflies?', 'Firebush draws butterflies and hummingbirds, and coontie is the host plant of the atala butterfly. Coontie is toxic to pets, so tell us if you have any.']] },
+  near: ['/garden-decorator-edgewater', '/garden-decorator-wynwood', '/garden-decorator-coral-way'],
+  faq: [['Do you know what suits a MiMo house?', 'We work from the shapes that are there: straight lines, plain pots and one bold plant. The picture lets you judge before you pay.'], ['Will you change the front yard?', 'No. We decorate with pots, plants, furniture and lights. Beds, lawns and paving are [for a landscaper](/blog/garden-decorator-vs-landscaper).'], ['Which plants bring butterflies?', 'Firebush draws butterflies and hummingbirds, and coontie is the host plant of the atala butterfly. Coontie is [toxic to pets](/guides/pet-safe-patio-plants), so tell us if you have any.']] },
 
 { path: '/garden-decorator-coral-way', name: 'Coral Way', short: 'Family homes with shade in front and sun behind.', img: 'home',
   title: 'Garden Decorator in Coral Way, Miami | Patio Fronda', desc: 'Garden decorating in Coral Way, Miami for family homes: shady fronts, sunny back patios, kid-friendly layouts and pots that suit older houses.',
   h1: 'Garden decorator in Coral Way', lede: 'Many homes here have two gardens: a shady front and a back patio in full sun.',
   body: `
-For a Coral Way house, plan the front and the back separately. Street trees can keep the front in shade while the patio behind sits in open sun. Use coontie and leafy plants in front, sun lovers at the back, and pick one pot color so both look related.
+For a Coral Way house, plan the front and the back separately. Street trees can keep the front in shade while the patio behind sits in open sun. Use coontie and [leafy plants in front](/blog/shade-plants-miami-patio), sun lovers at the back, and pick one pot color so both look related.
 
 ## trees | Living near the banyans
 
@@ -359,7 +366,7 @@ So we do not guess from the address. Send a photo of the front at noon and one o
 
 ## front | A shady front
 
-Flowers will disappoint you here, and leaves will not. Coontie makes a neat mound beside the steps, and Simpson’s stopper copes with part shade. Pale pots lift a dark porch more than any flower.
+Flowers will disappoint you here, and leaves will not. Coontie makes a neat mound beside the steps, and Simpson’s stopper copes with part shade. [Pale pots](/blog/front-door-pots) lift a dark porch more than any flower.
 
 ## back | A sunny back patio
 
@@ -380,8 +387,9 @@ A bungalow has small, warm details, and huge modern planters can overpower them.
 
 ## steps | Do it in two rounds
 
-You do not need both sides finished at once. Many people see the front every day and use the back on weekends. Start with the one that bothers you more, live with it for a month, then plan the other. Each space is [$350 or $750](/pricing), with its own picture and list.
+You do not need both sides finished at once. Many people see the front every day and use the back on weekends. Start with the one that bothers you more, live with it for a month, then plan the other. Our [guide for beginners](/guides/first-time-garden-decorating) works the same way, one space at a time. Each space is [$350 or $750](/pricing), with its own picture and list.
 `, plants: ['coontie', 'simpsons-stopper', 'firebush', 'cocoplum', 'muhly-grass', 'heliconia'],
   related: ['/residential-garden-decorating-miami', '/patio-decorating-miami', '/front-door-decorating-miami', '/guides/pet-safe-patio-plants'],
+  near: ['/garden-decorator-coconut-grove', '/garden-decorator-little-havana', '/garden-decorator-upper-eastside'],
   faq: [['Is the front and back one price?', 'No, they are two spaces. You get a picture and a price for each, and can say yes to one.'], ['Can pots go near a big tree?', 'Yes, on feet and away from the trunk. Pots avoid digging into roots.'], ['Do you look after the garden later?', 'We leave a care page and a storm page. We do not offer weekly maintenance.']] },
 ].map(area);

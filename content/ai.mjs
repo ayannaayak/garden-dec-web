@@ -81,9 +81,9 @@ const mdSection = s => [`## ${s.title}`, s.note && inline(s.note),
   : s.rows && mdTable(s.head, s.rows)].filter(Boolean).join('\n\n');
 const facts = [`# ${cfg.name}`, `> ${summary}`, `Also available as a web page: ${url}/ai`, `## Key takeaways\n\n${takeaways.map(([t, d]) => `- **${t}**: ${d}`).join('\n')}`, ...sections.map(mdSection)].join('\n\n');
 
-// A page body as text. The request form, the repeated price cards, pictures and buttons are left out
+// A page body as text. The request form, the repeated price cards, pictures, buttons and "On this page" lists are left out
 const read = p => {
-  let s = p.body.replace(/<summary><h3>([\s\S]*?)<\/h3><\/summary>/g, '<summary>$1</summary>').replace(/<section class="plan"[\s\S]*?<\/section>/g, '').replace(/<section class="[^"]*" id="prices">[\s\S]*?<\/section>/g, '')
+  let s = p.body.replace(/<aside[\s\S]*?<\/aside>/g, '').replace(/<summary><h3>([\s\S]*?)<\/h3><\/summary>/g, '<summary>$1</summary>').replace(/<section class="plan"[\s\S]*?<\/section>/g, '').replace(/<section class="[^"]*" id="prices">[\s\S]*?<\/section>/g, '')
     .replace(/<p class="trail">[\s\S]*?<\/p>/g, '').replace(/<a class="btn[^>]*>[\s\S]*?<\/a>/g, '').replace(/<(svg|button|video|form|legend)\b[\s\S]*?<\/\1>/g, '').replace(/<b class="tag"[^>]*>[\s\S]*?<\/b>/g, '').replace(/<div class="spots">[\s\S]*?<\/div>/g, '')
     .replace(/<i\b[^>]*aria-hidden[^>]*>[\s\S]*?<\/i>/g, '').replace(/<(img|source|input)\b[^>]*>/g, '').replace(/\n/g, ' ');
   const keep = [], hold = t => `\n\n@@${keep.push(t) - 1}@@\n\n`, md = t => inline(t, p.path);

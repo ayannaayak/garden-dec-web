@@ -3,7 +3,7 @@ import { areas } from './areas.mjs'; import { posts } from './posts.mjs';
 // The form on every page already uses these two ids.
 for (const x of [...areas, ...posts]) x.body = x.body.replace(/<h2 id="(who|plan)"/g, '<h2 id="$1-notes"');
 export const library = h => {
-const { wide, link, top, faq, priceBand, strip, plan, services, CTA } = h;
+const { wide, link, top, faq, priceBand, strip, plan, services, CTA, founder } = h;
 const day = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const [hub, ...places] = areas, blog = posts.filter(p => p.kind === 'Blog'), guides = posts.filter(p => p.kind === 'Guide');
 const names = Object.fromEntries([...services.map(s => [s.path, s.name]), ...areas.map(x => [x.path, x === hub ? 'Garden decorator in Miami' : `Garden decorator in ${x.name}`]), ...posts.map(p => [p.path, p.h1]), ['/pricing', 'Prices'], ['/services', 'All services'], ['/founder', 'Meet the founder']]);
@@ -18,14 +18,14 @@ body: `${top({ img: wide(x.img, x.alt, { top: true }), trail: x === hub ? [] : [
 <section class="band read"><div class="in">${contents(x.body)}<div class="prose">${x.body}</div></div></section>
 ${plantBand(x.plants, `Plants for ${x === hub ? 'Miami' : x.name}`)}
 ${priceBand(x === hub ? '' : 'rose')}
-<section class="band"><div class="in split">${list(x.related, 'What we do here')}${faq(x.faq)}</div></section>
+<section class="band"><div class="in split"><div>${list(x.related, 'What we do here')}${x.near ? `<div class="more"><h2>More Miami neighborhoods</h2><ul>${x.near.map(p => areas.find(y => y.path === p)).map(y => `<li><a href="{{${y.path}}}">Decorating in ${y.name === 'Upper Eastside' ? 'the ' : ''}${y.name}</a></li>`).join('')}</ul></div>` : ''}</div>${faq(x.faq)}</div></section>
 ${plan(x === hub ? 'Tell us about your space' : `Tell us about your place in ${x.name}`)}` });
 
 const cards = l => `<ul class="posts">${l.map(p => `<li><a href="{{${p.path}}}"><img src="{{s:img/${p.img}-800.webp}}" width="800" height="533" alt="" loading="lazy" decoding="async"><h3>${p.h1}</h3><p>${p.lede}</p></a></li>`).join('')}</ul>`;
 const postPage = p => { const up = p.kind === 'Guide' ? ['/guides', 'Guides'] : ['/blog', 'Blog'];
 return { path: p.path, js: true, created: p.created, updated: p.updated, title: p.title, desc: p.desc, og: p.img, ogType: 'article', crumb: p.h1, parent: up,
 ld: [{ '@type': p.kind === 'Blog' ? 'BlogPosting' : 'Article', headline: p.h1, description: p.desc, ...(p.sources?.length && { citation: p.sources.map(([name, url]) => ({ '@type': 'CreativeWork', name, url })) }) }],
-body: `<article><section class="band rose first blog"><div class="in"><p class="trail"><a href="{{/}}">Home</a><a href="{{${up[0]}}}">${up[1]}</a></p><h1>${p.h1}</h1><p class="big">${p.lede}</p><p class="by">Patio Fronda, <time datetime="${p.updated}">${day(p.updated)}</time></p></div></section>
+body: `<article><section class="band rose first blog"><div class="in"><p class="trail"><a href="{{/}}">Home</a><a href="{{${up[0]}}}">${up[1]}</a></p><h1>${p.h1}</h1><p class="big">${p.lede}</p><p class="by">Patio Fronda, founded by <a href="{{/founder}}">${founder}</a>. <time datetime="${p.updated}">${day(p.updated)}</time></p></div></section>
 <section class="band read"><div class="in">${contents(p.body)}<div class="prose"><figure class="lead">${wide(p.img, p.alt, { sizes: '(max-width:960px) 100vw, 760px', top: true })}</figure>${p.body}${p.sources?.length ? `<h2 id="sources">Sources</h2><ul>${p.sources.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul>` : ''}</div></div></section></article>
 ${plantBand(p.plants, 'Plants in this ' + (p.kind === 'Guide' ? 'guide' : 'post'))}
 <section class="band"><div class="in split">${list(p.related, 'Read next')}${p.faq?.length ? faq(p.faq) : ''}</div></section>

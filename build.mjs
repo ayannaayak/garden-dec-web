@@ -61,6 +61,14 @@ for (const f of fs.readdirSync(out + '/video')) if (!html.some(h => h.includes('
 if (!preview) {
   const live = pages.filter(p => !p.hidden);
   fs.writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${live.map(p => `<url><loc>${url}${p.path}</loc><lastmod>${cfg.updated}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-  fs.writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${url}/sitemap.xml\n`);
+  // Every crawler is allowed. The main ones are also named; the last rule covers all the others
+  const bots = {
+    'Search engines': 'Googlebot Googlebot-Image Googlebot-Video Googlebot-News Storebot-Google Google-InspectionTool GoogleOther AdsBot-Google Mediapartners-Google Bingbot BingPreview msnbot Slurp DuckDuckBot Baiduspider YandexBot YandexImages Applebot SeznamBot Yeti PetalBot Qwantbot MojeekBot Sogou',
+    'AI search and assistants': 'GPTBot OAI-SearchBot ChatGPT-User ClaudeBot Claude-SearchBot Claude-User PerplexityBot Perplexity-User Google-Extended Applebot-Extended Amazonbot meta-externalagent meta-externalfetcher DuckAssistBot MistralAI-User cohere-ai YouBot Bytespider CCBot',
+    'Link previews': 'facebookexternalhit Twitterbot LinkedInBot Pinterestbot WhatsApp TelegramBot Slackbot Discordbot redditbot',
+    'SEO tools and archives': 'AhrefsBot SemrushBot MJ12bot DotBot rogerbot DataForSeoBot ia_archiver archive.org_bot',
+  };
+  const rule = b => `User-agent: ${b}\nAllow: /\n`;
+  fs.writeFileSync('dist/robots.txt', Object.entries(bots).map(([t, l]) => `# ${t}\n\n${l.split(' ').map(rule).join('\n')}`).join('\n') + `\n# Every other crawler\n\n${rule('*')}\nSitemap: ${url}/sitemap.xml\n`);
 }
 console.log(`${out}/ written: home page for ${url}. Form ${cfg.formEndpoint ? 'connected' : 'NOT connected'}.`);

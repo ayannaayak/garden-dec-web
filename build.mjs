@@ -56,7 +56,7 @@ ${ld(p)}
 <main id="main">
 ${p.body.replace('{{updated}}', `<p class="updated">Updated <time datetime="${cfg.updated}">${date}</time></p>`)}
 </main>
-<footer><div class="lights" aria-hidden="true">${lights}</div><div class="in"><div><a class="logo" href="{{/}}"><span>${cfg.name}</span></a><p>Garden decorating for patios, balconies, front doors and pots in Miami, Florida.${contactLines ? '<br>' + contactLines : ''}</p><a class="btn" href="${planLink(p)}">Get my garden plan</a></div>
+<footer><div class="lights" aria-hidden="true">${lights}</div><div class="in"><div><a class="logo" href="{{/}}"><span>${cfg.name}</span></a><p>Garden decorating for patios, balconies, front doors and pots in Miami, Florida${cfg.nearby?.length ? `, and in ${new Intl.ListFormat('en-US').format(cfg.nearby).replace(/, and /, ' and ')}` : ''}.${contactLines ? '<br>' + contactLines : ''}</p><a class="btn" href="${planLink(p)}">Get my garden plan</a></div>
 <div><b>Services</b>${row(p, [...bySpace, ...byPlace])}</div><div><b>Studio</b>${row(p, [['/', 'Home'], ...navs, ['/guides', 'Guides'], ['/questions', 'Questions'], ['/ai', 'For AI assistants']])}</div><div><b>Where we work</b>${row(p, byArea)}</div></div>${social.length ? `<ul class="social" aria-label="Social media">${social.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name}" title="${s.name}">${s.icon}</a></li>`).join('')}</ul>` : ''}</footer>
 ${p.js ? `<script>window.FORM_ENDPOINT=${JSON.stringify(cfg.formEndpoint)};window.CONTACT=${JSON.stringify({ email: cfg.email, phone: cfg.phone })}</script><script src="{{s:app.js}}" defer></script>` : ''}${preview && p.js ? fs.readFileSync('content/preview-restore.html', 'utf8') : ''}
 </body>

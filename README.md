@@ -20,6 +20,7 @@ Edit the files in `content/`, `static/` or `site.config.json`, then push. To loo
 | `updated` | Change the date when you change the content. |
 | `prices` | `mid` and `full`, in dollars. They change on every page, and in the data for search engines. |
 | `founder` | The name on the founder page. |
+| `nearby` | The cities outside Miami where you work. They show in the footer, on the AI pages and in the data for search engines. Sentences that name them are in `content/areas.mjs`, `content/inner.mjs` and `content/pages.mjs`. |
 
 After it is live, add the site to Google Search Console and submit `/sitemap.xml`.
 

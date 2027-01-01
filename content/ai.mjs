@@ -7,7 +7,7 @@ const text = s => strip(s).replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(
 const cap = s => s[0].toUpperCase() + s.slice(1);
 
 export const ai = ({ cfg, pages, url, social = [] }) => {
-const { mid, full } = cfg.prices, live = pages.filter(p => !p.hidden), abs = p => url + (p === '/' ? '/' : p), missing = 'Not published yet';
+const { mid, full } = cfg.prices, live = pages.filter(p => !p.hidden), abs = p => url + (p === '/' ? '/' : p), missing = 'Not published yet', nearby = (cfg.nearby || []).join(', ');
 const link = (p, t) => `<a href="{{${p}}}">${t}</a>`, out = (u, t = u) => `<a href="${u}" rel="noopener">${t}</a>`;
 const services = live.filter(p => p.path !== '/pricing' && p.ld?.[0]?.['@type'] === 'Service');
 const asked = [...new Map(live.filter(p => p.path === '/' || p.path === '/pricing').flatMap(p => [...p.body.matchAll(/<summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p>/g)].map(m => [text(m[1]), m[2]]))).entries()];
@@ -25,7 +25,7 @@ const takeaways = [
 // One entry per section. kv: name and value. table: a header row and rows. Cells may hold links
 const sections = [
 { id: 'business', title: 'Business facts', kv: [
-  ['Name', cfg.name], ['Type', 'Garden decorating studio'], ['Founder', link('/founder', cfg.founder)], ['City', 'Miami, Florida, United States'], ['Website', out(url + '/', url.replace('https://', ''))],
+  ['Name', cfg.name], ['Type', 'Garden decorating studio'], ['Founder', link('/founder', cfg.founder)], ['City', 'Miami, Florida, United States'], ...(nearby ? [['Also works in', nearby]] : []), ['Website', out(url + '/', url.replace('https://', ''))],
   ['Clients', 'Condos, homes and hotels'], ['Prices', `$${mid} or $${full} per space, in US dollars. Plants, pots and furniture are extra`], ['Name meaning', 'Fronda is a Spanish word for leaves and branches, so a patio fronda is a leafy patio'],
   ['Email', cfg.email || missing], ['Phone', cfg.phone || missing], ['Opening hours', cfg.hours?.text || missing],
   ['Request form', cfg.formEndpoint ? 'At the foot of most pages' : cfg.email ? 'At the foot of most pages. It opens an email to the studio with the request already written' : 'On most pages'],
@@ -44,7 +44,7 @@ const sections = [
   [link('/office-garden-decorating-miami', 'Offices and shops'), 'Entrances, storefronts and break terraces'],
   [link('/home-staging-garden-decorating-miami', 'Homes for sale'), 'Front doors, patios and balconies, ready before the listing photos'],
   ['Renters', 'Works without drilling. The lease should be checked for rules on weight and railings']] },
-{ id: 'areas', title: 'Areas served', note: 'The city of Miami only. The area changes what the plan starts with.', head: ['Area', 'Plan starts with', 'Why'], rows: [
+{ id: 'areas', title: 'Areas served', note: `The City of Miami${nearby ? `, and also ${nearby}` : ''}. The area changes what the plan starts with.`, head: ['Area', 'Plan starts with', 'Why'], rows: [
   ['Brickell, Downtown', 'Wind', 'High floors need low, heavy pots and stiff leaves'],
   ['Edgewater, Upper Eastside', 'Salt', 'Close to the bay, plants must tolerate salt'],
   ['Coconut Grove, Coral Way', 'Shade', 'Big trees overhead suit heliconia and monstera'],

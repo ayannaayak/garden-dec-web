@@ -28,16 +28,18 @@ const offers = tiers.map(([, name, price, line], i) => ({ '@type': 'Offer', '@id
 const offerRefs = offers.map(o => ({ '@id': o['@id'] }));
 
 const city = { '@type': 'City', ...miami, name: 'Miami', containedInPlace: { '@type': 'State', name: 'Florida' }, ...same('/garden-decorator-miami') };
+// The cities outside Miami where the studio works too
+const nearby = (cfg.nearby || []).map(name => ({ '@type': 'City', name, containedInPlace: { '@type': 'State', name: 'Florida' } })), served = [miami, ...nearby];
 const founder = { '@type': 'Person', '@id': url + '/founder#person', name: cfg.founder, jobTitle: 'Founder', description: `Founder of ${cfg.name}, a garden decorating studio in Miami.`, url: url + '/founder', worksFor: org };
 const live = social.filter(s => s.live).map(s => s.url), contact = { ...(cfg.phone && { telephone: cfg.phone }), ...(cfg.email && { email: cfg.email }) };
 const business = { '@type': cfg.phone || cfg.hours ? 'HomeAndConstructionBusiness' : 'Organization', ...org, name: cfg.name, url: url + '/',
   description: 'Garden decorating studio in Miami, Florida, for balconies, patios, front doors and potted gardens in condos, homes and hotels.',
   logo: { '@type': 'ImageObject', '@id': url + '/#logo', url: url + '/img/logo.png', contentUrl: url + '/img/logo.png', caption: cfg.name }, image: url + '/img/og.jpg', ...contact,
   // The studio does not publish a street address, only its city
-  address: { '@type': 'PostalAddress', addressLocality: 'Miami', addressRegion: 'FL', addressCountry: 'US' }, areaServed: city, founder: { '@id': founder['@id'] },
+  address: { '@type': 'PostalAddress', addressLocality: 'Miami', addressRegion: 'FL', addressCountry: 'US' }, areaServed: [city, ...nearby], founder: { '@id': founder['@id'] },
   ...((cfg.phone || cfg.hours) && { priceRange: `$${tiers[0][2]}-$${tiers[1][2]}`, currenciesAccepted: 'USD' }),
   ...(cfg.hours && { openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: cfg.hours.opens, closes: cfg.hours.closes } }),
-  ...((cfg.phone || cfg.email) && { contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', ...contact, areaServed: miami } }),
+  ...((cfg.phone || cfg.email) && { contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', ...contact, areaServed: served } }),
   knowsAbout: ['Garden decorating', 'Balcony decorating', 'Patio decorating', 'Container gardening', 'Salt-tolerant plants', 'Shade plants', 'Pet-safe patio plants', 'Hurricane preparation for patios and balconies'],
   hasOfferCatalog: { '@id': url + '/pricing#catalog' }, ...(live.length && { sameAs: live }) };
 // Named as well as linked, because Google wants the author's name inside the post itself
@@ -59,7 +61,7 @@ const graph = p => {
   const place = p.place && p.path !== '/garden-decorator-miami' && { '@type': 'Place', '@id': u + '#place', name: p.place.name, containedInPlace: miami, ...same(p.path) };
   // What the page says about itself in p.ld, completed with what every page of that kind has
   const main = (p.ld || []).map(x => {
-    if (x['@type'] === 'Service') return { ...x, '@id': u + '#service', serviceType: 'Garden decorating', url: u, ...(shot && { image: shot }), provider: org, areaServed: place ? { '@id': place['@id'] } : miami, ...(/class="sheet tier/.test(p.body) && { offers: offerRefs }), ...(p.path === '/pricing' && { hasOfferCatalog: business.hasOfferCatalog }) };
+    if (x['@type'] === 'Service') return { ...x, '@id': u + '#service', serviceType: 'Garden decorating', url: u, ...(shot && { image: shot }), provider: org, areaServed: place ? { '@id': place['@id'] } : served, ...(/class="sheet tier/.test(p.body) && { offers: offerRefs }), ...(p.path === '/pricing' && { hasOfferCatalog: business.hasOfferCatalog }) };
     if (/^(BlogPosting|Article)$/.test(x['@type'])) return { ...x, '@id': u + '#article', url: u, inLanguage: 'en', ...(shot && { image: [shot, `${url}/img/${p.og}.jpg`, abs(`img/${p.og}-phone.webp`)] }), ...dates, isPartOf: { '@id': url + (p.parent[0] === '/blog' ? '/blog#blog' : p.parent[0] + '#page') }, author: studio, publisher: studio, mainEntityOfPage: id };
     if (x['@type'] === 'Blog') return { ...x, '@id': u + '#blog', url: u, inLanguage: 'en', publisher: org, blogPost: x.blogPost.map(b => ({ '@type': 'BlogPosting', '@id': url + b.path + '#article', headline: b.h1, url: url + b.path, datePublished: time(b.created) })) };
     if (x['@type'] === 'ItemList') return itemList(u + '#list', x.name, x.items.map(([path, name]) => ({ name, url: url + path })));

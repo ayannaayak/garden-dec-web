@@ -1,6 +1,7 @@
 {
   "name": "Patio Fronda",
   "founder": "Ayan",
+  "nearby": ["Miami Beach", "Coral Gables", "Key Biscayne", "South Miami"],
   "prices": {
     "mid": 350,
     "full": 750

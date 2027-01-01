@@ -1,4 +1,4 @@
-// The Miami page and one page per neighborhood. The business works only in the City of Miami.
+// The Miami page and one page per neighborhood. The business works in the City of Miami and in the nearby cities listed under "nearby" in site.config.json.
 // Text is written in a light markup that md() below turns into HTML: ## slug | Heading, ### Heading, - list, 1. list, | table |, [text](/page) and [text](https://...).
 const inline = s => s.replace(/\[([^\]]+)\]\((\/[^)]*)\)/g, '<a href="{{$2}}">$1</a>').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" rel="noopener">$1</a>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
 const block = (b, first) => {
@@ -29,9 +29,9 @@ const area = x => ({ ...x, alt: alts[x.img], body: md(x.body), faq: faqs(x.faq) 
 export const areas = [
 { path: '/garden-decorator-miami', name: 'Miami', short: 'All of the City of Miami, from high balconies to shady patios.', img: 'courtyard',
   title: 'Garden Decorator in Miami, Florida | Patio Fronda', desc: 'A garden decorator for Miami balconies, patios, front doors and pots. See how sun, wind and salt change by neighborhood, with prices of $350 or $750.',
-  h1: 'Garden decorator in Miami', lede: 'We work only in Miami, and the right pot in Brickell is often the wrong one in the Grove.',
+  h1: 'Garden decorator in Miami', lede: 'We work across Miami and nearby, and the right pot in Brickell is often the wrong one in the Grove.',
   body: `
-Patio Fronda decorates balconies, patios, front doors and potted gardens inside the City of Miami. Each space costs $350 for mid-level or $750 for full garden decoration, and plants, pots and furniture are listed separately. You see a picture of your own space before you decide.
+Patio Fronda decorates balconies, patios, front doors and potted gardens in the City of Miami, and in Miami Beach, Coral Gables, Key Biscayne and South Miami. Each space costs $350 for mid-level or $750 for full garden decoration, and plants, pots and furniture are listed separately. You see a picture of your own space before you decide.
 
 ## neighborhoods | Pick your neighborhood
 
@@ -69,7 +69,7 @@ Hurricane season runs from June 1 to November 30 everywhere in the city. Every p
 We do not mow, pave, wire or dig. For that you need a landscaper or a licensed contractor, and our post on [decorators and landscapers](/blog/garden-decorator-vs-landscaper) explains who does what. If you would like to try it yourself first, begin with [our garden guides](/guides) or [the blog](/blog).
 `, plants: ['seagrape', 'saw-palmetto', 'firebush', 'coontie', 'muhly-grass', 'monstera'],
   related: ['/services', '/balcony-decorating-miami', '/patio-decorating-miami', '/front-door-decorating-miami', '/potted-garden-design-miami'],
-  faq: [['Do you work outside Miami?', 'No. We work inside the City of Miami only. If you are not sure which side of the line you are on, send your address with the photos.'], ['How much does it cost?', 'Decorating one space is $350 for mid-level or $750 for full. Plants, pots and furniture are on their own lines. The [pricing page](/pricing) shows what each one covers.'], ['My neighborhood is not on the list. Can you still help?', 'If it is inside the City of Miami, yes. The list shows the places we have written about, not a limit.']] },
+  faq: [['Do you work outside Miami?', 'Yes. We also work in Miami Beach, Coral Gables, Key Biscayne and South Miami. If you live somewhere else, send your address with the photos and we will tell you if we can come.'], ['How much does it cost?', 'Decorating one space is $350 for mid-level or $750 for full. Plants, pots and furniture are on their own lines. The [pricing page](/pricing) shows what each one covers.'], ['My neighborhood is not on the list. Can you still help?', 'If it is in Miami, Miami Beach, Coral Gables, Key Biscayne or South Miami, yes. The list shows the places we have written about, not a limit.']] },
 
 { path: '/garden-decorator-brickell', name: 'Brickell', short: 'High balconies with wind, glare and strict building rules.', img: 'balcony',
   title: 'Garden Decorator in Brickell, Miami | Patio Fronda', desc: 'Balcony and terrace decorating in Brickell: heavy pots, wind-tough plants and furniture that folds, planned around elevators and tower rules.',

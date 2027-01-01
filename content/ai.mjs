@@ -97,6 +97,7 @@ const read = p => {
     .replace(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g, (_, t, d) => hold(`- **${md(t)}**: ${md(d)}`))
     .replace(/<label>\s*<b>([\s\S]*?)<\/b>\s*<span>([\s\S]*?)<\/span>\s*<\/label>/g, (_, t, d) => hold(`- **${md(t)}**: ${md(d)}`))
     .replace(/<li\b[^>]*>([\s\S]*?)<\/li>/g, (_, t) => { const h = t.match(/@@(\d+)@@/); if (h) t = `<b>${keep[h[1]].replace(/^#+ /, '')}</b>` + t.replace(h[0], ''); const b = t.match(/<b>([\s\S]*?)<\/b>([\s\S]*)/); return hold(b && text(b[2]) ? `- **${md(b[1])}**: ${md(b[2])}` : `- ${md(t)}`); })
+    .replace(/<figure><blockquote>([\s\S]*?)<\/blockquote><figcaption><b>([\s\S]*?)<\/b>([\s\S]*?)<\/figcaption><\/figure>/g, (_, q, n, w) => hold(`- **${md(n)}, ${md(w)}**: ${md(q)}`))
     .replace(/<\/(p|div|section|ul|ol|dl|small|blockquote)>/g, '$&\n\n');
   s = s.split(/\n{2,}/).map(t => { const h = t.trim().match(/^@@(\d+)@@$/); return h ? keep[h[1]] : md(t); }).filter(Boolean).join('\n\n');
   return s.replace(/^(- .*)\n\n(?=- )/gm, '$1\n');

@@ -47,6 +47,20 @@ const sure = [
   ['Someone to ask', 'Call or email any day of the week, from 9 AM to 7 PM.']];
 const sureBlock = `<section class="band rose" id="sure"><div class="in"><div class="rhead"><div><h2>What you can count on</h2></div>${pots('shelf', 'A fern in a basket, a watering can and a striped plant in a coral pot')}</div><div class="quotes swipe" role="group" aria-label="What you can count on">${sure.map(([t, d]) => `<div class="vow"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div></div></section>`;
 
+// Reviews from clients, in their own words, so do not reword them. Only use them with the client's permission. The first one is the big green card
+const reviews = [
+  ['We appreciated being able to see the design and pricing before making a decision. Everything was clearly explained, and the final setup matched what we had discussed. A great experience from beginning to end.', 'Emily W.', 'Edgewater, Miami'],
+  ['Patio Fronda did an amazing job transforming our condo balcony in Brickell. We wanted something elegant, tropical, and relaxing, and the final result was even better than expected. Every detail was thoughtfully arranged!', 'Jessica M.', 'Brickell, Miami'],
+  ['We wanted to give our patio a fresh look without spending a fortune. Patio Fronda understood exactly what we were looking for. The plants, pots, and decorations came together beautifully. Highly recommend their service!', 'Daniel R.', 'Miami Beach'],
+  ['Finding plants and outdoor decorations that can handle Miami’s weather isn’t easy. Patio Fronda made the entire process simple and helped us choose beautiful plants that fit our outdoor space perfectly.', 'Sophia L.', 'Coral Gables'],
+  ['Our condo balcony was practically empty before we contacted Patio Fronda. They transformed it into a beautiful little outdoor retreat. The design was modern, tasteful, and perfectly suited to our space.', 'Michael T.', 'Downtown Miami'],
+  ['What impressed us most was the attention to detail. From choosing the right pots to arranging the plants and lighting, everything looked carefully planned. Our patio finally feels like an extension of our home.', 'Isabella C.', 'Coconut Grove'],
+  ['We wanted our home’s entrance to look more welcoming, and Patio Fronda delivered exactly that. The beautiful planters and greenery completely changed the appearance of our front door. Such a lovely transformation!', 'Andrew P.', 'Wynwood, Miami'],
+  ['We wanted a more inviting patio where we could enjoy evenings with family and friends. Patio Fronda helped bring that vision to life with beautiful plants, comfortable arrangements, and warm lighting.', 'Christopher B.', 'Key Biscayne'],
+  ['We needed an attractive outdoor setup for our Miami vacation rental. The result looks fantastic and gives the property a much more welcoming feel. We especially appreciated the practical decorating ideas.', 'Olivia S.', 'Little Havana, Miami'],
+  ['If you’re looking to upgrade your balcony, patio, or outdoor space in Miami, Patio Fronda is worth checking out. Their designs are beautiful, the process is straightforward, and the attention to detail really stands out.', 'Matthew D.', 'South Miami']];
+const reviewBlock = `<section class="band" id="reviews"><div class="in"><h2>What clients say</h2><div class="voices swipe" role="group" aria-label="Client reviews">${reviews.map(([q, n, w]) => `<figure><blockquote>${q}</blockquote><figcaption><b>${n}</b>${w}</figcaption></figure>`).join('')}</div></div></section>`;
+
 const why = [
   [28.5, 74, 'Heavy clay pots', 'They sit low and weigh a lot, so wind has a hard time tipping them.'],
   [38.5, 71, 'Furniture that folds', 'The table and both chairs fold flat and go indoors before a storm.'],
@@ -121,6 +135,8 @@ ${sureBlock}
 <div class="split"><div><h2>Where you live changes the plan</h2><p>We work in <a href="{{/garden-decorator-miami}}">Miami only</a>. A pot that thrives in the Grove can struggle on a high floor in Brickell.</p>${pots('corner', 'A geranium, a green shrub, a lantern and a leafy plant in a white pot')}</div><dl class="areas"><div><dt><a href="{{/garden-decorator-brickell}}">Brickell</a> and <a href="{{/garden-decorator-downtown-miami}}">Downtown</a></dt><dd>Wind first. Low, heavy pots and stiff leaves, checked against your building’s balcony rules.</dd></div><div><dt><a href="{{/garden-decorator-edgewater}}">Edgewater</a> and <a href="{{/garden-decorator-upper-eastside}}">Upper Eastside</a></dt><dd>Salt first. The University of Florida advises ${a(S.ifasSalt, 'salt-tolerant plants')} close to the water.</dd></div><div><dt><a href="{{/garden-decorator-coconut-grove}}">Coconut Grove</a> and <a href="{{/garden-decorator-coral-way}}">Coral Way</a></dt><dd>Shade first. Big trees overhead mean heliconia and monstera, not sun lovers.</dd></div><div><dt><a href="{{/garden-decorator-wynwood}}">Wynwood</a> and <a href="{{/garden-decorator-little-havana}}">Little Havana</a></dt><dd>Heat first. Walls and paving hold it, so we use bigger pots that dry out slowly.</dd></div></dl></div></div></section>
 
 <section class="band leaf" id="places"><div class="in"><h2>Condos, homes and hotels</h2><p class="big">The plants may be the same. The rules, the doors and the people walking past are not.</p>${trio()}</div></section>
+
+${reviewBlock}
 
 <section class="band rose" id="questions"><div class="in split"><div><h2>Decorator or landscaper?</h2><p>A garden decorator dresses the outdoor space you already have. A landscaper changes the ground it sits on. <a href="{{/blog/garden-decorator-vs-landscaper}}">See who does which job</a>.</p>
 <table><colgroup><col><col><col></colgroup><thead><tr><th scope="col"></th><th scope="col">Decorator</th><th scope="col">Landscaper</th></tr></thead><tbody>

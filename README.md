@@ -68,7 +68,7 @@ The garden scenes and videos are original 3D renders, built with CC0 models, mat
 
 ## Promises and reviews
 
-"What you can count on" on the home page is the `sure` list in `content/pages.mjs`. Only list what every client gets. To show customer reviews there, use real customers' own words, with their permission.
+"What you can count on" on the home page is the `sure` list in `content/pages.mjs`. Only list what every client gets. "What clients say" is the `reviews` list in the same file. Use real customers' own words, with their permission.
 
 ## Movement
 

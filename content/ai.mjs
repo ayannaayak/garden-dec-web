@@ -12,8 +12,7 @@ const link = (p, t) => `<a href="{{${p}}}">${t}</a>`, out = (u, t = u) => `<a hr
 const services = live.filter(p => p.path !== '/pricing' && p.ld?.[0]?.['@type'] === 'Service');
 const asked = [...new Map(live.filter(p => p.path === '/' || p.path === '/pricing').flatMap(p => [...p.body.matchAll(/<summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p>/g)].map(m => [text(m[1]), m[2]]))).entries()];
 const faqs = [[`Who founded ${cfg.name}?`, `${cfg.founder} is the founder of ${cfg.name}.`], ...asked,
-  ['Are the pictures photos of finished jobs?', 'No. The garden scenes and videos are 3D design renders. The plant pictures are real photos.'],
-  ...(cfg.sampleReviews ? [['Are the reviews on the home page real?', 'No. They are samples with made-up names, and the page says so. They should not be quoted as customer feedback.']] : [])];
+  ['Are the pictures photos of finished jobs?', 'No. The garden scenes and videos are 3D design renders. The plant pictures are real photos.']];
 
 const summary = `${cfg.name} is a garden decorating studio in Miami, Florida, founded by ${cfg.founder}. It decorates balconies, patios, front doors and potted gardens for condos, homes and hotels, using plants, pots, furniture and plug-in lights. Decorating one space costs $${mid} at mid-level or $${full} in full, with plants, pots and furniture priced separately. The client sees a picture of their own space and an itemized price before deciding.`;
 const takeaways = [
@@ -29,8 +28,8 @@ const sections = [
   ['Name', cfg.name], ['Type', 'Garden decorating studio'], ['Founder', link('/founder', cfg.founder)], ['City', 'Miami, Florida, United States'], ['Website', out(url + '/', url.replace('https://', ''))],
   ['Clients', 'Condos, homes and hotels'], ['Prices', `$${mid} or $${full} per space, in US dollars. Plants, pots and furniture are extra`], ['Name meaning', 'Fronda is a Spanish word for leaves and branches, so a patio fronda is a leafy patio'],
   ['Email', cfg.email || missing], ['Phone', cfg.phone || missing], ['Opening hours', cfg.hours?.text || missing],
-  ['Request form', cfg.formEndpoint ? 'At the foot of most pages' : cfg.email ? 'At the foot of most pages. It opens an email to the studio with the request already written' : 'On most pages, but not connected to an inbox yet, so requests are not delivered'],
-  ['Pictures', 'Garden scenes and videos are 3D design renders, not photos of finished jobs'], ...(cfg.sampleReviews ? [['Reviews', 'The home page shows sample reviews with made-up names. There are no real customer reviews yet']] : []), ['Facts last updated', cfg.updated]] },
+  ['Request form', cfg.formEndpoint ? 'At the foot of most pages' : cfg.email ? 'At the foot of most pages. It opens an email to the studio with the request already written' : 'On most pages'],
+  ['Pictures', 'Garden scenes and videos are 3D design renders, not photos of finished jobs'], ['Facts last updated', cfg.updated]] },
 { id: 'services', title: 'Services', head: ['Service', 'What it is', 'Page'], rows: services.map(p => [p.ld[0].name, p.desc, link(p.path, p.crumb)]) },
 { id: 'costs', title: 'Prices', note: 'Each price is for one space, such as one balcony, one patio or one front door. Plants, pots and furniture are listed on their own lines, and the client approves that list before anything is bought.', head: ['Level', 'Price', 'What it covers'], rows: [
   ['Mid-level garden decoration', `$${mid}`, 'A picture of the space first, plants matched to sun, wind and salt, pots filled, planted and placed, a care page and a storm page'],
@@ -58,7 +57,7 @@ const sections = [
 { id: 'greenery', title: 'Plants it works with', note: 'Light and salt notes are based on University of Florida (UF/IFAS) and ASPCA pages, linked from each plant name.', head: ['Plant', 'Botanical name', 'Light', 'Salt', 'Size'], rows: plants.map(p => [out(p.src, p.name), `<i>${p.latin}</i>`, cap(p.light.map(l => lightWord[l]).join(', ')), saltWord[p.salt], p.size + (p.pets ? `. ${p.pets}` : '')]) },
 { id: 'faq', title: 'Questions and answers', faq: faqs },
 { id: 'pages', title: 'Pages on this site', head: ['Page', 'What is on it'], rows: live.map(p => [link(p.path, p.crumb || 'Home'), p.desc]) },
-{ id: 'social', title: 'Social media', ...(social.length ? { kv: social.map(s => [s.name, s.live ? out(s.url) : 'Not live yet. The link on this site is a placeholder']) } : { note: 'No social media accounts are published yet.' }) },
+...(social.length ? [{ id: 'social', title: 'Social media', kv: social.map(s => [s.name, out(s.url)]) }] : []),
 { id: 'text', title: 'Text versions', kv: [['llms.txt', `${out(url + '/llms.txt')}. This page as plain text`], ['llms-full.txt', `${out(url + '/llms-full.txt')}. This page plus the text of every other page`]] }];
 
 // ---- HTML
@@ -93,7 +92,6 @@ const read = p => {
     .replace(/<i\b[^>]*aria-hidden[^>]*>[\s\S]*?<\/i>/g, '').replace(/<(img|source|input)\b[^>]*>/g, '').replace(/\n/g, ' ');
   const keep = [], hold = t => `\n\n@@${keep.push(t) - 1}@@\n\n`, md = t => inline(t, p.path);
   s = s.replace(/<table>([\s\S]*?)<\/table>/g, (_, t) => { const rows = [...t.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(r => [...r[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map(c => c[1])); return hold(mdTable(rows[0], rows.slice(1))); })
-    .replace(/<figure>[\s\S]*?<blockquote>([\s\S]*?)<\/blockquote><figcaption><b>([\s\S]*?)<\/b>([\s\S]*?)<\/figcaption><\/figure>/g, (_, q, n, w) => hold(`- Sample review, made-up name: “${md(q)}” (${md(n)}, ${md(w)})`))
     .replace(/<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>/g, (_, n, t) => hold(`${'#'.repeat(+n + 2)} ${md(t)}`))
     .replace(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g, (_, q, x) => hold(`- **${md(q)}** ${md(x)}`))
     .replace(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g, (_, t, d) => hold(`- **${md(t)}**: ${md(d)}`))

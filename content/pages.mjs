@@ -38,16 +38,14 @@ const spaces = [
   ['', pic('entry', 'Design render of a white house front with a coral door between two matching green pots', { sizes: '40vw', phone: true }), 'Front doors', 'Two good pots and a clear path make the whole house look cared for.', '/front-door-decorating-miami', 'Front door decorating', 'shrub'],
   ['wide', pic('pots', 'Design render of eight potted plants grouped against a deep green wall', { sizes: '60vw', phone: true }), 'Pots and planters', 'One strong group of pots, planted for the light you have.', '/potted-garden-design-miami', 'Potted garden design', 'stack']];
 
-// SAMPLE reviews with made-up names. They only show while "sampleReviews" is true in site.config.json, and always with the line that says so.
-// Before a real launch, swap in real clients' words or set it to false: invented reviews shown as real ones are illegal in the US.
-const stars = `<span class="stars" role="img" aria-label="5 out of 5 stars">${'<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="m10 1.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.8 1-5.9L1.5 7.8l5.9-.8z"/></svg>'.repeat(5)}</span>`;
-const reviews = [
-  ['We had a rusty grill and a dead palm out there. Now it is where we eat most nights.', 'Marisol Vega', 'Patio, Coral Way'],
-  ['I knew the total before they bought a single pot. That is what I paid.', 'Devon Pryce', 'Balcony, Brickell'],
-  ['I rent. When I moved, the whole balcony came with me.', 'Hannah Lindqvist', 'Balcony, Edgewater'],
-  ['A storm was coming, so I followed the page they left me. It took ten minutes.', 'Rafael Ortega', 'Terrace, Downtown'],
-  ['I kill every plant I own. These ones are still green.', 'June Baptiste', 'Front door, Little Havana']];
-const reviewBlock = cfg.sampleReviews ? `<section class="band rose" id="reviews"><div class="in"><div class="rhead"><div><h2>What clients say</h2><p class="note">Sample reviews with made-up names, for this demo.</p></div>${pots('shelf', 'A fern in a basket, a watering can and a striped plant in a coral pot')}</div><div class="quotes swipe" role="group" aria-label="Reviews">${reviews.map(([q, n, w]) => `<figure>${stars}<blockquote>${q}</blockquote><figcaption><b>${n}</b>${w}</figcaption></figure>`).join('')}</div></div></section>` : '';
+// What the studio promises. The first one is the big card. Only list what every client really gets
+const sure = [
+  ['If the picture isn’t right, you can say no.', 'You have paid nothing at that point, and you owe us nothing.'],
+  ['Your own pots can stay', 'Good chairs and planters go back into the design, so you buy less.'],
+  ['One space at a time', 'Start with a front door. Add the patio when you feel like it.'],
+  ['A straight answer', 'If the job needs a landscaper or an electrician, we tell you.'],
+  ['Someone to ask', 'Call or email any day of the week, from 9 AM to 7 PM.']];
+const sureBlock = `<section class="band rose" id="sure"><div class="in"><div class="rhead"><div><h2>What you can count on</h2></div>${pots('shelf', 'A fern in a basket, a watering can and a striped plant in a coral pot')}</div><div class="quotes swipe" role="group" aria-label="What you can count on">${sure.map(([t, d]) => `<div class="vow"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div></div></section>`;
 
 const why = [
   [28.5, 74, 'Heavy clay pots', 'They sit low and weigh a lot, so wind has a hard time tipping them.'],
@@ -98,7 +96,7 @@ ${stage('tree', '')}${stage('front', '')}
 <section class="walk" id="walk">${film(crop('walk-phone', 1000, 1143, '<img src="{{s:img/walk-1600.webp}}" srcset="{{s:img/walk-800.webp}} 800w, {{s:img/walk-1600.webp}} 1600w, {{s:img/walk-2560.webp}} 2560w" sizes="(max-height:500px) 45vw, 100vw" width="2560" height="1440" alt="Design render of a cream garden wall with a green bench, a small table set for tea and big potted plants" loading="lazy" decoding="async">'), 'garden-walk.mp4', { mode: 'loop', phone: 'garden-walk-phone.mp4', mid: 'garden-walk-mid.mp4', label: 'the garden walk video' })}
 <div class="words"><h2>Take a slow walk past the pots</h2><p>One bench, one small table and a handful of plants. This is a 3D design, so nothing has been bought yet.</p><a class="link" href="#plan" data-space="patio">Plan one like this</a></div></section>
 
-${reviewBlock}
+${sureBlock}
 
 <section class="ba" id="ba"><h2>Same front door. Drag to decorate it.</h2><div>${crop('entry-tall', 960, 1200, '<img src="{{s:img/entry-1600.webp}}" srcset="{{s:img/entry-1600.webp}} 1600w, {{s:img/entry-2560.webp}} 2560w" sizes="(max-height:500px) 45vw, 100vw" width="2560" height="1707" alt="Design render of the same front door with matching green pots, a geranium, leafy plants and a watering can" loading="lazy" decoding="async">')}${crop('entrybare-tall', 960, 1200, '<img class="before" src="{{s:img/entrybare-1600.webp}}" srcset="{{s:img/entrybare-1600.webp}} 1600w, {{s:img/entrybare-2560.webp}} 2560w" sizes="(max-height:500px) 45vw, 100vw" width="2560" height="1707" alt="Design render of a coral front door with nothing around it" loading="lazy" decoding="async">')}<input type="range" id="ba-r" min="0" max="100" value="50" aria-label="Slide to compare the empty and the decorated front door"><i aria-hidden="true"></i></div></section>
 

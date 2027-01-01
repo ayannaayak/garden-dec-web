@@ -5,7 +5,7 @@ const cfg = JSON.parse(fs.readFileSync('site.config.json', 'utf8'));
 const preview = process.argv[2] === 'preview', out = preview ? 'preview' : 'dist', host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 // The address: siteUrl if it is filled in, or else the live domain that Vercel gives the build
 const url = (cfg.siteUrl || (host ? 'https://' + host : 'http://localhost:3000')).replace(/\/$/, '');
-const social = socials(cfg), forAi = ai({ cfg, pages: sitePages, url, social }), pages = [...sitePages, forAi.page]; // content/ai.mjs makes the /ai page, llms.txt and llms-full.txt
+const social = socials(cfg).filter(s => s.live), forAi = ai({ cfg, pages: sitePages, url, social }), pages = [...sitePages, forAi.page]; // content/ai.mjs makes the /ai page, llms.txt and llms-full.txt
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const file = p => p === '/' ? 'index.html' : p.slice(1) + '.html';
 const href = p => preview ? file(p) : p, tag = f => crypto.createHash('sha1').update(fs.readFileSync('static/' + f)).digest('hex').slice(0, 8), asset = f => preview ? f : f.startsWith('fonts/') ? '/' + f : `/${f}?v=${tag(f)}`; // the tag changes with the file, so browsers can keep files for a year. Fonts have none: style.css names them too
@@ -36,13 +36,13 @@ return fill(`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>${esc(p.title)}</title>${preview ? `\n<meta name="claude:search" content="Preview of a ${sitePages.length}-page website for a garden decorating studio, with a before and after slider, sample client reviews, a patio that sketches and then builds itself as you scroll, a colour picker that shows one patio in three looks, the price list, care page and storm page a client gets, a balcony explained piece by piece, plant photos, common questions and a request form. Palm green, plaster pink and sunny yellow, with a full-screen garden picture, a chunky headline behind the plants, a floating menu, layered cards, string lights and three short silent videos. Also called a landing page or local business website.">` : ''}
+<title>${esc(p.title)}</title>${preview ? `\n<meta name="claude:search" content="Preview of a ${sitePages.length}-page website for a garden decorating studio, with a before and after slider, the studio’s promises, a patio that sketches and then builds itself as you scroll, a colour picker that shows one patio in three looks, the price list, care page and storm page a client gets, a balcony explained piece by piece, plant photos, common questions and a request form. Palm green, plaster pink and sunny yellow, with a full-screen garden picture, a chunky headline behind the plants, a floating menu, layered cards, string lights and three short silent videos. Also called a landing page or local business website.">` : ''}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="${esc(p.desc)}">
 ${p.hidden ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${u}">`}
 <meta name="theme-color" content="#d7a69c">
 <meta property="og:type" content="${p.ogType === 'article' ? 'article' : 'website'}"><meta property="og:site_name" content="${cfg.name}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${u}"><meta property="og:image" content="${url}/img/${p.og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{{s:favicon.svg}}" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="{{s:favicon.svg}}" type="image/svg+xml">
 <link rel="preload" href="{{s:fonts/spartan.woff2}}" as="font" type="font/woff2" crossorigin><link rel="preload" href="{{s:fonts/figtree.woff2}}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{s:style.css}}">${p.css ? `<link rel="stylesheet" href="{{s:${p.css}}}">` : ''}
 ${ld(p)}
@@ -57,7 +57,7 @@ ${ld(p)}
 ${p.body.replace('{{updated}}', `<p class="updated">Updated <time datetime="${cfg.updated}">${date}</time></p>`)}
 </main>
 <footer><div class="lights" aria-hidden="true">${lights}</div><div class="in"><div><a class="logo" href="{{/}}"><span>${cfg.name}</span></a><p>Garden decorating for patios, balconies, front doors and pots in Miami, Florida.${contactLines ? '<br>' + contactLines : ''}</p><a class="btn" href="${planLink(p)}">Get my garden plan</a></div>
-<div><b>Services</b>${row(p, [...bySpace, ...byPlace])}</div><div><b>Studio</b>${row(p, [['/', 'Home'], ...navs, ['/guides', 'Guides'], ['/questions', 'Questions'], ['/ai', 'For AI assistants']])}</div><div><b>Where we work</b>${row(p, byArea)}</div></div><ul class="social" aria-label="Social media">${social.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener${s.live ? '' : ' nofollow'}" aria-label="${s.name}" title="${s.name}">${s.icon}</a></li>`).join('')}</ul></footer>
+<div><b>Services</b>${row(p, [...bySpace, ...byPlace])}</div><div><b>Studio</b>${row(p, [['/', 'Home'], ...navs, ['/guides', 'Guides'], ['/questions', 'Questions'], ['/ai', 'For AI assistants']])}</div><div><b>Where we work</b>${row(p, byArea)}</div></div>${social.length ? `<ul class="social" aria-label="Social media">${social.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name}" title="${s.name}">${s.icon}</a></li>`).join('')}</ul>` : ''}</footer>
 ${p.js ? `<script>window.FORM_ENDPOINT=${JSON.stringify(cfg.formEndpoint)};window.CONTACT=${JSON.stringify({ email: cfg.email, phone: cfg.phone })}</script><script src="{{s:app.js}}" defer></script>` : ''}${preview && p.js ? fs.readFileSync('content/preview-restore.html', 'utf8') : ''}
 </body>
 </html>`); };

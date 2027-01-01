@@ -71,7 +71,7 @@
     all('main h2').forEach(h => { const w = h.textContent.split(' '); h.textContent = ''; w.forEach((t, n) => { const s = document.createElement('span'); s.className = 'wd'; s.textContent = t; s.style.setProperty('--d', n); h.append(s, ' '); }); });
     all('.promises svg *').forEach(e => e.setAttribute('pathLength', 1));
     all('.spots i').forEach((e, n) => e.style.setProperty('--d', n));
-    ['#spaces .big', '.room .card', '.note', '.quotes figure', '.walk p', '.why li', '#papers .big', '.sheet', '#looks .big', '.looks fieldset', '.strip li', '#plants .split p', '.areas div', '#questions .split > div > p', '#questions tr', '.faq details', '.plan ol li', '#ask', 'footer .in > div', '#places .big', '.first .big', '.split > div > p', '.areas div', '.more li', '.said p'].forEach(sel => { const last = new Map(); all(sel).forEach(e => { const n = last.get(e.parentNode) ?? 0; last.set(e.parentNode, n + 1); e.classList.add('rv'); e.style.setProperty('--d', Math.min(n, 6)); }); });
+    ['#spaces .big', '.room .card', '.note', '.quotes .vow', '.walk p', '.why li', '#papers .big', '.sheet', '#looks .big', '.looks fieldset', '.strip li', '#plants .split p', '.areas div', '#questions .split > div > p', '#questions tr', '.faq details', '.plan ol li', '#ask', 'footer .in > div', '#places .big', '.first .big', '.split > div > p', '.areas div', '.more li', '.said p'].forEach(sel => { const last = new Map(); all(sel).forEach(e => { const n = last.get(e.parentNode) ?? 0; last.set(e.parentNode, n + 1); e.classList.add('rv'); e.style.setProperty('--d', Math.min(n, 6)); }); });
     const rows = new Map(); // on phones, everything in a swipe row arrives together with the row
     const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { (rows.get(e.target) || [e.target]).forEach(x => x.classList.add('here')); seen.unobserve(e.target); } }), { rootMargin: '1000000px 0px -10% 0px' }); // the tall top margin also counts whatever a fast scroll jumped over
     all('.rv, main h2, .frame, .pots, .spots, .lights').forEach(e => { const row = phone.matches && e.closest('.swipe'); if (!row) return seen.observe(e); if (!rows.has(row)) { rows.set(row, []); seen.observe(row); } rows.get(row).push(e); });
@@ -111,7 +111,7 @@
       location.href = `mailto:${email}?subject=${encodeURIComponent('Garden plan request: ' + v('space'))}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`; return;
     }
     if (!mail.value || !mail.checkValidity()) { out.textContent = 'Add an email address so we can reply.'; mail.focus(); return; }
-    if (!window.FORM_ENDPOINT) { out.textContent = 'This form is not connected to an inbox yet, so nothing was sent.'; return; }
+    if (!window.FORM_ENDPOINT) { out.textContent = 'This form is not available right now, so nothing was sent.'; return; }
     out.textContent = 'Sending…';
     try { const r = await fetch(window.FORM_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }); if (!r.ok) throw 0; form.reset(); out.textContent = 'Sent. We will reply by email.'; }
     catch { out.textContent = 'That did not send. Please try again.'; }

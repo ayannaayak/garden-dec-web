@@ -16,7 +16,7 @@ Edit the files in `content/`, `static/` or `site.config.json`, then push. To loo
 | `formEndpoint` | Where the contact form sends. Until you fill it in, the form opens an email instead. |
 | `email`, `phone` | Shown in the footer and on the AI pages once filled in. The phone must be +1 and 10 digits. With an email and no `formEndpoint`, every yellow button and the form open an email to that address with the request already started. |
 | `hours` | Opening hours, shown in the footer, on the AI pages and in the data for search engines. |
-| `social` | Your profile links. An empty one shows its icon and opens the network's front page. Once filled in, it also goes into the data for search engines and the AI pages. |
+| `social` | Your profile links. An icon shows in the footer once its link is filled in. The link also goes into the data for search engines and the AI pages. |
 | `updated` | Change the date when you change the content. |
 | `prices` | `mid` and `full`, in dollars. They change on every page, and in the data for search engines. |
 | `founder` | The name on the founder page. |
@@ -51,7 +51,7 @@ The Miami area pages are in `content/areas.mjs`, and the blog posts and guides a
 | `ImageObject` | Pages with a main picture | The picture and its alt text |
 | `VideoObject` | Home and services | The `videos` list in `content/schema.mjs`. Add a line there for a new video |
 
-Only put in what visitors can see on the site. The sample reviews are left out on purpose: marking up invented reviews breaks Google's rules. A new neighborhood can get its Wikipedia and Wikidata pages in the `wiki` list, once you have checked them.
+Only put in what visitors can see on the site. A new neighborhood can get its Wikipedia and Wikidata pages in the `wiki` list, once you have checked them.
 
 ## Folders
 
@@ -66,9 +66,9 @@ Only put in what visitors can see on the site. The sample reviews are left out o
 
 The garden scenes and videos are original 3D renders, built with CC0 models, materials and skies from [Poly Haven](https://polyhaven.com). Credit is not required, and the page does not show any. The plant photos are public domain (CC0) from iNaturalist. Fonts are under the SIL Open Font License.
 
-## Sample reviews
+## Promises and reviews
 
-The five reviews use made-up names and say so on the page. They show while `sampleReviews` is `true` in `site.config.json`. Before real customers can see the site, put real clients' words in `content/pages.mjs` or set it to `false`: showing invented reviews as real ones breaks the [US rule on reviews](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers).
+"What you can count on" on the home page is the `sure` list in `content/pages.mjs`. Only list what every client gets. To show customer reviews there, use real customers' own words, with their permission.
 
 ## Movement
 

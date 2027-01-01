@@ -1,6 +1,6 @@
 // The data for search engines and AI assistants (schema.org, JSON-LD), printed in the <head> of every page.
 // It is read from the settings and from the pages themselves, so it follows when they change. Only put in what a visitor can also see:
-// no reviews or ratings while the reviews are samples, and no street address, founding year or licence until they are known.
+// no reviews or ratings until the page shows real ones, and no street address, founding year or licence until they are known.
 import fs from 'node:fs'; import { plants } from './plants.mjs';
 
 const text = s => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();

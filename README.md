@@ -15,6 +15,7 @@ Edit the files in `content/`, `static/` or `site.config.json`, then push. To loo
 | `siteUrl` | The address used in the canonical link and the sitemap. Set to the live domain. If the domain changes, change it here too. |
 | `formEndpoint` | Where the contact form sends. Until you fill it in, the form opens an email instead. |
 | `email`, `phone` | Shown in the footer and on the AI pages once filled in. The phone must be +1 and 10 digits. With an email and no `formEndpoint`, every yellow button and the form open an email to that address with the request already started. |
+| `address`, `mapEmbed` | Empty until the Google Business Profile is ready. Write the address exactly as it is there: it then shows in the footer, on the contact page and in the data for search engines. `mapEmbed` is the `https://www.google.com/maps/embed?...` address from Share, Embed a map. The map then shows on the home and contact pages. |
 | `hours` | Opening hours, shown in the footer, on the AI pages and in the data for search engines. |
 | `social` | Your profile links. An icon shows in the footer once its link is filled in. The link also goes into the data for search engines and the AI pages. |
 | `updated` | Change the date when you change the content. |
@@ -26,9 +27,9 @@ After it is live, add the site to Google Search Console and submit `/sitemap.xml
 
 ## Pages
 
-`content/pages.mjs` holds the home page and `content/inner.mjs` holds all the others: the services page, seven service pages, pricing, founder, blog and the not-found page. Each service is one entry in the `services` list there. A new one also needs a line in the menu lists at the top of `build.mjs`. The sitemap, footer and links follow by themselves.
+`content/pages.mjs` holds the home page and `content/inner.mjs` holds all the others: the services page, seven service pages, pricing, founder, contact and the not-found page. Each service is one entry in the `services` list there. A new one also needs a line in the menu lists at the top of `build.mjs`. The sitemap, footer and links follow by themselves.
 
-The Miami area pages are in `content/areas.mjs`, and the blog posts and guides are in `content/posts.mjs`. `content/library.mjs` turns both into pages. To add a post, copy an entry in `posts.mjs`; the blog page, sitemap and AI text files pick it up. Link it from a few related pages too: `related` in both files, `near` for neighborhoods and `reads` for services.
+The Miami area pages are in `content/areas.mjs` and the cities next to Miami in `content/cities.mjs`. `content/depth.mjs` holds the longer text, extra questions, review and area links of the service and area pages, and `content/reviews.mjs` the client reviews. Titles of service and area pages follow one pattern: Best, service, place, Patio Fronda, more search words. The most important words come first, because Google cuts long titles. The blog posts and guides are in `content/posts.mjs`. `content/library.mjs` turns both into pages. To add a post, copy an entry in `posts.mjs`; the blog page, sitemap and AI text files pick it up. Link it from a few related pages too: `related` in both files, `near` for neighborhoods and `reads` for services.
 
 `content/ai.mjs` makes `/ai`, a fact sheet for AI assistants, and its text versions `/llms.txt` (short) and `/llms-full.txt` (everything, taken from the pages themselves). `/llm` leads to `/ai`, and `/llm.txt` and `/llm-full.txt` show the same files: see `vercel.json`.
 
@@ -69,7 +70,7 @@ The garden scenes and videos are original 3D renders, built with CC0 models, mat
 
 ## Promises and reviews
 
-"What you can count on" on the home page is the `sure` list in `content/pages.mjs`. Only list what every client gets. "What clients say" is the `reviews` list in the same file. Use real customers' own words, with their permission.
+"What you can count on" on the home page is the `sure` list in `content/pages.mjs`. Only list what every client gets. "What clients say" is the `reviews` list in `content/reviews.mjs`. Use real customers' own words, with their permission.
 
 ## Movement
 

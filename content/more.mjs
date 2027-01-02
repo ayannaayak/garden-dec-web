@@ -239,10 +239,58 @@ Unplug it, empty it and carry it in. A drained bowl is light enough to blow over
 A gallon of water weighs a little over eight pounds. Ten gallons in a stone bowl adds up fast, so ask your building what the balcony can take. The same goes for [large planted pots](/blog/condo-balcony-rules-miami).`,
   related: ['/patio-decorating-miami', '/questions/mosquitoes-on-patio-miami', '/garden-decorator-little-havana', '/blog/patio-lights-without-wiring'], sources: ['fountain', 'mosq'],
   faq: [['Can I put plants in the fountain?', 'Better to stand them around it. Roots and leaves clog a small pump.'], ['Does Patio Fronda install fountains?', 'We can include a freestanding, plug-in or battery one in your plan. We do not do plumbing or wiring.']] },
+{ path: '/guides/best-balcony-patio-plants-miami', img: 'pots', created: '2027-01-02', updated: '2027-01-02', title: '10 Best Balcony and Patio Plants in Miami (Sun, Shade and Salt)', desc: 'The 10 best balcony and patio plants in Miami, sorted by sun, shade, wind and salt, with the size of pot each one wants and which are unsafe for pets.',
+  h1: 'The 10 best balcony and patio plants in Miami', lede: 'Match the plant to the spot, and most of the work is done.',
+  quick: 'For a sunny, windy balcony in Miami, the best plants are saw palmetto, muhly grass and silver buttonwood. For a shady patio, choose coontie, monstera or heliconia. Close to the ocean, start with seagrape and cocoplum, because both take salt.',
+  keys: ['Sun and wind: saw palmetto, muhly grass, silver buttonwood.', 'Shade: coontie, monstera, heliconia.', 'Salt: seagrape, cocoplum, beach sunflower.', 'With dogs or cats, leave out coontie and monstera.'],
+  body: `
+## list | The list, by what each plant is good at
+
+| Plant | Best for | Light | In a pot |
+| Saw palmetto | Wind and salt | Sun to shade | Wide and heavy |
+| Silver buttonwood | A neat screen or a small tree | Sun, part shade | Large, and clip it |
+| Muhly grass | Movement, pink plumes in fall | Full sun | Medium, in threes |
+| Seagrape | Ocean balconies | Sun, part shade | Large, leaves drop |
+| Cocoplum | A glossy green hedge | Sun, part shade | Long trough |
+| Firebush | Hummingbirds and color | Sun, part shade | Large |
+| Beach sunflower | Yellow flowers most of the year | Full sun | Low and wide |
+| Coontie | Dark corners | Sun to shade | Medium |
+| Heliconia | Height on a sheltered patio | Part shade, shade | Large, out of the wind |
+| Monstera | Big leaves in shade | Part shade, shade | Large, needs width |
+
+Most of these are Florida natives. The order is ours, based on how well each one suits pots and Miami weather, and the light and salt notes follow University of Florida plant pages.
+
+## sun | Best plants for a sunny, windy balcony
+
+Look at the leaves. Narrow or stiff ones let the wind through, and big soft ones tear. Saw palmetto and muhly grass are the safest pair. Add silver buttonwood if you want height. Our guide to [high floors](/guides/balcony-plants-high-floors) has more choices and the reasons.
+
+## shade | Best plants for a shady patio
+
+Shade lovers sell on leaves and not on flowers. Coontie makes a low mound, monstera fills a wall, and heliconia brings height and hanging red flowers when it is sheltered. See the full list of [shade plants](/blog/shade-plants-miami-patio).
+
+## salt | Best plants near the ocean or the bay
+
+Within about an eighth of a mile of salt water, choose plants that tolerate it. Seagrape, saw palmetto, silver buttonwood, cocoplum and beach sunflower are all on the strong side. People in [Miami Beach](/garden-decorator-miami-beach) and [Key Biscayne](/garden-decorator-key-biscayne) should begin here.
+
+## pets | Which of these are unsafe for pets?
+
+The ASPCA lists coontie and monstera as toxic to dogs and cats. If you have either animal, read the [pet-safe plant guide](/guides/pet-safe-patio-plants) before you buy anything.
+
+## buy | Before you go to the nursery
+
+1. Count the hours of direct sun in the exact spot.
+2. Hold up a napkin to test the wind.
+3. Choose three kinds of plants at most.
+4. Buy the pot one size larger than you planned.
+5. Check that the pot [has a hole](/blog/pots-and-drainage).`,
+  plants: ['saw-palmetto', 'silver-buttonwood', 'muhly-grass', 'seagrape', 'cocoplum', 'coontie'],
+  related: ['/guides/balcony-plants-high-floors', '/balcony-decorating-miami', '/patio-decorating-miami', '/potted-garden-design-miami', '/questions/plants-not-to-buy-miami'],
+  sources: [['UF/IFAS: Salt-tolerant plants', 'https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/salt-tolerant-plants/'], ['UF/IFAS: Landscaping in the shade', 'https://gardeningsolutions.ifas.ufl.edu/design/landscaping-for-specific-sites/shady-landscapes/'], ['ASPCA: Coontie palm', 'https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/coontie-palm'], ['ASPCA: Swiss cheese plant (monstera)', 'https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/swiss-cheese-plant']],
+  faq: [['What is the easiest outdoor plant to keep alive in Miami?', 'Saw palmetto, for most spots. It takes sun or shade, salt and wind, and grows slowly. Its stems have sharp teeth, so keep it away from a walkway.'], ['Which balcony plants flower all year in Miami?', 'Beach sunflower comes close. Our page on [flowers for pots](/questions/flowers-that-bloom-all-year-miami-pots) shows how to keep color going.'], ['How many plants does a balcony need?', 'Usually five. One tall, two medium and a low pair look fuller than a dozen small pots.']] },
 ].map(x => ({ ...x, kind: 'Guide' }));
 
 export const niches = [
-{ path: '/vacation-rental-garden-decorating-miami', nav: 'Vacation rentals', name: 'Vacation rental garden decorating', img: 'balcony', title: 'Garden Decorators for Vacation Rentals in Miami | Patio Fronda', desc: 'Garden decorating for Miami vacation rentals: patios and balconies that photograph well, survive guests and need little water. $350 or $750 per space.',
+{ path: '/vacation-rental-garden-decorating-miami', nav: 'Vacation rentals', name: 'Vacation rental garden decorating', img: 'balcony', title: 'Best Vacation Rental Garden Decorators in Miami | Patio Fronda | Airbnb Patio & Balcony Decorating', desc: 'Garden decorating for Miami vacation rentals: patios and balconies that photograph well, survive guests and need little water. $350 or $750 per space.',
   h1: 'Garden decorators for vacation rentals in Miami', lede: 'Outdoor space that looks good in the listing and survives the third guest of the week.',
   quick: 'We decorate patios and balconies for short-stay hosts. The plan has to photograph well from one angle, reset in five minutes between guests, and live on the watering your cleaner can manage. It costs $350 or $750 per space, plus the plants and pieces you approve.',
   keys: ['One strong photo angle, planned first.', 'Nothing small enough to pack or fragile enough to smash.', 'Plants that forgive a missed week.', 'A one-page reset card for the cleaner.'],
@@ -274,7 +322,7 @@ City rules, your building and your lease can all limit short stays. Clear that f
   plants: ['silver-buttonwood', 'seagrape', 'cocoplum', 'saw-palmetto'], related: ['/questions/keep-potted-plants-alive-while-away', '/balcony-decorating-miami', '/questions/patio-furniture-salt-air-miami', '/garden-decorator-wynwood'], sources: [],
   faq: [['Can you do several units the same way?', 'Yes. Repeating one design makes spares and cleaning simpler. Each space is priced separately.'], ['Do you take the listing photos?', 'No. We set the scene and send you the angle we designed for.']], ask: 'Tell us about your rental' },
 
-{ path: '/restaurant-patio-decorating-miami', nav: 'Restaurants and cafes', name: 'Restaurant patio decorating', img: 'courtyard', title: 'Restaurant Patio Decorators in Miami | Patio Fronda', desc: 'Patio decorating for Miami restaurants and cafes: planters that divide tables, clear routes for staff and wheelchairs, evening light and easy care.',
+{ path: '/restaurant-patio-decorating-miami', nav: 'Restaurants and cafes', name: 'Restaurant patio decorating', img: 'courtyard', title: 'Best Restaurant Patio Decorators in Miami | Patio Fronda | Cafe Patio Design & Planters Near Me', desc: 'Patio decorating for Miami restaurants and cafes: planters that divide tables, clear routes for staff and wheelchairs, evening light and easy care.',
   h1: 'Restaurant patio decorators in Miami', lede: 'Greenery that earns its place between the tables.',
   quick: 'We plan pots, plants and lights for restaurant and cafe patios. Planters divide the tables, mark the edge and soften the noise of the street, while servers and wheelchairs keep a clear way through. Each area costs $350 or $750, with goods listed separately.',
   keys: ['Routes are drawn before planters.', 'At least 36 inches of clear width for an accessible route.', 'Sidewalk tables need a city permit.', 'No thorns, no poisonous plants, no leaves in the food.'],
@@ -307,7 +355,7 @@ People need to read a menu and look good doing it. We use warm lamps at table he
   plants: ['cocoplum', 'silver-buttonwood', 'simpsons-stopper', 'muhly-grass'], related: ['/hotel-garden-decorating-miami', '/garden-decorator-wynwood', '/blog/patio-lights-without-wiring', '/questions/mosquitoes-on-patio-miami'], sources: ['route', 'cafe'],
   faq: [['Can we use herbs from the planters in the kitchen?', 'Ask your health inspector first. Many places grow them for scent and looks and buy the kitchen’s herbs in.'], ['How do you price a large patio?', 'By area. A dining section and an entrance are two spaces, each at $350 or $750, all on one page.']], ask: 'Tell us about your patio and opening hours' },
 
-{ path: '/rooftop-garden-decorating-miami', nav: 'Rooftops', name: 'Rooftop garden decorating', img: 'condo', title: 'Rooftop Garden Decorators in Miami | Patio Fronda', desc: 'Rooftop decorating in Miami with pots, shade, seating and lights. What to check before adding weight, and how a decorated roof differs from a green roof.',
+{ path: '/rooftop-garden-decorating-miami', nav: 'Rooftops', name: 'Rooftop garden decorating', img: 'condo', title: 'Best Rooftop Garden Decorators in Miami | Patio Fronda | Roof Terrace Design & Planters Near Me', desc: 'Rooftop decorating in Miami with pots, shade, seating and lights. What to check before adding weight, and how a decorated roof differs from a green roof.',
   h1: 'Rooftop garden decorators in Miami', lede: 'Full sun, constant wind and the best view in the building.',
   quick: 'We decorate roof decks and terraces that are already built for people to use. Shade comes first, then low seating, then tough plants in wide containers. Someone qualified must confirm what the roof can carry before a single large pot goes up.',
   keys: ['Get the load limit in writing.', 'A decorated deck is not a green roof.', 'Plan shade before furniture.', 'Everything tall is weighted, low or tied to something approved.'],
@@ -342,7 +390,7 @@ Pots travel empty and are filled on the roof. We plan around the service elevato
   plants: ['seagrape', 'beach-sunflower', 'muhly-grass', 'blanket-flower'], related: ['/condo-garden-decorating-miami', '/guides/balcony-plants-high-floors', '/questions/grill-or-fire-pit-on-condo-balcony-florida', '/garden-decorator-downtown-miami'], sources: ['roof'],
   faq: [['Do you build decks or pergolas?', 'No. We decorate a roof that is already finished and approved for use.'], ['Can plants survive that much sun?', 'Yes, the right ones. Beach sunflower, seagrape and muhly grass all take full sun, but they need more frequent water in pots.']], ask: 'Tell us about your roof' },
 
-{ path: '/office-garden-decorating-miami', nav: 'Offices and shops', name: 'Office and shop garden decorating', img: 'entry', title: 'Office and Storefront Garden Decorators in Miami | Patio Fronda', desc: 'Garden decorating for Miami offices, clinics and shops: entrances, break terraces and storefront pots that stay neat with no gardener on staff.',
+{ path: '/office-garden-decorating-miami', nav: 'Offices and shops', name: 'Office and shop garden decorating', img: 'entry', title: 'Best Office & Storefront Garden Decorators in Miami | Patio Fronda | Entrance Planters Near Me', desc: 'Garden decorating for Miami offices, clinics and shops: entrances, break terraces and storefront pots that stay neat with no gardener on staff.',
   h1: 'Office and storefront garden decorators in Miami', lede: 'A better first ten seconds for customers, and a better lunch break for staff.',
   quick: 'We decorate entrances, storefronts and break terraces for businesses. The look follows your brand colors, the plants need no expert on staff, and setup can happen outside working hours. Pricing is $350 or $750 for each area, with purchases listed for your approval.',
   keys: ['The door must be obvious from the parking lot.', 'One employee can look after it in fifteen minutes a week.', 'Containers belong to you and move when the lease ends.', 'Ask the landlord before placing anything outside.'],
@@ -377,7 +425,7 @@ Public sidewalks belong to the city, so pots there may need permission as well.`
   plants: ['coontie', 'silver-buttonwood', 'cocoplum', 'saw-palmetto'], related: ['/front-door-decorating-miami', '/garden-decorator-downtown-miami', '/restaurant-patio-decorating-miami', '/blog/front-door-pots'], sources: ['curb', 'route'],
   faq: [['Do you do indoor office plants?', 'Our work is outdoors: entrances, terraces and balconies. A covered entry counts.'], ['Can you invoice a company?', 'Yes. Email us the company name and billing address, and we will put them on the paperwork.']], ask: 'Tell us about your business' },
 
-{ path: '/home-staging-garden-decorating-miami', nav: 'Homes for sale', name: 'Outdoor staging for homes for sale', img: 'home', title: 'Garden Staging for Miami Homes for Sale | Patio Fronda', desc: 'Garden decorating for Miami homes going on the market: front door, patio and balcony staged for photos and showings. What agents recommend, and costs.',
+{ path: '/home-staging-garden-decorating-miami', nav: 'Homes for sale', name: 'Outdoor staging for homes for sale', img: 'home', title: 'Best Outdoor Home Staging in Miami | Patio Fronda | Curb Appeal, Patio & Balcony Staging Near Me', desc: 'Garden decorating for Miami homes going on the market: front door, patio and balcony staged for photos and showings. What agents recommend, and costs.',
   h1: 'Garden decorators for Miami homes going on sale', lede: 'Buyers see the front door first, usually on a phone.',
   quick: 'We decorate the front door, patio or balcony before the listing photos are taken. In a 2025 survey by the National Association of Realtors, 77% of sellers’ agents recommended improving curb appeal. Pots and furniture can move to your next home with you.',
   keys: ['Do the front door before anything else.', 'Finish before the photographer arrives, not before the first showing.', 'Choose pieces you will want to keep.', 'No one can promise a higher price.'],

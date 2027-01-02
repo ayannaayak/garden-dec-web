@@ -1,5 +1,5 @@
 // Blog posts and guides. Same light markup as areas.mjs: ## slug | Heading, ### Heading, lists, | tables | and [links](/page).
-import { md, faqs, alts } from './areas.mjs'; import { questions, S } from './questions.mjs'; import { howto, niches as places } from './more.mjs';
+import { md, faqs, alts } from './areas.mjs'; import { questions, S } from './questions.mjs'; import { howto, niches as places } from './more.mjs'; import { depth } from './depth.mjs';
 const IFAS = 'https://gardeningsolutions.ifas.ufl.edu', ASPCA = 'https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants';
 const src = {
   container: ['UF/IFAS: Container gardening', IFAS + '/design/types-of-gardens/container-gardening/'],
@@ -1505,7 +1505,7 @@ Each area counts as one space: a pool deck, a terrace, an entrance. It is $350 f
 // The newer pages carry a quick summary and key takeaways. md() marks the first paragraph as the answer, so the summary goes through it too
 const newer = ({ quick, keys, ...x }) => ({ created: '2026-12-30', updated: '2026-12-30', ...x, alt: alts[x.img], body: md(x.body), faq: faqs(x.faq), sources: x.sources.map(k => Array.isArray(k) ? k : S[k] || (() => { throw new Error('no source ' + k); })()),
   summary: `<div class="keys"><h2 id="summary">Quick summary</h2>${md(quick)}<h3>Key takeaways</h3><ul>${keys.map(k => `<li>${k}</li>`).join('')}</ul></div>` });
-export const niches = places.map(newer);
+export const niches = places.map(x => newer({ ...x, body: x.body + (depth[x.path]?.text || ''), faq: [...x.faq, ...(depth[x.path]?.faq || [])] }));
 export const posts = [...blog, ...[...guides, ...howto.map(newer)], ...questions.map(newer)];
 // Pages that name this one as related, so every link works in both directions
 export const back = (path, not = []) => [...posts, ...niches].filter(p => p.summary && p.related.includes(path) && !not.includes(p.path)).map(p => p.path);

@@ -13,17 +13,17 @@ const fill = s => s.replace(/\{\{(\/[^}]*)\}\}/g, (_, p) => href(p)).replace(/\{
 const logo = `<svg viewBox="0 0 40 48" width="32" height="38" aria-hidden="true"><path d="M2 48V20a18 18 0 0 1 36 0v28z" fill="#0f4a3c"/><path d="M20 46V20M20 40c-8-1-12-7-12-13 7 0 11 5 12 13zM20 40c8-1 12-7 12-13-7 0-11 5-12 13zM20 28c-6-1-9-6-9-11 6 0 8 5 9 11zM20 28c6-1 9-6 9-11-6 0-8 5-9 11zM20 19c-3-4-3-8 0-12 3 4 3 8 0 12z" fill="#f2a08f" stroke="#f2a08f" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 // Menu. A link to a part of the home page is a plain # link there, and leads back to it from everywhere else
 const bySpace = [['/balcony-decorating-miami', 'Balconies'], ['/patio-decorating-miami', 'Patios'], ['/front-door-decorating-miami', 'Front doors'], ['/potted-garden-design-miami', 'Pots and planters']], byPlace = [['/condo-garden-decorating-miami', 'Condos'], ['/residential-garden-decorating-miami', 'Homes'], ['/hotel-garden-decorating-miami', 'Hotels'], ...niches.map(n => [n.path, n.nav])];
-const byArea = areas.map((x, i) => [x.path, i ? x.name : 'All of Miami']);
-const navs = [['/services', 'Services'], ['/#process', 'How it works'], ['/pricing', 'Pricing'], ['/founder', 'Founder'], ['/blog', 'Blog']];
+const byArea = areas.map((x, i) => [x.path, i ? x.name : 'All areas we serve']);
+const navs = [['/services', 'Services'], ['/garden-decorator-miami', 'Areas'], ['/#process', 'How it works'], ['/pricing', 'Pricing'], ['/founder', 'Founder'], ['/blog', 'Blog'], ['/contact', 'Contact']];
 const to = (p, [h, t]) => `<a href="${h.startsWith('/#') ? (p.path === '/' ? '' : '{{/}}') + h.slice(1) : `{{${h}}}`}"${h === p.path ? ' aria-current="page"' : ''}>${t}</a>`, row = (p, l) => l.map(x => to(p, x)).join('');
-const wideMenu = p => navs.map(n => n[0] === '/services' ? `<div class="has">${to(p, n)}<div class="sub"><div><section><b>By space</b>${row(p, bySpace)}</section><section><b>By place</b>${row(p, byPlace)}</section><section class="wide"><b>By area</b><div>${row(p, byArea)}</div></section></div></div></div>` : to(p, n)).join('');
+const wideMenu = p => navs.map(n => n[0] === '/services' ? `<div class="has">${to(p, n)}<div class="sub"><div><section><b>By space</b>${row(p, bySpace)}</section><section><b>By place</b>${row(p, byPlace)}</section></div></div></div>` : n[1] === 'Areas' ? `<div class="has">${to(p, n)}<div class="sub where"><div><section class="wide"><b>Areas we serve</b><div>${row(p, byArea)}</div></section></div></div></div>` : to(p, n)).join('');
 // Every yellow button opens an email that is already started. Without an email in the settings they go to the form instead
 const mailLink = cfg.email && `mailto:${cfg.email}?subject=${encodeURIComponent('Garden plan request')}&amp;body=${encodeURIComponent('Hi Patio Fronda,\r\n\r\nI would like a garden plan.\r\n\r\nSpace (balcony, patio, front door or pots): \r\nNeighborhood: \r\nAnything you should know: \r\n\r\nI will attach a few photos.')}`;
 const mailButtons = html => mailLink ? html.replace(/(<a (?:class="[^"]*" )?href=")[^"]*#plan"/g, (_, a) => `${a}${mailLink}"`) : html;
 const planLink = p => p.plain ? '{{/}}#plan' : '#plan';
 const phoneTo = cfg.phone.replace(/[^+\d]/g, '');
 if (cfg.phone && !/^\+1[2-9]\d{9}$/.test(phoneTo)) throw new Error(`phone in site.config.json must be +1 and 10 digits, got ${cfg.phone}`);
-const contactLines = [cfg.email && `<a href="mailto:${cfg.email}">${cfg.email}</a>`, cfg.phone && `<a href="tel:${phoneTo}">${cfg.phone}</a>`, cfg.hours?.text].filter(Boolean).join('<br>');
+const contactLines = [cfg.email && `<a href="mailto:${cfg.email}">${cfg.email}</a>`, cfg.phone && `<a href="tel:${phoneTo}">${cfg.phone}</a>`, cfg.address, cfg.hours?.text].filter(Boolean).join('<br>');
 
 // The data for search engines (content/schema.mjs). JSON.stringify does the escaping; a < is written as \u003c so nothing in it can close the script tag
 const ldFor = schema({ cfg, pages, url, social, asset }), ld = p => ldFor(p).map(l => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...(l.length > 1 ? { '@graph': l } : l[0]) }).replace(/</g, '\\u003c')}</script>`).join('\n');

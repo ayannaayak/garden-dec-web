@@ -1,9 +1,9 @@
 // Page templates for the area pages, the blog and the guides. The words are in areas.mjs and posts.mjs.
-import { areas } from './areas.mjs'; import { posts, niches, back } from './posts.mjs';
+import { areas } from './areas.mjs'; import { posts, niches, back } from './posts.mjs'; import { voice } from './reviews.mjs'; import { depth } from './depth.mjs';
 // The form on every page already uses these two ids.
 for (const x of [...areas, ...posts, ...niches]) x.body = x.body.replace(/<h2 id="(who|plan)"/g, '<h2 id="$1-notes"');
 export const library = h => {
-const { wide, link, top, faq, priceBand, strip, plan, services, CTA, founder } = h;
+const { wide, link, top, faq, priceBand, strip, plan, services, CTA, founder, serves } = h;
 const day = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const [hub, ...places] = areas, blog = posts.filter(p => p.kind === 'Blog'), guides = posts.filter(p => p.kind === 'Guide'), asks = posts.filter(p => p.kind === 'Question');
 const names = Object.fromEntries([...services.map(s => [s.path, s.name]), ...areas.map(x => [x.path, x === hub ? 'Garden decorator in Miami' : `Garden decorator in ${x.name}`]), ...[...posts, ...niches].map(p => [p.path, p.h1]), ['/pricing', 'Prices'], ['/services', 'All services'], ['/founder', 'Meet the founder']]);
@@ -13,12 +13,12 @@ const heads = b => [...b.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(m =
 
 const contents = b => `<aside class="toc" aria-label="On this page"><b>On this page</b>${heads(b).map(([i, t]) => `<a href="#${i}">${t}</a>`).join('')}</aside>`;
 const areaPage = x => ({ path: x.path, js: true, created: '2026-12-30', title: x.title, desc: x.desc, og: x.img, crumb: x === hub ? 'Miami' : x.name, ...(x !== hub && { parent: [hub.path, 'Miami'] }),
-place: { name: x.name }, ld: [{ '@type': 'Service', name: names[x.path], description: x.desc }],
+place: { name: x.name, city: x.city }, ld: [{ '@type': 'Service', name: names[x.path], description: x.desc }],
 body: `${top({ img: wide(x.img, x.alt, { top: true }), trail: x === hub ? [] : [[hub.path, 'Miami']], h1: x.h1, lede: x.lede })}
-<section class="band read"><div class="in">${contents(x.body)}<div class="prose">${x.body}</div></div></section>
-${plantBand(x.plants, `Plants for ${x === hub ? 'Miami' : x.name}`)}
+<section class="band read"><div class="in">${contents(x.body)}<div class="prose">${x.body}${voice(x.review)}</div></div></section>
+${plantBand(x.plants, `Best plants for ${x === hub ? 'Miami' : x.name}`)}
 ${priceBand(x === hub ? '' : 'rose')}
-<section class="band"><div class="in split"><div>${list(x.related, 'What we do here')}${back(x.path).length ? list(back(x.path), 'Useful for this area') : ''}${x.near ? `<div class="more"><h2>More Miami neighborhoods</h2><ul>${x.near.map(p => areas.find(y => y.path === p)).map(y => `<li><a href="{{${y.path}}}">Decorating in ${y.name === 'Upper Eastside' ? 'the ' : ''}${y.name}</a></li>`).join('')}</ul></div>` : ''}</div>${faq(x.faq)}</div></section>
+<section class="band"><div class="in split"><div>${list(x.related, 'Services for this area')}${back(x.path).length ? list(back(x.path), 'Useful for this area') : ''}${x.near ? `<div class="more"><h2>Areas we serve nearby</h2><ul>${x.near.map(p => areas.find(y => y.path === p)).map(y => `<li><a href="{{${y.path}}}">Garden decorating in ${y.name === 'Upper Eastside' ? 'the ' : ''}${y.name}</a></li>`).join('')}</ul></div>` : ''}</div>${faq(x.faq)}</div></section>
 ${plan(x === hub ? 'Tell us about your space' : `Tell us about your place in ${x.name}`)}` });
 
 const cards = l => `<ul class="posts">${l.map(p => `<li><a href="{{${p.path}}}"><img src="{{s:img/${p.img}-800.webp}}" width="800" height="533" alt="" loading="lazy" decoding="async"><h3>${p.h1}</h3><p>${p.lede}</p></a></li>`).join('')}</ul>`;
@@ -36,10 +36,10 @@ ${plan('Want us to do it with you?')}` }; };
 const titles = l => `<div class="more"><ul>${l.map(p => `<li><a href="{{${p.path}}}">${p.h1}</a></li>`).join('')}</ul></div>`;
 const nichePage = x => ({ path: x.path, js: true, created: x.created, title: x.title, desc: x.desc, og: x.img, crumb: x.nav, parent: ['/services', 'Services'], ld: [{ '@type': 'Service', name: x.name, description: x.desc }],
 body: `${top({ img: wide(x.img, x.alt, { top: true }), trail: [['/services', 'Services']], h1: x.h1, lede: x.lede })}
-<section class="band read"><div class="in">${contents(x.body)}<div class="prose">${x.summary}${x.body}${sourceList(x)}</div></div></section>
+<section class="band read"><div class="in">${contents(x.body)}<div class="prose">${x.summary}${x.body}${voice(depth[x.path]?.review)}${sourceList(x)}</div></div></section>
 ${plantBand(x.plants, 'Plants we would look at first')}
 ${priceBand('rose')}
-<section class="band"><div class="in split">${list([...x.related, ...back(x.path, x.related)], 'Related pages')}${faq(x.faq)}</div></section>
+<section class="band"><div class="in split"><div>${serves(x)}${list([...x.related, ...back(x.path, x.related)], 'Related pages')}</div>${faq(x.faq)}</div></section>
 ${plan(x.ask)}` });
 // The questions, grouped by what people are trying to settle
 const groups = [['Prices and hiring', /cost-|hire-|gardener/], ['Rules and safety', /hoa|grill|pool/], ['Choosing plants', /palm|privacy|houseplants|flowers|not-to-buy|herbs/], ['Everyday problems', /./]];

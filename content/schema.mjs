@@ -10,7 +10,7 @@ const time = d => { const z = new Intl.DateTimeFormat('en-US', { timeZone: 'Amer
 const seconds = f => { const b = fs.readFileSync('static/video/' + f), i = b.indexOf('mvhd') + 4, long = b[i] === 1; return Math.round((long ? Number(b.readBigUInt64BE(i + 24)) : b.readUInt32BE(i + 16)) / b.readUInt32BE(i + (long ? 20 : 12))); };
 
 // The same place on Wikipedia and Wikidata, each one checked. Downtown has none: Wikipedia's page is about a larger area that includes Brickell and Edgewater
-const wiki = { '/garden-decorator-miami': ['Miami', 'Q8652'], '/garden-decorator-brickell': ['Brickell', 'Q4965976'], '/garden-decorator-edgewater': ['Edgewater_(Miami)', 'Q3047558'], '/garden-decorator-coconut-grove': ['Coconut_Grove', 'Q1018680'], '/garden-decorator-wynwood': ['Wynwood', 'Q8040258'], '/garden-decorator-little-havana': ['Little_Havana', 'Q665413'], '/garden-decorator-upper-eastside': ['Upper_Eastside', 'Q3552093'], '/garden-decorator-coral-way': ['Coral_Way', 'Q5169514'] };
+const wiki = { '/garden-decorator-miami': ['Miami', 'Q8652'], '/garden-decorator-brickell': ['Brickell', 'Q4965976'], '/garden-decorator-edgewater': ['Edgewater_(Miami)', 'Q3047558'], '/garden-decorator-coconut-grove': ['Coconut_Grove', 'Q1018680'], '/garden-decorator-wynwood': ['Wynwood', 'Q8040258'], '/garden-decorator-little-havana': ['Little_Havana', 'Q665413'], '/garden-decorator-upper-eastside': ['Upper_Eastside', 'Q3552093'], '/garden-decorator-coral-way': ['Coral_Way', 'Q5169514'], '/garden-decorator-key-biscayne': ['Key_Biscayne,_Florida', 'Q1650594'], '/garden-decorator-south-miami': ['South_Miami,_Florida', 'Q2154827'], '/garden-decorator-coral-gables': ['Coral_Gables,_Florida', 'Q427559'] };
 const same = path => wiki[path] && { sameAs: [`https://en.wikipedia.org/wiki/${wiki[path][0]}`, `https://www.wikidata.org/wiki/${wiki[path][1]}`] };
 
 // The videos with a play button. They go on every page that shows them. The moving shadows on the first screen are only decoration
@@ -29,14 +29,14 @@ const offerRefs = offers.map(o => ({ '@id': o['@id'] }));
 
 const city = { '@type': 'City', ...miami, name: 'Miami', containedInPlace: { '@type': 'State', name: 'Florida' }, ...same('/garden-decorator-miami') };
 // The cities outside Miami where the studio works too
-const nearby = (cfg.nearby || []).map(name => ({ '@type': 'City', name, containedInPlace: { '@type': 'State', name: 'Florida' } })), served = [miami, ...nearby];
+const nearby = (cfg.nearby || []).map(name => { const at = pages.find(x => x.place?.city && x.place.name === name)?.path; return { '@type': 'City', ...(at && { '@id': url + at + '#place' }), name, containedInPlace: { '@type': 'State', name: 'Florida' }, ...(at && same(at)) }; }), served = [miami, ...nearby];
 const founder = { '@type': 'Person', '@id': url + '/founder#person', name: cfg.founder, jobTitle: 'Founder', description: `Founder of ${cfg.name}, a garden decorating studio in Miami.`, url: url + '/founder', worksFor: org };
 const live = social.filter(s => s.live).map(s => s.url), contact = { ...(cfg.phone && { telephone: cfg.phone }), ...(cfg.email && { email: cfg.email }) };
 const business = { '@type': cfg.phone || cfg.hours ? 'HomeAndConstructionBusiness' : 'Organization', ...org, name: cfg.name, url: url + '/',
   description: 'Garden decorating studio in Miami, Florida, for balconies, patios, front doors and potted gardens in condos, homes and hotels.',
   logo: { '@type': 'ImageObject', '@id': url + '/#logo', url: url + '/img/logo.png', contentUrl: url + '/img/logo.png', caption: cfg.name }, image: url + '/img/og.jpg', ...contact,
-  // The studio does not publish a street address, only its city
-  address: { '@type': 'PostalAddress', addressLocality: 'Miami', addressRegion: 'FL', addressCountry: 'US' }, areaServed: [city, ...nearby], founder: { '@id': founder['@id'] },
+  // Without a street address in the settings, only the city is given
+  address: { '@type': 'PostalAddress', ...(cfg.address && { streetAddress: cfg.address.split(',')[0] }), addressLocality: 'Miami', addressRegion: 'FL', addressCountry: 'US' }, areaServed: [city, ...nearby], founder: { '@id': founder['@id'] },
   ...((cfg.phone || cfg.hours) && { priceRange: `$${tiers[0][2]}-$${tiers[1][2]}`, currenciesAccepted: 'USD' }),
   ...(cfg.hours && { openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: cfg.hours.opens, closes: cfg.hours.closes } }),
   ...((cfg.phone || cfg.email) && { contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', ...contact, areaServed: served } }),
@@ -58,7 +58,7 @@ const itemList = (id, name, l) => ({ '@type': 'ItemList', '@id': id, name, numbe
 const graph = p => {
   if (p.hidden) return [business, founder, website];
   const u = url + p.path, id = { '@id': u + '#page' }, image = picture(p, u), shot = image && { '@id': image['@id'] }, dates = { datePublished: time(p.created || cfg.published), dateModified: time(p.updated || cfg.updated) };
-  const place = p.place && p.path !== '/garden-decorator-miami' && { '@type': 'Place', '@id': u + '#place', name: p.place.name, containedInPlace: miami, ...same(p.path) };
+  const place = p.place && p.path !== '/garden-decorator-miami' && { '@type': p.place.city ? 'City' : 'Place', '@id': u + '#place', name: p.place.name, containedInPlace: p.place.city ? { '@type': 'State', name: 'Florida' } : miami, ...same(p.path) };
   // What the page says about itself in p.ld, completed with what every page of that kind has
   const main = (p.ld || []).map(x => {
     if (x['@type'] === 'Service') return { ...x, '@id': u + '#service', serviceType: 'Garden decorating', url: u, ...(shot && { image: shot }), provider: org, areaServed: place ? { '@id': place['@id'] } : served, ...(/class="sheet tier/.test(p.body) && { offers: offerRefs }), ...(p.path === '/pricing' && { hasOfferCatalog: business.hasOfferCatalog }) };
@@ -68,7 +68,7 @@ const graph = p => {
     return x;
   });
   if (p.path === '/pricing') main.push({ '@type': 'OfferCatalog', ...business.hasOfferCatalog, name: 'Garden decorating prices', url: u, numberOfItems: offers.length, itemListElement: offerRefs });
-  if (p.path === '/garden-decorator-miami') main.push(itemList(u + '#areas', 'Neighborhoods in Miami', pages.filter(x => x.place && x !== p).map(x => ({ name: x.place.name, url: url + x.path }))));
+  if (p.path === '/garden-decorator-miami') main.push(itemList(u + '#areas', 'Areas served in and around Miami', pages.filter(x => x.place && x !== p).map(x => ({ name: x.place.name, url: url + x.path }))));
   if (p.path === '/ai') main.push(itemList(u + '#plants', 'Plants it works with', plants.map(x => ({ item: { '@type': 'Taxon', name: x.latin, alternateName: x.name } }))));
   const extra = [];
   // Questions and answers, read from the page

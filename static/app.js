@@ -106,7 +106,7 @@
     // With no form service, the form opens an email that is already written
     if (!window.FORM_ENDPOINT && window.CONTACT?.email) {
       const { email, phone } = window.CONTACT, v = k => (form.elements[k]?.value || '').trim();
-      const body = ['Hi Patio Fronda,', `I would like a garden plan for this space: ${v('space')}.`, v('message'), [v('name'), v('email')].filter(Boolean).join('\n')].filter(Boolean).join('\n\n');
+      const body = ['Hi Patio Fronda,', `I would like a garden plan for this space: ${v('space')}.`, v('message'), v('heard') && `I heard about you from: ${v('heard')}.`, [v('name'), v('email')].filter(Boolean).join('\n')].filter(Boolean).join('\n\n');
       out.textContent = `Your email is ready, so press send. If nothing opened, write to ${email}${phone ? ` or call ${phone}` : ''}.`;
       location.href = `mailto:${email}?subject=${encodeURIComponent('Garden plan request: ' + v('space'))}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`; return;
     }

@@ -60,6 +60,191 @@
       "source": "/LLMS-full.txt",
       "destination": "/llms-full.txt",
       "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/get-in-touch",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/book",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/quote",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/get-a-quote",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/founder",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/founder",
+      "permanent": true
+    },
+    {
+      "source": "/team",
+      "destination": "/founder",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/questions",
+      "permanent": true
+    },
+    {
+      "source": "/faqs",
+      "destination": "/questions",
+      "permanent": true
+    },
+    {
+      "source": "/areas",
+      "destination": "/garden-decorator-miami",
+      "permanent": true
+    },
+    {
+      "source": "/areas-we-serve",
+      "destination": "/garden-decorator-miami",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas",
+      "destination": "/garden-decorator-miami",
+      "permanent": true
+    },
+    {
+      "source": "/locations",
+      "destination": "/garden-decorator-miami",
+      "permanent": true
+    },
+    {
+      "source": "/miami",
+      "destination": "/garden-decorator-miami",
+      "permanent": true
+    },
+    {
+      "source": "/prices",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/price",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/cost",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/service",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/our-services",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/reviews",
+      "destination": "/#reviews",
+      "permanent": true
+    },
+    {
+      "source": "/testimonials",
+      "destination": "/#reviews",
+      "permanent": true
+    },
+    {
+      "source": "/form",
+      "destination": "/#plan",
+      "permanent": true
+    },
+    {
+      "source": "/balcony-decorating",
+      "destination": "/balcony-decorating-miami",
+      "permanent": true
+    },
+    {
+      "source": "/services/balcony-decorating",
+      "destination": "/balcony-decorating-miami",
+      "permanent": true
+    },
+    {
+      "source": "/balconies",
+      "destination": "/balcony-decorating-miami",
+      "permanent": true
+    },
+    {
+      "source": "/patio-decorating",
+      "destination": "/patio-decorating-miami",
+      "permanent": true
+    },
+    {
+      "source": "/services/patio-decorating",
+      "destination": "/patio-decorating-miami",
+      "permanent": true
+    },
+    {
+      "source": "/patios",
+      "destination": "/patio-decorating-miami",
+      "permanent": true
+    },
+    {
+      "source": "/front-door-decorating",
+      "destination": "/front-door-decorating-miami",
+      "permanent": true
+    },
+    {
+      "source": "/front-porch-decorating-miami",
+      "destination": "/front-door-decorating-miami",
+      "permanent": true
+    },
+    {
+      "source": "/services/front-door-decorating",
+      "destination": "/front-door-decorating-miami",
+      "permanent": true
+    },
+    {
+      "source": "/potted-garden-design",
+      "destination": "/potted-garden-design-miami",
+      "permanent": true
+    },
+    {
+      "source": "/container-gardening-miami",
+      "destination": "/potted-garden-design-miami",
+      "permanent": true
+    },
+    {
+      "source": "/services/potted-garden-design",
+      "destination": "/potted-garden-design-miami",
+      "permanent": true
+    },
+    {
+      "source": "/condo-decorating-miami",
+      "destination": "/condo-garden-decorating-miami",
+      "permanent": true
+    },
+    {
+      "source": "/hotel-decorating-miami",
+      "destination": "/hotel-garden-decorating-miami",
+      "permanent": true
     }
   ],
   "rewrites": [

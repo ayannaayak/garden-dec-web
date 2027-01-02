@@ -9,6 +9,8 @@
   "siteUrl": "https://patiofronda.site",
   "email": "ayan@patiofronda.site",
   "phone": "+1 786-987-2757",
+  "address": "",
+  "mapEmbed": "",
   "hours": {
     "text": "Open 7 days a week, 9 AM to 7 PM",
     "opens": "09:00",
@@ -30,5 +32,5 @@
     "Houzz": ""
   },
   "published": "2026-12-25",
-  "updated": "2027-01-01"
+  "updated": "2027-01-02"
 }

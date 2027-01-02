@@ -27,7 +27,7 @@ const sections = [
 { id: 'business', title: 'Business facts', kv: [
   ['Name', cfg.name], ['Type', 'Garden decorating studio'], ['Founder', link('/founder', cfg.founder)], ['City', 'Miami, Florida, United States'], ...(nearby ? [['Also works in', nearby]] : []), ['Website', out(url + '/', url.replace('https://', ''))],
   ['Clients', 'Condos, homes and hotels'], ['Prices', `$${mid} or $${full} per space, in US dollars. Plants, pots and furniture are extra`], ['Name meaning', 'Fronda is a Spanish word for leaves and branches, so a patio fronda is a leafy patio'],
-  ['Email', cfg.email || missing], ['Phone', cfg.phone || missing], ['Opening hours', cfg.hours?.text || missing],
+  ['Email', cfg.email || missing], ['Phone', cfg.phone || missing], ['Opening hours', cfg.hours?.text || missing], ...(cfg.address ? [['Address', cfg.address]] : []), ['Contact page', link('/contact', 'Contact')],
   ['Request form', cfg.formEndpoint ? 'At the foot of most pages' : cfg.email ? 'At the foot of most pages. It opens an email to the studio with the request already written' : 'On most pages'],
   ['Pictures', 'Garden scenes and videos are 3D design renders, not photos of finished jobs'], ['Facts last updated', cfg.updated]] },
 { id: 'services', title: 'Services', head: ['Service', 'What it is', 'Page'], rows: services.map(p => [p.ld[0].name, p.desc, link(p.path, p.crumb)]) },
@@ -48,7 +48,9 @@ const sections = [
   ['Brickell, Downtown', 'Wind', 'High floors need low, heavy pots and stiff leaves'],
   ['Edgewater, Upper Eastside', 'Salt', 'Close to the bay, plants must tolerate salt'],
   ['Coconut Grove, Coral Way', 'Shade', 'Big trees overhead suit heliconia and monstera'],
-  ['Wynwood, Little Havana', 'Heat', 'Walls and paving hold heat, so pots are bigger and dry out slowly']] },
+  ['Wynwood, Little Havana', 'Heat', 'Walls and paving hold heat, so pots are bigger and dry out slowly'],
+  [`${link('/garden-decorator-miami-beach', 'Miami Beach')}, ${link('/garden-decorator-key-biscayne', 'Key Biscayne')}`, 'Ocean', 'Salt-tolerant plants, rust-free furniture and low lights near the beach'],
+  [`${link('/garden-decorator-coral-gables', 'Coral Gables')}, ${link('/garden-decorator-south-miami', 'South Miami')}`, 'The house', 'Clay pots for Mediterranean walls, front porches and family patios']] },
 { id: 'steps', title: 'How a project works', kv: [
   ['1. Send photos', 'Three photos, rough measurements and which way the space faces'], ['2. See it first', 'A picture of the client’s own space, decorated, with a price for every item'],
   ['3. Setup', 'The studio brings everything, pots it, places it and takes the packaging away'], ['4. Aftercare', 'A care page covers watering and feeding, and a storm page says what to move before a storm']] },
@@ -97,7 +99,7 @@ const read = p => {
     .replace(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g, (_, t, d) => hold(`- **${md(t)}**: ${md(d)}`))
     .replace(/<label>\s*<b>([\s\S]*?)<\/b>\s*<span>([\s\S]*?)<\/span>\s*<\/label>/g, (_, t, d) => hold(`- **${md(t)}**: ${md(d)}`))
     .replace(/<li\b[^>]*>([\s\S]*?)<\/li>/g, (_, t) => { const h = t.match(/@@(\d+)@@/); if (h) t = `<b>${keep[h[1]].replace(/^#+ /, '')}</b>` + t.replace(h[0], ''); const b = t.match(/<b>([\s\S]*?)<\/b>([\s\S]*)/); return hold(b && text(b[2]) ? `- **${md(b[1])}**: ${md(b[2])}` : `- ${md(t)}`); })
-    .replace(/<figure><blockquote>([\s\S]*?)<\/blockquote><figcaption><b>([\s\S]*?)<\/b>([\s\S]*?)<\/figcaption><\/figure>/g, (_, q, n, w) => hold(`- **${md(n)}, ${md(w)}**: ${md(q)}`))
+    .replace(/<figure[^>]*><blockquote>([\s\S]*?)<\/blockquote><figcaption><b>([\s\S]*?)<\/b>([\s\S]*?)<\/figcaption><\/figure>/g, (_, q, n, w) => hold(`- **${md(n)}, ${md(w)}**: ${md(q)}`))
     .replace(/<\/(p|div|section|ul|ol|dl|small|blockquote)>/g, '$&\n\n');
   s = s.split(/\n{2,}/).map(t => { const h = t.trim().match(/^@@(\d+)@@$/); return h ? keep[h[1]] : md(t); }).filter(Boolean).join('\n\n');
   return s.replace(/^(- .*)\n\n(?=- )/gm, '$1\n');
